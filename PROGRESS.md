@@ -19,3 +19,5 @@ Clean GitHub clone at dd2134f passed uv sync --locked, Ruff, mypy, 4 pytest case
 
 ## Step 02
 Issue #3, feat/02-design-system stacked on feat/01-foundation. Scope the monitor styling, establish theme tokens and shadcn-style local controls, then test the gallery.
+
+Step 02 local checks passed. apps/web/app/theme.css and components/ui use Tailwind with local shadcn conventions and Radix Dialog. Gallery at /gallery has sample data only. npm test (7), npm run check and npm run build passed. Run services/api/.venv/bin/python tests/gallery.py with the production web server. Chromium passed desktop 1440, mobile 390 and narrow 320. Axe found no violations under the selected WCAG tags across default, loading, dialog and compact states. Verified keyboard order, Escape focus restoration, reduced motion and overflow. See docs/screenshots/02-*. No migrations. Next step 03 after verification.

@@ -42,3 +42,5 @@ services/api/.venv/bin/python tests/status.py ready
 ```
 
 Stop the API and run the same test with `offline`. Screenshots are written under docs/screenshots. Stop the web server and run `docker compose down` to retain the database volume.
+
+Visit /gallery for the interactive design system. Run services/api/.venv/bin/python tests/gallery.py against the production server for keyboard and axe checks.

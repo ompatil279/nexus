@@ -5,3 +5,4 @@
 - Introduced FastAPI liveness and dependency readiness with timeouts and redaction.
 - Added loopback-only Docker Compose service ports for PostgreSQL and Redis.
 - Added a responsive status monitor, typed health proxy, outage tests and locked production build.
+- Added the shared dark theme, keyboard-accessible controls and /gallery with labelled sample data.

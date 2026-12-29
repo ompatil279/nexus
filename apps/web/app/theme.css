@@ -46,11 +46,11 @@ button:not(:disabled) {
 	*,
 	*::before,
 	*::after {
-        /* biome-ignore lint/complexity/noImportantStyles: user motion preference overrides component styles */
+		/* biome-ignore lint/complexity/noImportantStyles: user motion preference overrides component styles */
 		animation: none !important;
-        /* biome-ignore lint/complexity/noImportantStyles: user motion preference overrides component styles */
+		/* biome-ignore lint/complexity/noImportantStyles: user motion preference overrides component styles */
 		transition: none !important;
-        /* biome-ignore lint/complexity/noImportantStyles: user motion preference overrides component styles */
+		/* biome-ignore lint/complexity/noImportantStyles: user motion preference overrides component styles */
 		scroll-behavior: auto !important;
 	}
 }
