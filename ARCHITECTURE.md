@@ -1,0 +1,15 @@
+# Nexus AI architecture decisions
+
+## 001 · Start with two deployable boundaries
+
+The browser talks only to Next.js. Its server reads API_ORIGIN and forwards a fixed readiness request with a deadline. Both layers validate the result and discard extra fields. FastAPI owns settings, probes and future business rules. Keep domain routers and adapters in services/api/nexus until they require independent scaling. No database credentials go to the web process.
+
+## 002 · Distinguish liveness from admission
+
+GET /health/live verifies the process. GET /health/ready runs SELECT 1 and PING concurrently with a per-service timeout. A missing database makes the platform unavailable. Loss of Redis degrades the platform and must prevent queue admission. Both failures return 503 with per-service evidence. A failed transport or invalid response produces 502 at /api/health and unknown dependency states. No caching, exception text, saved probe history or fabricated uptime. Probe latency includes connection setup. Keep probes internal until ingress rate limiting exists.
+
+## 003 · State and future boundaries
+
+PostgreSQL owns durable state. Redis is disposable. Step 04 introduces users and migrations. Step 05 introduces server-validated workspace membership. Subsequent project data must carry tenant keys. Require scoped tool permissions and explicit review of external writes. No agent tools are enabled today.
+
+Reserve apps/{landing-page,admin} for independent front ends if required. Extract authentication, orchestration, agent-runtime, workflow-engine, memory-service, knowledge-service, model-gateway, tool-service, evaluation-service and artifact-service under services as load and isolation require. Keep agents/{management,research,development,analytics,creative,quality} distinct from intelligence/{rag,embeddings,model-routing,memory,evaluation}. Use integrations/{github,google,microsoft,productivity} for consent-aware adapters, workflows for templates, packages for shared contracts, database for migrations, infrastructure for deployment, tests for cross-service checks, benchmarks for measurements and docs for evidence. Introduce optional runtimes through Compose profiles.
