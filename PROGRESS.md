@@ -26,3 +26,5 @@ Step 02 confirmed by [hosted CI](https://github.com/ompatil279/nexus/actions/run
 
 Step 03 · issue #5. apps/web/app/page.tsx now serves a server-rendered handoff animation. The original UI moved to /status with its proxy unchanged. app/preview.tsx uses native form controls and details for three explicitly prewritten examples. No AI, external writes, cookies or migrations. Run tests/landing.py with the production server and Chromium.
 Seven web tests, lint, types, build and the monitor smoke test passed. Landing pages passed Chromium at 1440, 390 and 320 px with reduced motion, both with scripts blocked and enabled. All nine handoffs, scenario choices and native links worked. Screenshots in docs/screenshots/03-*. Next step 04.
+
+Step 04 A · issue #7. Applied 001_identity.sql twice to a disposable PostgreSQL instance. tests/identity.py passed signup, invalid input redaction, duplicate, origin checks, wrong password, session reuse, logout replay rejection, preference persistence, expiry and throttling with real Redis. Ruff and mypy passed. See ARCHITECTURE.md for cookie deployment and migration decisions. Web onboarding remains.

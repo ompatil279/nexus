@@ -37,6 +37,7 @@ jobs:
         run: |
           sed "s/replace_me/$(openssl rand -hex 20)/g" .env.example > .env
           docker compose up -d --wait
+          (cd services/api && uv run --env-file ../../.env python -m nexus.migrate)
           trap 'docker compose down' EXIT
           (cd services/api && exec .venv/bin/python -m uvicorn nexus.main:create_app --factory --env-file ../../.env) &
           api=$!
@@ -44,6 +45,7 @@ jobs:
           curl --retry 30 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health/ready
           curl --retry 30 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/ -o /dev/null
           py=services/api/.venv/bin/python
+          (cd services/api && uv run --env-file ../../.env python ../../tests/identity.py)
           "$py" tests/gallery.py
           "$py" tests/landing.py
           "$py" tests/status.py ready

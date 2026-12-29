@@ -13,6 +13,7 @@ test -f .env || (umask 077 && sed "s/replace_me/$(openssl rand -hex 20)/g" .env.
 docker compose up -d --wait
 cd services/api
 uv sync --locked
+uv run --env-file ../../.env python -m nexus.migrate
 uv run uvicorn nexus.main:create_app --factory --env-file ../../.env
 ```
 

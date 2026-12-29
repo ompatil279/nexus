@@ -1,9 +1,18 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
-from .health import Settings, routes
+from . import auth, health
 
 
 def create_app() -> FastAPI:
     app = FastAPI(title="Nexus AI")
-    app.include_router(routes(Settings()))  # type: ignore[call-arg]
+    settings = health.Settings()  # type: ignore[call-arg]
+    app.include_router(health.routes(settings))
+    app.include_router(auth.routes(settings))
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(request: Request, exc: RequestValidationError) -> JSONResponse:
+        return JSONResponse({"detail": "Invalid request fields"}, status_code=422)
+
     return app
