@@ -21,3 +21,8 @@ Clean GitHub clone at dd2134f passed uv sync --locked, Ruff, mypy, 4 pytest case
 Issue #3, feat/02-design-system stacked on feat/01-foundation. Scope the monitor styling, establish theme tokens and shadcn-style local controls, then test the gallery.
 
 Step 02 local checks passed. apps/web/app/theme.css and components/ui use Tailwind with local shadcn conventions and Radix Dialog. Gallery at /gallery has sample data only. npm test (7), npm run check and npm run build passed. Run services/api/.venv/bin/python tests/gallery.py with the production web server. Chromium passed desktop 1440, mobile 390 and narrow 320. Axe found no violations under the selected WCAG tags across default, loading, dialog and compact states. Verified keyboard order, Escape focus restoration, reduced motion and overflow. See docs/screenshots/02-*. No migrations. Next step 03 after verification.
+
+Step 02 confirmed by [hosted CI](https://github.com/ompatil279/nexus/actions/runs/52588604209) for [PR #4](https://github.com/ompatil279/nexus/pull/4). Step 03 stacks on that branch.
+
+Step 03 · issue #5. apps/web/app/page.tsx now serves a server-rendered handoff animation. The original UI moved to /status with its proxy unchanged. app/preview.tsx uses native form controls and details for three explicitly prewritten examples. No AI, external writes, cookies or migrations. Run tests/landing.py with the production server and Chromium.
+Seven web tests, lint, types, build and the monitor smoke test passed. Landing pages passed Chromium at 1440, 390 and 320 px with reduced motion, both with scripts blocked and enabled. All nine handoffs, scenario choices and native links worked. Screenshots in docs/screenshots/03-*. Next step 04.

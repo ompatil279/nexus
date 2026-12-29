@@ -21,11 +21,29 @@ with sync_playwright() as pw:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if not delayed and width > 320:
                 page.screenshot(
-                    path=str(Path("docs/screenshots") / f"03-home-{size}.png"),
+                    path=str(Path("docs/screenshots") / f"03-home-{size}.jpg"),
                     full_page=True,
+                    quality=92,
                 )
             page.get_by_text("Explore the demo").click()
             assert page.url.endswith("#preview")
+            for name, heading in [
+                ("Market research", "Assess an EV charging site"),
+                ("Product quality", "Review a sensor validation plan"),
+                ("Recruitment", "Plan a hiring pilot"),
+            ]:
+                page.get_by_text(name, exact=True).click()
+                expect(page.get_by_text(heading)).to_be_visible()
+                for summary in page.locator("article:visible summary").all():
+                    summary.click()
+                assert page.locator("article:visible details[open]").count() == 3
+                assert page.evaluate(
+                    "document.documentElement.scrollWidth <= innerWidth"
+                )
+            if not delayed and width == 390:
+                page.locator("#preview").screenshot(
+                    path="docs/screenshots/03-preview-mobile.jpg", quality=92
+                )
             page.get_by_text("System status").click()
             expect(page).to_have_url("http://127.0.0.1:3000/status")
             page.close()

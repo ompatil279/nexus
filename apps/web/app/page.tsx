@@ -1,3 +1,4 @@
+import { Preview } from "./preview";
 import {
 	ArrowUpRight,
 	ArrowRight,
@@ -131,21 +132,7 @@ export default function Home() {
 					</div>
 					<Network />
 				</div>
-				<section id="preview" className="border-t border-border py-10">
-					<h2 className="text-3xl font-semibold tracking-tight">
-						Sample workflow
-					</h2>
-					<ol className="mt-6 grid gap-5 md:grid-cols-3">
-						{roles.map(({ name, label }, i) => (
-							<li
-								className="rounded-xl border border-border bg-card p-5"
-								key={name}
-							>
-								0{i + 1} · {label} · {name}
-							</li>
-						))}
-					</ol>
-				</section>
+				<Preview />
 			</main>
 		</div>
 	);

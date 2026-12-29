@@ -24,7 +24,7 @@ npm ci
 npm run dev -- --hostname 127.0.0.1
 ```
 
-Open http://127.0.0.1:3000. The web server defaults to http://127.0.0.1:8000. Set API_ORIGIN in its shell for a custom upstream. Keep database credentials out of the web environment.
+Open http://127.0.0.1:3000 for the demo or http://127.0.0.1:3000/status for live service checks. The web server defaults to http://127.0.0.1:8000. Set API_ORIGIN in its shell for a custom upstream. Keep database credentials out of the web environment.
 
 Run `uv run python -m pytest`, `uv run ruff check nexus tests` and `uv run mypy nexus` in services/api. Run `npm test && npm run check && npm run build` in apps/web with the dev server stopped.
 
