@@ -7,3 +7,4 @@
 - Added a responsive status monitor, typed health proxy, outage tests and locked production build.
 - Added the shared dark theme, keyboard-accessible controls and /gallery with labelled sample data.
 - Moved the system monitor to /status. Added a server-rendered home page with three interactive sample projects.
+- Added local account registration, login, logout, persisted profile settings and auth throttling.
