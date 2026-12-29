@@ -13,3 +13,9 @@ Web client in apps/web and tests/status.py published in dd2134f. npm test passed
 The connected GitHub app creates the remote commits because interactive Git credentials are unavailable. Git fetch and ls-remote verify the resulting SHA and tree. No milestone creation operation in the connector. Use issue #1 and Phase 1 in ROADMAP.md. Verify clean checkout and CI before advancing.
 
 Clean GitHub clone at dd2134f passed uv sync --locked, Ruff, mypy, 4 pytest cases, npm ci --offline, 3 Node tests, TypeScript, Biome, production build and the four live browser runs with disposable PostgreSQL and Redis. The fresh checkout used local package caches and TCP services because this host lacks Docker. Workflow a9c2296 includes Compose, but a hosted result is still unverified. No claim of container parity.
+
+## Step 01 verified
+[PR #2](https://github.com/ompatil279/nexus/pull/2) at 6358cf0 passed [Verify Nexus](https://github.com/ompatil279/nexus/actions/runs/52587686312), including Compose service recovery. Six Chromium captures under docs/screenshots/01-*. No remaining technical acceptance gap. Phase 1 is tracked through issues because the connector lacks milestone creation.
+
+## Step 02
+Issue #3, feat/02-design-system stacked on feat/01-foundation. Scope the monitor styling, establish theme tokens and shadcn-style local controls, then test the gallery.

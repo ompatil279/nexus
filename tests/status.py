@@ -34,7 +34,7 @@ with sync_playwright() as pw:
         expect(page.locator("button")).to_be_enabled(timeout=8000)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.evaluate("document.fonts.ready")
-        path = Path("docs/screenshots") / f"01-{state}-{size}.png"
+        path = Path(os.getenv("SHOTS", "docs/screenshots")) / f"01-{state}-{size}.png"
         path.parent.mkdir(parents=True, exist_ok=True)
         page.screenshot(path=str(path), full_page=True)
         page.close()

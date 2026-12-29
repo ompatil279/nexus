@@ -87,7 +87,7 @@ export default function Status() {
 						? "Service degraded"
 						: "Database unavailable";
 	return (
-		<>
+		<div className="monitor">
 			<header>
 				<div>
 					<strong>
@@ -172,6 +172,6 @@ export default function Status() {
 					<small>Auto-refresh every 15s</small>
 				</footer>
 			</main>
-		</>
+		</div>
 	);
 }
