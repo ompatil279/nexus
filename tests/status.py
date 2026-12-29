@@ -1,4 +1,5 @@
 """Exercise the production web app with real dependencies."""
+
 import os
 import sys
 from pathlib import Path

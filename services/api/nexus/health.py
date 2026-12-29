@@ -13,6 +13,7 @@ from redis.backoff import NoBackoff
 
 
 class Settings(BaseSettings):
+    web_origin: str = "http://127.0.0.1:3000"
     database_url: SecretStr
     redis_url: SecretStr
     probe_timeout: float = Field(default=1.5, gt=0, le=3)

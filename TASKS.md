@@ -5,4 +5,5 @@
 - [x] Verify Docker Compose CI and record the run
 - [x] Step 02 theme tokens, controls, gallery and accessibility checks
 - [x] Step 03 animated landing page and interactive preview
-- [ ] Step 04 persistent authentication and onboarding
+- [x] Step 04 persistent authentication and onboarding
+- [ ] Step 05 workspace roles, expiring invitations and switcher

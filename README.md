@@ -13,6 +13,7 @@ test -f .env || (umask 077 && sed "s/replace_me/$(openssl rand -hex 20)/g" .env.
 docker compose up -d --wait
 cd services/api
 uv sync --locked
+uv run --env-file ../../.env python -m nexus.migrate
 uv run uvicorn nexus.main:create_app --factory --env-file ../../.env
 ```
 
@@ -44,3 +45,7 @@ services/api/.venv/bin/python tests/status.py ready
 Stop the API and run the same test with `offline`. Screenshots are written under docs/screenshots. Stop the web server and run `docker compose down` to retain the database volume.
 
 Visit /gallery for the interactive design system. Run services/api/.venv/bin/python tests/gallery.py against the production server for keyboard and axe checks.
+
+## Accounts
+
+Use Get started at http://127.0.0.1:3000. Use that exact origin for local account requests. Choose a fresh test password of 12–128 characters. Email verification, recovery and MFA are pending. Run tests/identity.py with DATABASE_URL configured and tests/account.py with both apps and Chromium against disposable services only. Both tests create users.

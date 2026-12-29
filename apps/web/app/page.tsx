@@ -124,7 +124,10 @@ export default function Home() {
 							Follow a project from its first research question to a reviewed
 							brief. See what each specialist contributes along the way.
 						</p>
-						<Button asChild className="mt-8 px-6 py-4">
+						<Button asChild className="mt-8 mr-4 px-6 py-4">
+							<a href="/account">Get started</a>
+						</Button>
+						<Button asChild variant="outline" className="mt-8 px-6 py-4">
 							<a href="#preview">
 								Explore the demo <ArrowRight size={18} />
 							</a>
