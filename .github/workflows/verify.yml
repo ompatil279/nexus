@@ -45,6 +45,7 @@ jobs:
           curl --retry 30 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/ -o /dev/null
           py=services/api/.venv/bin/python
           "$py" tests/gallery.py
+          "$py" tests/landing.py
           "$py" tests/status.py ready
           docker compose stop redis
           "$py" tests/status.py degraded

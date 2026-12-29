@@ -1,0 +1,132 @@
+.landing {
+	min-height: 100vh;
+	background: radial-gradient(ellipse at 78% 37%, #19173a, transparent 48%);
+}
+.network {
+	position: relative;
+	width: min(100%, 560px);
+	margin: auto;
+	isolation: isolate;
+}
+.network svg {
+	display: block;
+}
+.network > svg {
+	width: 100%;
+}
+.network figcaption {
+	text-align: center;
+	font-size: 13px;
+	color: #a4b1cc;
+}
+.core {
+	transform-origin: center;
+	animation: turn 4.6s ease-in-out both;
+}
+.relay {
+	animation: flow 4s linear;
+}
+.agent {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	border: 1px solid #484372;
+	background: #17182df5;
+	box-shadow: 0 10px 36px #02020b77;
+	border-radius: 14px;
+	padding: 12px 17px;
+	color: #b7bfda;
+	font-size: 13px;
+	animation: handoff 1.3s ease-out;
+}
+.agent b {
+	color: white;
+	letter-spacing: 0.09em;
+	font-size: 12px;
+}
+.agent svg {
+	color: #b197ff;
+}
+.agent:nth-of-type(2) {
+	animation-delay: 1.3s;
+}
+.agent:nth-of-type(3) {
+	animation-delay: 2.6s;
+}
+.agent:nth-of-type(2) svg {
+	color: #67e8f9;
+}
+.agent:nth-of-type(3) svg {
+	color: #6ee7b7;
+}
+@keyframes turn {
+	from {
+		transform: rotate(-65deg);
+	}
+	to {
+		transform: rotate(0);
+	}
+}
+@keyframes flow {
+	to {
+		stroke-dashoffset: -120;
+	}
+}
+@keyframes handoff {
+	50% {
+		box-shadow: 0 0 26px #764eff8c;
+		border-color: #b093ff;
+		transform: translateY(-5px);
+	}
+}
+@media (max-width: 530px) {
+	.agent {
+		padding: 7px;
+		gap: 5px;
+		font-size: 11px;
+	}
+	.agent b {
+		font-size: 10px;
+	}
+	.agent svg {
+		width: 14px;
+	}
+}
+.scenarios {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+.scenarios > div {
+	display: contents;
+}
+.scenarios article {
+	display: none;
+	order: 1;
+	flex-basis: 100%;
+	min-width: 0;
+}
+.scenarios label {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 14px;
+	font-weight: 550;
+	border: 1px solid var(--border);
+	background: var(--sidebar);
+	border-radius: 12px;
+	padding: 10px 15px;
+	cursor: pointer;
+}
+.scenarios input:checked + label {
+	background: var(--primary);
+	color: white;
+}
+.scenarios input:focus-visible + label {
+	outline: 3px solid var(--cyan);
+	outline-offset: 3px;
+}
+.scenarios input:checked ~ article {
+	display: block;
+}

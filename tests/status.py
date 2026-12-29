@@ -24,7 +24,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
     for size, width, height in [("desktop", 1440, 900), ("mobile", 390, 844)]:
         page = browser.new_page(viewport={"width": width, "height": height})
-        page.goto(base)
+        page.goto(base + "/status")
         expect(page.locator("h1")).to_have_text(title, timeout=15000)
         page.keyboard.press("Tab")
         expect(page.get_by_role("button", name="Refresh")).to_be_focused()
