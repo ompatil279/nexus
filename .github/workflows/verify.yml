@@ -1,0 +1,59 @@
+name: Verify Nexus
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: API checks
+        working-directory: services/api
+        run: |
+          uv sync --locked
+          uv run ruff check nexus tests ../../tests
+          uv run mypy nexus
+          uv run python -m pytest -q
+          uv run playwright install --with-deps chromium
+      - name: Web checks
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm test
+          npm run check
+          npm run build
+      - name: Verify recovery on real services
+        run: |
+          sed "s/replace_me/$(openssl rand -hex 20)/g" .env.example > .env
+          docker compose up -d --wait
+          trap 'docker compose down' EXIT
+          (cd services/api && exec .venv/bin/python -m uvicorn nexus.main:create_app --factory --env-file ../../.env) &
+          api=$!
+          (cd apps/web && npm start) &
+          curl --retry 30 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health/ready
+          curl --retry 30 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/ -o /dev/null
+          py=services/api/.venv/bin/python
+          "$py" tests/status.py ready
+          docker compose stop redis
+          "$py" tests/status.py degraded
+          docker compose up -d --wait redis
+          "$py" tests/status.py ready
+          kill "$api"
+          wait "$api" || true
+          "$py" tests/status.py offline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: status-browser
+          path: docs/screenshots/

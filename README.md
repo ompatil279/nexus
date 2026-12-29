@@ -1,0 +1,44 @@
+# NEXUS AI
+
+Autonomous AI workforce platform · [Roadmap](ROADMAP.md) · [Architecture](ARCHITECTURE.md) · [Progress](PROGRESS.md)
+
+The status screen reports live API, database and cache health. No hosted account or model key is required.
+
+## Local development
+
+Use Node 24, Python 3.12, uv and Docker Compose v2 on Linux or WSL2. From the repository root, create a private local configuration on first use. Preserve an existing .env when restarting.
+
+```sh
+test -f .env || (umask 077 && sed "s/replace_me/$(openssl rand -hex 20)/g" .env.example > .env)
+docker compose up -d --wait
+cd services/api
+uv sync --locked
+uv run uvicorn nexus.main:create_app --factory --env-file ../../.env
+```
+
+In a second terminal from the root:
+
+```sh
+cd apps/web
+npm ci
+npm run dev -- --hostname 127.0.0.1
+```
+
+Open http://127.0.0.1:3000. The web server defaults to http://127.0.0.1:8000. Set API_ORIGIN in its shell for a custom upstream. Keep database credentials out of the web environment.
+
+Run `uv run python -m pytest`, `uv run ruff check nexus tests` and `uv run mypy nexus` in services/api. Run `npm test && npm run check && npm run build` in apps/web with the dev server stopped.
+
+## Reproduce the outage test
+
+Use a dedicated stack. Run the production build with npm start and keep the API running. In a third terminal from the root:
+
+```sh
+services/api/.venv/bin/playwright install chromium
+services/api/.venv/bin/python tests/status.py ready
+docker compose stop redis
+services/api/.venv/bin/python tests/status.py degraded
+docker compose up -d --wait redis
+services/api/.venv/bin/python tests/status.py ready
+```
+
+Stop the API and run the same test with `offline`. Screenshots are written under docs/screenshots. Stop the web server and run `docker compose down` to retain the database volume.

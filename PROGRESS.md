@@ -7,3 +7,7 @@ The first slice implements services/api/nexus and services/api/tests. Python 3.1
 Continue Step 01 on feat/01-foundation. Verify typing, web client, local dependencies, production build, browser evidence and clean-clone recovery before Step 02. Use the supplied development guide and check the actual branch and PR first.
 
 Local verification update: mypy nexus passed for 3 source files. A TCP-only PostgreSQL 16.2 process and Redis 6.2 running on disposable test ports returned HTTP 200 ready, 503 degraded with PostgreSQL still online after Redis shutdown, and 200 ready after restart. Docker is unavailable locally. The Compose versions require a separate CI check.
+
+Web client in apps/web and tests/status.py published in dd2134f. npm test passed 3 cases, npm run check and npm run build passed. Chromium desktop 1440×900 and mobile 390×844 verified refresh with Tab and Enter, horizontal overflow, live ready → degraded → ready → offline. Screenshots under docs/screenshots. WSL2 instructions in README.md. Backend tests emit a Starlette TestClient deprecation warning. No migrations.
+
+The connected GitHub app creates the remote commits because interactive Git credentials are unavailable. Git fetch and ls-remote verify the resulting SHA and tree. No milestone creation operation in the connector. Use issue #1 and Phase 1 in ROADMAP.md. Verify clean checkout and CI before advancing.
