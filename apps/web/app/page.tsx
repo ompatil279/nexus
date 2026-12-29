@@ -1,176 +1,151 @@
-"use client";
 import {
-	Activity,
-	Database,
-	Layers3,
-	RefreshCw,
-	Server,
-	CircleCheck,
-	CircleAlert,
-	Radio,
+	ArrowUpRight,
+	ArrowRight,
+	ScanSearch,
+	ChartNoAxesCombined,
+	FileCheck2,
+	Layers,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { type Health, readHealth } from "../lib/health";
+import { Button } from "@/components/ui/button";
+import "./landing.css";
 
-function Waves() {
-	return (
-		<svg
-			aria-hidden="true"
-			className="waves"
-			viewBox="0 0 660 220"
-			preserveAspectRatio="none"
-		>
-			<defs>
-				<linearGradient id="wave">
-					<stop stopColor="#8052ff" stopOpacity="0" />
-					<stop offset=".38" stopColor="#9757ff" />
-					<stop offset=".7" stopColor="#506bff" />
-					<stop offset="1" stopColor="#22d3ee" />
-				</linearGradient>
-			</defs>
-			{Array.from({ length: 46 }, (_, i) => {
-				const path = `M0 ${140 + i} C180 ${200 - i * 4},210 ${-100 + i * 7},355 ${94 + i * 1.5} S530 ${238 - i * 6},680 ${20 + i * 3}`;
-				return (
-					<path
-						key={path}
-						d={path}
-						fill="none"
-						stroke="url(#wave)"
-						opacity=".6"
-						strokeWidth=".95"
-					/>
-				);
-			})}
-		</svg>
-	);
-}
-const services = [
-	{ key: "api", name: "API gateway", description: "FastAPI", icon: Server },
+export const metadata = { title: "Nexus AI · Autonomous AI workforce" };
+const roles = [
+	{ Icon: ScanSearch, name: "ORION", label: "Research", x: "4%", y: "25%" },
 	{
-		key: "postgres",
-		name: "Database",
-		description: "PostgreSQL",
-		icon: Database,
+		Icon: ChartNoAxesCombined,
+		name: "NOVA",
+		label: "Analysis",
+		x: "68%",
+		y: "8%",
 	},
-	{ key: "redis", name: "Cache & queue", description: "Redis", icon: Layers3 },
-] as const;
-export default function Status() {
-	const [data, setData] = useState<Health | null>();
-	const [time, setTime] = useState("");
-	const [busy, setBusy] = useState(false);
-	const pending = useRef(false);
-	const refresh = useCallback(async () => {
-		if (pending.current) return;
-		pending.current = true;
-		setBusy(true);
-		setData(await readHealth("/api/health"));
-		setTime(
-			`${new Date().toLocaleTimeString("en-GB", { timeZone: "UTC" })} UTC`,
-		);
-		pending.current = false;
-		setBusy(false);
-	}, []);
-	useEffect(() => {
-		void refresh();
-		const id = setInterval(refresh, 15000);
-		return () => clearInterval(id);
-	}, [refresh]);
-	const ok = data?.status === "ready";
-	const title =
-		data === undefined
-			? "Checking services…"
-			: !data
-				? "API unreachable"
-				: ok
-					? "All systems operational"
-					: data.status === "degraded"
-						? "Service degraded"
-						: "Database unavailable";
+	{ Icon: FileCheck2, name: "ARGUS", label: "Review", x: "65%", y: "73%" },
+];
+function Network() {
 	return (
-		<div className="monitor">
-			<header>
-				<div>
-					<strong>
-						<svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
-							<path fill="#996aff" d="M2 31V5h7l18 26h-9L9 18v13z" />
-							<path fill="#669aff" d="M34 5v26h-5L12 5h9l6 9V5z" />
-						</svg>
-						NEXUS <span>AI</span>
-					</strong>
-					<small>
-						<Radio size={16} /> System monitor
-					</small>
-				</div>
-			</header>
-			<main>
-				<section>
-					<div>
-						<p className="label">
-							<Activity size={16} /> SYSTEM STATUS
-						</p>
-						<h1 aria-live="polite">{title}</h1>
-						<p>
-							{data === undefined
-								? "Connecting to the API…"
-								: !data
-									? "Check the API connection and try again."
-									: ok
-										? "All three core services are responding."
-										: data.status === "degraded"
-											? "Redis is offline. Check the cache service."
-											: "Check PostgreSQL before starting new work."}
-						</p>
-					</div>
-					<Waves />
-				</section>
-				<div className="bar">
-					<h2>Core services</h2>
-					<button type="button" aria-disabled={busy} onClick={refresh}>
-						<RefreshCw size={15} />
-						{busy ? "Checking…" : "Refresh"}
-					</button>
-				</div>
-				<article>
-					{services.map(({ key, name, description, icon: Service }) => {
-						const probe = key === "api" ? null : data?.[key];
-						const online =
-							key === "api"
-								? data === undefined
-									? undefined
-									: !!data
-								: probe?.online;
+		<figure
+			className="network"
+			aria-label="Sample handoff from Orion to Nova to Argus"
+		>
+			<svg viewBox="0 0 500 500" aria-hidden="true">
+				<defs>
+					<linearGradient id="thread" x2="1" y2="1">
+						<stop stopColor="#cfacff" />
+						<stop offset=".35" stopColor="#9463ff" />
+						<stop offset=".65" stopColor="#457aff" />
+						<stop offset="1" stopColor="#64f7ff" />
+					</linearGradient>
+					<radialGradient id="glow">
+						<stop stopColor="#491caa" stopOpacity=".6" />
+						<stop offset="1" stopColor="#3911b9" stopOpacity="0" />
+					</radialGradient>
+				</defs>
+				<circle cx="250" cy="250" r="249" fill="url(#glow)" />
+				<g fill="none" stroke="#8175ef" strokeOpacity=".3">
+					<circle cx="250" cy="250" r="190" strokeDasharray="2 5" />
+					<circle cx="250" cy="250" r="216" />
+				</g>
+				<path
+					d="M92 154 Q244 244 396 79 L250 250 L396 396"
+					stroke="#7767dc"
+					strokeDasharray="4 8"
+					strokeWidth="2"
+					fill="none"
+					className="relay"
+				/>
+				<g className="core">
+					{Array.from({ length: 66 }, (_, i) => {
+						const a = (180 * i) / 66;
 						return (
-							<div className="row" key={key}>
-								<i>
-									<Service size={21} />
-								</i>
-								<div>
-									<b>{name}</b>
-									<p>{description}</p>
-								</div>
-								<code>{probe?.online ? `${probe.ms} ms` : ""}</code>
-								<span
-									className={online === undefined ? "" : online ? "up" : "down"}
-								>
-									{online === undefined ? null : online ? (
-										<CircleCheck size={15} />
-									) : (
-										<CircleAlert size={15} />
-									)}
-									{online === undefined
-										? "Unknown"
-										: online
-											? "Operational"
-											: "Offline"}
-								</span>
-							</div>
+							<ellipse
+								key={a}
+								cx="250"
+								cy="250"
+								rx={115 + 21 * Math.cos((a * Math.PI) / 30)}
+								ry={42 + 10 * Math.sin((a * Math.PI) / 45)}
+								transform={`rotate(${a} 250 250)`}
+								fill="none"
+								stroke="url(#thread)"
+								opacity=".83"
+								strokeWidth="1.15"
+							/>
 						);
 					})}
-				</article>
-				<footer>
-					<small>Last checked {time || "—"}</small>
-					<small>Auto-refresh every 15s</small>
-				</footer>
+				</g>
+				<path
+					transform="translate(232 232)"
+					fill="white"
+					d="M2 31V5h7l18 26h-9L9 18v13zM34 5v26h-5L12 5h9l6 9V5z"
+				/>
+			</svg>
+			{roles.map(({ Icon, name, label, x, y }) => (
+				<div key={name} style={{ left: x, top: y }} className="agent">
+					<Icon size={18} aria-hidden />
+					<div>
+						<b>{name}</b>
+						<div>{label}</div>
+					</div>
+				</div>
+			))}
+			<figcaption>Sample task handoff</figcaption>
+		</figure>
+	);
+}
+export default function Home() {
+	return (
+		<div className="landing">
+			<header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-6 md:px-12">
+				<div className="flex items-center gap-2 text-xl font-bold tracking-wider">
+					<Layers className="text-violet-400" /> NEXUS{" "}
+					<span className="text-violet-400">AI</span>
+				</div>
+				<a
+					href="/status"
+					className="inline-flex items-center gap-1 text-sm text-slate-300 hover:text-white"
+				>
+					System status <ArrowUpRight size={16} />
+				</a>
+			</header>
+			<main className="mx-auto max-w-7xl px-5 md:px-12">
+				<div className="grid items-center gap-4 py-12 lg:grid-cols-2 lg:py-16">
+					<div>
+						<p className="mb-6 text-xs font-semibold tracking-[.18em] text-violet-300">
+							AUTONOMOUS AI WORKFORCE
+						</p>
+						<h1 className="text-[clamp(2.4rem,5.3vw,5rem)] leading-[1.04] font-semibold tracking-[-.055em]">
+							One command.
+							<br />
+							<span className="bg-linear-to-r from-violet-400 via-indigo-400 to-cyan-300 bg-clip-text text-transparent">
+								Multiple minds.
+							</span>
+						</h1>
+						<p className="mt-7 max-w-md text-lg leading-relaxed text-slate-300">
+							Follow a project from its first research question to a reviewed
+							brief. See what each specialist contributes along the way.
+						</p>
+						<Button asChild className="mt-8 px-6 py-4">
+							<a href="#preview">
+								Explore the demo <ArrowRight size={18} />
+							</a>
+						</Button>
+					</div>
+					<Network />
+				</div>
+				<section id="preview" className="border-t border-border py-10">
+					<h2 className="text-3xl font-semibold tracking-tight">
+						Sample workflow
+					</h2>
+					<ol className="mt-6 grid gap-5 md:grid-cols-3">
+						{roles.map(({ name, label }, i) => (
+							<li
+								className="rounded-xl border border-border bg-card p-5"
+								key={name}
+							>
+								0{i + 1} · {label} · {name}
+							</li>
+						))}
+					</ol>
+				</section>
 			</main>
 		</div>
 	);
