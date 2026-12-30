@@ -8,4 +8,5 @@
 - [x] Step 04 persistent authentication and onboarding
 - [x] Step 05 workspace roles, expiring invitations and switcher
 - [x] Step 06 project and run schema, data fixtures and backup tests
-- [ ] Step 07 dashboard aggregates and drill-downs
+- [x] Step 07 dashboard aggregates and drill-downs
+- [ ] Step 08 navigation, search and deep links

@@ -129,6 +129,9 @@ export default function Workspaces() {
 									))}
 								</select>
 							</label>
+							<Button asChild className="mt-4">
+								<a href={`/dashboard/${workspace.id}`}>Open dashboard</a>
+							</Button>
 							<h2 className="mt-7 flex items-center gap-2 text-xl font-semibold">
 								<Users className="text-violet-300" /> Organization members
 							</h2>

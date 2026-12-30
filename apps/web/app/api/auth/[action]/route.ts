@@ -12,6 +12,8 @@ async function forward(
 					"login",
 					"logout",
 					"preferences",
+					"dashboard",
+					"project",
 					"create",
 					"members",
 					"change",
