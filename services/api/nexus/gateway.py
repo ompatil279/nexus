@@ -13,6 +13,17 @@ from .contracts import Capabilities, Completion, Delta, Done, Event, Failure, Us
 
 class Models(BaseSettings):
     ollama_model: str = "smollm2:135m"
+    ollama_alternatives: list[str] = []
+
+    def local_models(self) -> list[str]:
+        return list(
+            dict.fromkeys(
+                name
+                for name in [self.ollama_model, *self.ollama_alternatives]
+                if name.strip() and "cloud" not in name.lower()
+            )
+        )
+
     hosted_model: str = "gpt-4o-mini"
     hosted_key: SecretStr | None = None
 

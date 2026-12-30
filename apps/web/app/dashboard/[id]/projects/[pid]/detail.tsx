@@ -1,4 +1,5 @@
 "use client";
+import { Chat } from "../../../chat";
 import {
 	QueryClient,
 	QueryClientProvider,
@@ -40,6 +41,7 @@ function Body({ id, pid }: { id: string; pid: string }) {
 			<h1 className="mb-8 text-4xl font-semibold wrap-anywhere">
 				{q.data.project.name}
 			</h1>
+			<Chat id={id} pid={pid} />
 			<Card>
 				<h2 className="text-xl font-semibold">Run history</h2>
 				<Project wid={id} id={pid} />

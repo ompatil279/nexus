@@ -1,4 +1,5 @@
 "use client";
+import { NewProject } from "../new-project";
 import {
 	QueryClient,
 	QueryClientProvider,
@@ -155,6 +156,7 @@ function Overview({ id }: { id: string }) {
 						</option>
 					))}
 				</select>
+				<NewProject id={id} />
 			</header>
 			<div className="my-9 flex flex-wrap items-end justify-between gap-4">
 				<div>
