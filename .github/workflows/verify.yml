@@ -48,6 +48,7 @@ jobs:
           py=services/api/.venv/bin/python
           (cd services/api && uv run --env-file ../../.env python ../../tests/identity.py)
           (cd services/api && uv run --env-file ../../.env python ../../tests/tenants.py)
+          uv run --project services/api --env-file .env python tests/dashboard.py
           "$py" tests/gallery.py
           "$py" tests/landing.py
           "$py" tests/account.py
