@@ -12,3 +12,4 @@
 - Added project, run, event and artifact storage plus isolated database restore checks.
 - Added a live workspace dashboard, workload chart, recent projects and a run detail dialog.
 - Added a collapsible desktop sidebar, mobile drawer, scoped project search and project deep links.
+- Added local Ollama and optional hosted streaming contracts with explicit external approval.

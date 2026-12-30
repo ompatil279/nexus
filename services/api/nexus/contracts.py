@@ -23,7 +23,7 @@ class Capabilities(BaseModel):
     provider: Literal["ollama", "hosted"]
     model: str
     local: bool
-    available: bool
+    configured: bool
     stream: bool = True
     tools: bool = False
 

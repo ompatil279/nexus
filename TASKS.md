@@ -12,4 +12,5 @@
 - [x] Step 08 navigation, search and deep links
 
 ## Core AI engineering
-- [ ] Step 09 model gateway, local streaming and cancellation
+- [x] Step 09 model gateway, local streaming and cancellation
+- [ ] Step 10 scoped chat, persistence, stop and retry
