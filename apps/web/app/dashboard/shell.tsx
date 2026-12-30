@@ -2,6 +2,7 @@
 import { Palette } from "./palette";
 import { useState } from "react";
 import {
+	Bot,
 	PanelLeft,
 	Menu,
 	LayoutDashboard,
@@ -19,11 +20,13 @@ export function Shell({
 	id,
 	role,
 	project,
+	studio = false,
 }: {
 	children: React.ReactNode;
 	id: string;
 	role: string;
 	project?: string;
+	studio?: boolean;
 }) {
 	const [collapsed, setCollapsed] = useState(false);
 	const links = [
@@ -32,6 +35,7 @@ export function Shell({
 			href: `/dashboard/${id}`,
 			Icon: LayoutDashboard,
 		},
+		{ label: "Agent Studio", href: `/dashboard/${id}/studio`, Icon: Bot },
 		{ label: "Workspaces", href: "/workspaces", Icon: Building2 },
 		...(role === "member"
 			? []
@@ -52,7 +56,9 @@ export function Shell({
 					<a
 						key={label}
 						href={href}
-						aria-current={i === 0 && !project ? "page" : undefined}
+						aria-current={
+							i === (studio ? 1 : 0) && !project ? "page" : undefined
+						}
 						aria-label={label}
 						title={label}
 						className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-slate-300 hover:bg-card aria-[current=page]:bg-violet-500/20 aria-[current=page]:text-violet-200"
@@ -122,6 +128,7 @@ export function Shell({
 					>
 						<a href="/workspaces">Workspaces</a> /{" "}
 						<a href={`/dashboard/${id}`}>Overview</a>
+						{studio && <span>/ Agent Studio</span>}
 						{project && <span className="break-all">/ {project}</span>}
 					</nav>
 					<Palette id={id} />

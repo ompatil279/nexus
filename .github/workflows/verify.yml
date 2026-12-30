@@ -50,6 +50,7 @@ jobs:
           "$py" tests/chat_api.py
           PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/agent_versions.py
           "$py" tests/chat_browser.py
+          "$py" tests/studio.py
           (cd services/api && uv run --env-file ../../.env python ../../tests/identity.py)
           (cd services/api && uv run --env-file ../../.env python ../../tests/tenants.py)
           uv run --project services/api --env-file .env python tests/dashboard.py

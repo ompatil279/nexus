@@ -20,3 +20,10 @@
 These are engineering targets to validate through development and benchmarking.
 
 ---
+
+## Step 12 measurements
+
+- Eight Next.js page files from find apps/web/app -name page.tsx.
+- 25 paths in create_app().openapi()["paths"] and 17 CREATE TABLE statements through migration 007, excluding migration history.
+- 36 role definitions. The sandbox uses a single local provider. No autonomous worker benchmarks yet.
+- 36 API unit tests and seven web unit tests. Browser and integration scripts are counted separately from these totals. No coverage percentage measured.

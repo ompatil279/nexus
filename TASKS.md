@@ -15,4 +15,5 @@
 - [x] Step 09 model gateway, local streaming and cancellation
 - [x] Step 10 scoped chat, persistence, stop and retry
 - [x] Step 11 versioned agent definitions
-- [ ] Step 12 Agent Studio, drafts and preview
+- [x] Step 12 Agent Studio, drafts and preview
+- [ ] Step 13 editable plans, dependency validation and acceptance

@@ -9,6 +9,7 @@ from pydantic import Field
 
 from .definitions import ROLES, Definition, catalogue
 from .gateway import Models
+from .preview import Preview, sandbox
 from .workspaces import Workspace, access
 
 
@@ -59,6 +60,29 @@ def routes(
     User = Annotated[dict[str, Any], Depends(identity)]
     Db = Annotated[Any, Depends(database)]
 
+    @router.post("/preview")
+    async def preview(body: Preview, user: User, db: Db) -> dict[str, str]:
+        await editor(db, body.workspace_id, user["id"])
+        return await sandbox(body)
+
+    @router.post("/draft")
+    async def draft(body: Publish, user: User, db: Db) -> dict[str, bool]:
+        await editor(db, body.workspace_id, user["id"])
+        if body.agent_id and not await db.fetchval(
+            "SELECT 1 FROM agents WHERE workspace_id=$1 AND id=$2",
+            body.workspace_id,
+            body.agent_id,
+        ):
+            raise HTTPException(404, "Agent unavailable")
+        await db.execute(
+            """INSERT INTO studio_drafts(workspace_id,user_id,content) VALUES($1,$2,$3)
+         ON CONFLICT(workspace_id,user_id) DO UPDATE SET content=excluded.content,saved_at=now()""",
+            body.workspace_id,
+            user["id"],
+            body.model_dump_json(),
+        )
+        return {"saved": True}
+
     @router.post("/agents")
     async def listing(body: Workspace, user: User, db: Db) -> dict[str, Any]:
         member = await access(db, body.workspace_id, user["id"])
@@ -67,7 +91,15 @@ def routes(
             FROM agent_revisions WHERE workspace_id=$1 ORDER BY agent_id,revision DESC""",
             body.workspace_id,
         )
+        draft_json = await db.fetchval(
+            "SELECT content FROM studio_drafts WHERE workspace_id=$1 AND user_id=$2",
+            body.workspace_id,
+            user["id"],
+        )
         return {
+            "draft": json.loads(draft_json)
+            if draft_json and member["role"] != "member"
+            else None,
             "editable": member["role"] in ("owner", "admin"),
             "models": Models().local_models(),
             "templates": catalogue(),
