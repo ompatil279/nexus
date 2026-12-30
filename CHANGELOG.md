@@ -18,3 +18,4 @@
 - Added Agent Studio with role templates, personal drafts, version restoration and isolated local test chat.
 - Added editable project plans with local AI or offline rules, dependency checks, cost limits and revision-specific acceptance.
 - Added LangGraph execution, a local worker, cancellation, checkpoint recovery and idempotent final artifacts.
+- Added transactional, ordered and deduplicated agent handoffs scoped to each run.

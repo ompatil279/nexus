@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 import asyncpg
 from dashboard import account
 
-from nexus.handoffs import Handoff, enqueue
+from nexus.handoffs import Handoff, deliver, enqueue
 
 
 async def check():
@@ -54,6 +54,7 @@ async def check():
         )
         assert await enqueue(db, key, second)
         assert not await enqueue(db, key, second)
+        assert await deliver(db, key) == 0
         for scope, msg, exc in [
             (foreign, first, ValueError),
             (
@@ -84,6 +85,26 @@ async def check():
             )
             == 2
         )
+        interrupted = db.transaction()
+        await interrupted.start()
+        assert await deliver(db, key) == 2
+        await interrupted.rollback()
+        assert not await db.fetchval(
+            "SELECT count(*) FROM run_events WHERE run_id=$1", key[2]
+        )
+        async with db.transaction():
+            assert await deliver(db, key) == 2
+            assert await deliver(db, key) == 0
+        assert not await enqueue(db, key, first)
+        assert await deliver(db, key) == 0
+        delivered = await db.fetch(
+            "SELECT payload->>'correlation_id' AS cid FROM run_events WHERE run_id=$1 ORDER BY sequence",
+            key[2],
+        )
+        assert [r["cid"] for r in delivered] == [
+            str(first.correlation_id),
+            str(second.correlation_id),
+        ]
         print("Atomic outbox, duplicate and cross-project checks passed")
     finally:
         await db.close()

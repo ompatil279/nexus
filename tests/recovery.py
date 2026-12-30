@@ -63,6 +63,13 @@ async def check():
     assert (
         calls.count("T02") == 1 and calls.count("T03") == 2 and calls.count("T04") == 1
     )
+    assert (
+        await other.fetchval(
+            "SELECT count(*) FROM run_events WHERE run_id=$1 AND kind='agent.handoff'",
+            run["run_id"],
+        )
+        == 5
+    )
     summary = c.post("run-result", json={**scope, **run}).json()
     assert summary["status"] == "completed" and "T05" in summary["output"]
     assert (
