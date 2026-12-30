@@ -8,6 +8,7 @@ from uuid import UUID
 import asyncpg
 
 from .definitions import Definition
+from .handoffs import deliver, dispatch
 from .health import Settings
 from .orchestration import Results, execute, local
 from .planning import Plan, Task
@@ -40,6 +41,20 @@ async def work(db: Any, key: Key, handler: Handler = local) -> None:
     prior = {k: r["result"] for k, r in rows.items() if r["result"] is not None}
     lock = asyncio.Lock()
 
+    async def checkpoint(step: str) -> None:
+        await dispatch(
+            db,
+            key,
+            rows[step]["id"],
+            [rows[t.key]["id"] for t in plan.tasks if step in t.needs],
+        )
+
+    async with db.transaction():
+        await db.fetchval("SELECT 1 FROM runs WHERE " + where + " FOR UPDATE", *key)
+        for step in prior:
+            await checkpoint(step)
+    await deliver(db, key)
+
     async def invoke(t: Task, inputs: Results) -> str:
         r = rows[t.key]
         async with lock:
@@ -55,14 +70,24 @@ async def work(db: Any, key: Key, handler: Handler = local) -> None:
             plan.goal, t, inputs, Definition.model_validate_json(r["settings"])
         )
         async with lock:
-            await db.execute(
-                "UPDATE tasks SET status='completed',result=$5 WHERE "
-                + child
-                + " AND id=$4 AND status='running'",
-                *key,
-                r["id"],
-                value,
-            )
+            async with db.transaction():
+                if (
+                    await db.fetchval(
+                        "SELECT status FROM runs WHERE " + where + " FOR UPDATE", *key
+                    )
+                    != "running"
+                ):
+                    raise RuntimeError("Run stopped")
+                await db.execute(
+                    "UPDATE tasks SET status='completed',result=$5 WHERE "
+                    + child
+                    + " AND id=$4 AND status='running'",
+                    *key,
+                    r["id"],
+                    value,
+                )
+                await checkpoint(t.key)
+            await deliver(db, key)
         return value
 
     job = asyncio.create_task(execute(plan, invoke, prior))
