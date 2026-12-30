@@ -175,6 +175,9 @@ export default function Account() {
 								<h2 className="text-xl">{user?.display_name}</h2>
 								<p className="text-muted-foreground">{user?.email}</p>
 								<p className="capitalize">{user?.focus}</p>
+								<Button asChild className="mr-3">
+									<a href="/workspaces">Workspaces</a>
+								</Button>
 								<Button
 									type="button"
 									disabled={busy}

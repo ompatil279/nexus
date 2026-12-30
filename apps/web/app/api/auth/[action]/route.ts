@@ -6,8 +6,18 @@ async function forward(
 	const { action } = await context.params;
 	if (
 		!(request.method === "GET"
-			? action === "session"
-			: ["signup", "login", "logout", "preferences"].includes(action))
+			? ["session", "workspaces"].includes(action)
+			: [
+					"signup",
+					"login",
+					"logout",
+					"preferences",
+					"create",
+					"members",
+					"change",
+					"invite",
+					"join",
+				].includes(action))
 	)
 		return new Response(null, { status: 404 });
 	const headers = new Headers({ "content-type": "application/json" });
