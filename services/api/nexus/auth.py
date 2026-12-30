@@ -12,6 +12,7 @@ from pydantic import BaseModel, EmailStr, Field, SecretStr, StringConstraints
 from redis.asyncio import Redis
 from redis.exceptions import RedisError
 
+from . import workspaces
 from .health import Settings
 
 hasher = PasswordHasher()
@@ -207,4 +208,5 @@ def routes(settings: Settings) -> APIRouter:
         )
         return {"signed_out": True}
 
+    workspaces.routes(router, identity, database)
     return router

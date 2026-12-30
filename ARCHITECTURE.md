@@ -19,3 +19,7 @@ Reserve apps/{landing-page,admin} for independent front ends if required. Extrac
 Apply versioned SQL with python -m nexus.migrate from services/api before API startup. The transaction takes an advisory lock and verifies applied checksums. Back up before upgrades. Roll back code while retaining additive tables, or restore the pre-upgrade backup in an isolated database.
 
 Store Argon2id hashes, random opaque session tokens in HttpOnly SameSite=Lax cookies and token digests in PostgreSQL. Sessions expire after eight hours. A custom header and exact Origin are mandatory on mutations. Configure WEB_ORIGIN on the API to match the public web origin. HTTPS uses a Secure __Host- cookie. Only loopback development on port 3000 permits HTTP. Keep FastAPI internal. Redis limits signup and login per account and globally and refuses authentication if unavailable. These development limits need review before public rollout.
+
+## 005 · Organization boundary
+
+Membership applies to every workspace in the organization. Owners manage roles and admins may create workspaces and invite members. All membership changes serialize on the organization row. Removing or changing a role revokes that user's outstanding invites. Invitation tokens are random, stored as digests and consumed by one transactional delete bound to the authenticated email and a 24-hour deadline. The issuer must deliver the code privately. There is no email delivery or verified mailbox ownership yet.

@@ -46,6 +46,7 @@ jobs:
           curl --retry 30 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/ -o /dev/null
           py=services/api/.venv/bin/python
           (cd services/api && uv run --env-file ../../.env python ../../tests/identity.py)
+          (cd services/api && uv run --env-file ../../.env python ../../tests/tenants.py)
           "$py" tests/gallery.py
           "$py" tests/landing.py
           "$py" tests/account.py
