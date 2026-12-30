@@ -21,6 +21,10 @@ class Workspace(BaseModel):
     workspace_id: UUID
 
 
+class Project(Workspace):
+    project_id: UUID
+
+
 class Invite(Workspace):
     email: EmailStr
     role: Literal["admin", "member"]
@@ -188,3 +192,62 @@ def routes(
                     org,
                 )
             }
+
+    @router.post("/dashboard")
+    async def dashboard(body: Workspace, user: User, db: Db) -> dict[str, Any]:
+        wid = body.workspace_id
+        async with db.transaction(isolation="repeatable_read", readonly=True):
+            await access(db, wid, user["id"])
+            totals = await db.fetchrow(
+                """
+              SELECT (SELECT count(*) FROM projects WHERE workspace_id=$1) projects,
+                     (SELECT count(*) FROM agents WHERE workspace_id=$1) agents,
+                     (SELECT count(*) FROM artifacts WHERE workspace_id=$1) artifacts,
+                     (SELECT count(*) FROM run_events WHERE workspace_id=$1) events,
+                     count(*) tasks, count(*) FILTER(WHERE status='completed') completed
+              FROM tasks WHERE workspace_id=$1""",
+                wid,
+            )
+            runs = await db.fetch(
+                "SELECT status,count(*) AS total FROM runs WHERE workspace_id=$1 GROUP BY status ORDER BY status",
+                wid,
+            )
+            workload = await db.fetch(
+                """SELECT a.id,a.name,a.role,count(t.id) AS assigned,
+             count(t.id) FILTER(WHERE t.status='running') AS running,
+             count(t.id) FILTER(WHERE t.status='completed') AS completed
+             FROM agents a LEFT JOIN tasks t ON a.workspace_id=t.workspace_id AND a.id=t.agent_id
+             WHERE a.workspace_id=$1 GROUP BY a.workspace_id,a.id ORDER BY running DESC,assigned DESC,a.name LIMIT 30""",
+                wid,
+            )
+            recent = await db.fetch(
+                """SELECT p.id,p.name,p.created_at,
+              (SELECT count(*) FROM runs WHERE workspace_id=p.workspace_id AND project_id=p.id) AS runs
+              FROM projects p WHERE workspace_id=$1 ORDER BY p.created_at DESC,p.id LIMIT 20""",
+                wid,
+            )
+        return {
+            "totals": dict(totals),
+            "runs": [dict(r) for r in runs],
+            "workload": [dict(r) for r in workload],
+            "projects": [dict(r) for r in recent],
+        }
+
+    @router.post("/project")
+    async def project(body: Project, user: User, db: Db) -> dict[str, Any]:
+        await access(db, body.workspace_id, user["id"])
+        row = await db.fetchrow(
+            "SELECT id,name,created_at FROM projects WHERE workspace_id=$1 AND id=$2",
+            body.workspace_id,
+            body.project_id,
+        )
+        if not row:
+            raise HTTPException(404, "Project unavailable")
+        runs = await db.fetch(
+            """SELECT r.id,r.status,r.created_at,count(t.id) tasks FROM runs r LEFT JOIN tasks t
+            ON (r.workspace_id,r.project_id,r.id)=(t.workspace_id,t.project_id,t.run_id)
+            WHERE r.workspace_id=$1 AND r.project_id=$2 GROUP BY r.workspace_id,r.project_id,r.id ORDER BY r.created_at DESC LIMIT 50""",
+            body.workspace_id,
+            body.project_id,
+        )
+        return {"project": dict(row), "runs": [dict(r) for r in runs]}

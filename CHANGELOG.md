@@ -10,3 +10,4 @@
 - Added local account registration, login, logout, persisted profile settings and auth throttling.
 - Added organization roles, membership changes, workspace switching and private invitation codes.
 - Added project, run, event and artifact storage plus isolated database restore checks.
+- Added a live workspace dashboard, workload chart, recent projects and a run detail dialog.

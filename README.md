@@ -55,3 +55,5 @@ From My profile open Workspaces. Create an organization, then add workspaces. Me
 ## Disposable restore rehearsal
 
 With the local Compose database running, run `USE_COMPOSE=1 uv run --project services/api --env-file .env bash tests/restore.sh` from the root. Use the default local database URL format without query parameters. The test creates and cleans up two randomly named databases. It checks empty installation, upgrade from populated migration 002, replay, tenant constraints, a custom-format dump and restore, and all public table counts. Never use production credentials for the fixture tests.
+
+Open the dashboard from Workspaces. New organizations start empty. The dashboard screenshots show the test fixture loaded by tests/overview.py, which requires a disposable database. The app never seeds sample projects automatically.
