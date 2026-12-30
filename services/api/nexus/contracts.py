@@ -17,6 +17,7 @@ class Completion(BaseModel):
     provider: Literal["ollama", "hosted"] = "ollama"
     allow_external: bool = False
     max_tokens: int = Field(default=256, ge=1, le=2048)
+    output_schema: dict[str, object] | None = None
 
 
 class Capabilities(BaseModel):
