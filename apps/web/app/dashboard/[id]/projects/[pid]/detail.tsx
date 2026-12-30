@@ -1,0 +1,64 @@
+"use client";
+import {
+	QueryClient,
+	QueryClientProvider,
+	useQuery,
+} from "@tanstack/react-query";
+import { useState } from "react";
+import { Shell } from "../../../shell";
+import { fetchData, Project } from "../../dashboard";
+import { Card, Skeleton } from "@/components/ui/card";
+function Body({ id, pid }: { id: string; pid: string }) {
+	const q = useQuery({
+		queryKey: ["project", id, pid],
+		queryFn: () =>
+			fetchData<{ project: { name: string }; runs: unknown[] }>("project", {
+				workspace_id: id,
+				project_id: pid,
+			}),
+	});
+	const spaces = useQuery({
+		queryKey: ["spaces"],
+		queryFn: () => fetchData<{ id: string; role: string }[]>("workspaces"),
+	});
+	if (q.isError || spaces.isError)
+		return (
+			<main className="mx-auto max-w-lg p-8">
+				<h1 className="text-2xl">Project unavailable</h1>
+				<a href="/workspaces" className="mt-4 block text-violet-300">
+					Return to workspaces
+				</a>
+			</main>
+		);
+	if (!q.data || !spaces.data) return <Skeleton className="h-52" />;
+	return (
+		<Shell
+			id={id}
+			role={spaces.data.find((w) => w.id === id)?.role ?? "member"}
+			project={q.data.project.name}
+		>
+			<h1 className="mb-8 text-4xl font-semibold wrap-anywhere">
+				{q.data.project.name}
+			</h1>
+			<Card>
+				<h2 className="text-xl font-semibold">Run history</h2>
+				<Project wid={id} id={pid} />
+			</Card>
+		</Shell>
+	);
+}
+export default function Detail({ id, pid }: { id: string; pid: string }) {
+	const [client] = useState(
+		() =>
+			new QueryClient({
+				defaultOptions: {
+					queries: { retry: false, staleTime: 1000, gcTime: 0 },
+				},
+			}),
+	);
+	return (
+		<QueryClientProvider client={client}>
+			<Body id={id} pid={pid} />
+		</QueryClientProvider>
+	);
+}

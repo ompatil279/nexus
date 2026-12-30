@@ -1,4 +1,5 @@
 "use client";
+import { Palette } from "./palette";
 import { useState } from "react";
 import {
 	PanelLeft,
@@ -123,6 +124,7 @@ export function Shell({
 						<a href={`/dashboard/${id}`}>Overview</a>
 						{project && <span className="break-all">/ {project}</span>}
 					</nav>
+					<Palette id={id} />
 				</div>
 				{children}
 			</main>

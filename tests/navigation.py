@@ -40,6 +40,38 @@ with sync_playwright() as pw:
             page.screenshot(path="docs/screenshots/08-drawer-mobile.jpg", quality=90)
             page.keyboard.press("Escape")
             expect(page.get_by_label("Open navigation")).to_be_focused()
+        page.keyboard.press("Control+k")
+        search = page.get_by_label("Project name")
+        search.fill("no match 123")
+        expect(page.get_by_text("No matching projects")).to_be_visible()
+        search.fill("recruit")
+        target = page.get_by_role("dialog").get_by_role(
+            "link", name="Sample recruitment pilot"
+        )
+        expect(target).to_be_visible()
+        page.screenshot(path=f"docs/screenshots/08-search-{size}.jpg", quality=90)
+        search.press("Tab")
+        expect(target).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(page.get_by_text("Run history")).to_be_visible()
+        page.reload()
+        expect(page.get_by_text("2 tasks")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.screenshot(path=f"docs/screenshots/08-project-{size}.jpg", quality=90)
+        stranger = account()
+        page.context.add_cookies(
+            [
+                {
+                    "name": "nexus_local",
+                    "value": stranger.cookies["nexus_local"],
+                    "url": base,
+                    "httpOnly": True,
+                }
+            ]
+        )
+        page.reload()
+        expect(page.get_by_text("Project unavailable")).to_be_visible()
+        expect(page.get_by_text("Sample recruitment pilot")).to_have_count(0)
         page.close()
         print(size, "passed")
     browser.close()

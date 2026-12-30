@@ -9,4 +9,7 @@
 - [x] Step 05 workspace roles, expiring invitations and switcher
 - [x] Step 06 project and run schema, data fixtures and backup tests
 - [x] Step 07 dashboard aggregates and drill-downs
-- [ ] Step 08 navigation, search and deep links
+- [x] Step 08 navigation, search and deep links
+
+## Core AI engineering
+- [ ] Step 09 model gateway, local streaming and cancellation

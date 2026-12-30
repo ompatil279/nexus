@@ -21,6 +21,10 @@ class Workspace(BaseModel):
     workspace_id: UUID
 
 
+class Search(Workspace):
+    query: str = Field(max_length=120)
+
+
 class Project(Workspace):
     project_id: UUID
 
@@ -251,3 +255,13 @@ def routes(
             body.project_id,
         )
         return {"project": dict(row), "runs": [dict(r) for r in runs]}
+
+    @router.post("/search")
+    async def search(body: Search, user: User, db: Db) -> list[dict[str, Any]]:
+        await access(db, body.workspace_id, user["id"])
+        rows = await db.fetch(
+            """SELECT id,name FROM projects WHERE workspace_id=$1 AND strpos(lower(name),lower($2))>0 ORDER BY created_at DESC,id LIMIT 20""",
+            body.workspace_id,
+            body.query.strip(),
+        )
+        return [dict(r) for r in rows]

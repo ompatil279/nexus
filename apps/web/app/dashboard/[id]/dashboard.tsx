@@ -54,7 +54,7 @@ type Summary = {
 		running: number;
 	}[];
 };
-async function fetchData<T>(path: string, body?: object): Promise<T> {
+export async function fetchData<T>(path: string, body?: object): Promise<T> {
 	const r = await fetch(`/api/auth/${path}`, {
 		method: body ? "POST" : "GET",
 		headers: { "X-Nexus-Request": "1", "Content-Type": "application/json" },
@@ -66,7 +66,7 @@ async function fetchData<T>(path: string, body?: object): Promise<T> {
 		throw Error("Workspace unavailable. Check your access and try again.");
 	return r.json();
 }
-function Project({ wid, id }: { wid: string; id: string }) {
+export function Project({ wid, id }: { wid: string; id: string }) {
 	const q = useQuery({
 		queryKey: ["project", wid, id],
 		queryFn: () =>
@@ -251,6 +251,12 @@ function Overview({ id }: { id: string }) {
 										Latest runs and task counts
 									</DialogDescription>
 									<Project id={p.id} wid={id} />
+									<a
+										className="block my-4 text-violet-300"
+										href={`/dashboard/${id}/projects/${p.id}`}
+									>
+										Open project
+									</a>
 									<DialogClose asChild>
 										<Button variant="outline">Close</Button>
 									</DialogClose>
