@@ -43,3 +43,9 @@ erDiagram
   runs ||--o{ run_events : records
   tasks ||--o{ artifacts : produces
 ```
+
+## 010 · Project chat
+
+Migration 004 keys conversations by workspace, project and account. Each turn has a client-generated UUID. A partial unique index serializes live responses per thread. Stream attempts update only their own revision, so a late response cannot overwrite a retry. On delivery failure, a stale in-progress turn is recoverable after three minutes. Conversation text is persisted in PostgreSQL and requires the same access and backup protections as other private data.
+
+Migration 005 records the selected model per attempt on the turn. Existing turns can have a null model. The API checks a local allowlist before taking the conversation lock. Retry replaces the attempted completion on the same row. A page reload reads saved fragments and polls every 1.5 seconds until terminal. Inactive streams older than three minutes become retryable on access.

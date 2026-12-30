@@ -48,6 +48,7 @@ jobs:
           py=services/api/.venv/bin/python
           "$py" tests/model_fixture.py &
           "$py" tests/chat_api.py
+          "$py" tests/chat_browser.py
           (cd services/api && uv run --env-file ../../.env python ../../tests/identity.py)
           (cd services/api && uv run --env-file ../../.env python ../../tests/tenants.py)
           uv run --project services/api --env-file .env python tests/dashboard.py

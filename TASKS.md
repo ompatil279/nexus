@@ -13,4 +13,5 @@
 
 ## Core AI engineering
 - [x] Step 09 model gateway, local streaming and cancellation
-- [ ] Step 10 scoped chat, persistence, stop and retry
+- [x] Step 10 scoped chat, persistence, stop and retry
+- [ ] Step 11 versioned agent definitions

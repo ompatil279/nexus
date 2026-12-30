@@ -15,6 +15,10 @@ async function forward(
 					"dashboard",
 					"project",
 					"search",
+					"new-project",
+					"history",
+					"send",
+					"stop",
 					"create",
 					"members",
 					"change",
@@ -42,7 +46,7 @@ async function forward(
 				body: request.method === "POST" ? await request.text() : undefined,
 				cache: "no-store",
 				redirect: "error",
-				signal: AbortSignal.timeout(9000),
+				signal: AbortSignal.timeout(action === "send" ? 125000 : 9000),
 			},
 		);
 		const outgoing = new Headers({
@@ -52,7 +56,9 @@ async function forward(
 		for (const cookie of upstream.headers.getSetCookie())
 			outgoing.append("set-cookie", cookie);
 		if (upstream.status >= 500) throw Error();
-		return new Response(await upstream.text(), {
+		if (action === "send" && upstream.ok)
+			outgoing.set("content-type", "application/x-ndjson");
+		return new Response(upstream.body, {
 			status: upstream.status,
 			headers: outgoing,
 		});

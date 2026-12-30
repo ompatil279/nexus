@@ -63,3 +63,9 @@ In the dashboard use Ctrl+K or Cmd+K to search projects, Tab to select a result,
 ## Local inference
 
 Start Ollama on loopback port 11434, pull smollm2:135m and run `uv run python -m nexus.check_model` from services/api. Override OLLAMA_MODEL in the API environment for a different installed local model. The small default is for transport testing. Hosted inference is optional, requires a server-side HOSTED_KEY and per-request external approval. The hosted adapter has only been tested with fixtures. No fallback sends local prompts externally.
+
+## Project chat
+
+Start the local model as above, then open a workspace dashboard, choose New project and enter a name. The project page supports local chat. Each user has one private conversation per project. The screen shows the last 50 turns. The local model receives up to eight prior completed turns. Stop retains the partial reply, and Retry replaces that reply in the same turn. The optional hosted adapter is not exposed to project chat.
+
+For more choices in project chat, set the API environment variable `OLLAMA_ALTERNATIVES` to a JSON array of locally installed model tags. For example, use `export OLLAMA_ALTERNATIVES='["qwen2.5:0.5b"]'` after pulling that model. Restart the API. Run Ollama with `OLLAMA_NO_CLOUD=1`. The selector shows configured names and does not probe installation or download weights.

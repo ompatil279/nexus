@@ -22,6 +22,7 @@ class Turn(Project):
 
 class Send(Turn):
     prompt: str = Field(min_length=1, max_length=16000)
+    model: str | None = None
     retry: bool = False
 
 
@@ -30,7 +31,7 @@ def routes(
 ) -> None:
     User = Annotated[dict[str, Any], Depends(identity)]
     Db = Annotated[Any, Depends(database)]
-    gateway = Gateway(Models())
+    config = Models()
 
     @router.post("/new-project")
     async def create(body: NewProject, user: User, db: Db) -> dict[str, Any]:
@@ -68,14 +69,14 @@ def routes(
         key = await scope(db, body, user["id"])
         await recover(db, key)
         rows = await db.fetch(
-            "SELECT id,prompt,reply,state FROM chat_turns WHERE "
+            "SELECT id,prompt,reply,state,model FROM chat_turns WHERE "
             + where
             + " ORDER BY created_at DESC LIMIT 50",
             *key,
         )
         return {
             "turns": [dict(row) for row in reversed(rows)],
-            "model": gateway.config.ollama_model,
+            "models": config.local_models(),
         }
 
     @router.post("/stop")
@@ -93,6 +94,10 @@ def routes(
     @router.post("/send")
     async def send(body: Send, user: User, db: Db) -> StreamingResponse:
         key = await scope(db, body, user["id"])
+        model = body.model if body.model is not None else config.ollama_model
+        if model not in config.local_models():
+            raise HTTPException(422, "Unknown local model")
+        gateway = Gateway(config.model_copy(update={"ollama_model": model}))
         async with db.transaction():
             await db.execute(
                 "INSERT INTO conversations VALUES($1,$2,$3) ON CONFLICT DO NOTHING",
@@ -121,18 +126,20 @@ def routes(
                         409, "Only the last interrupted turn can be retried"
                     )
                 attempt = await db.fetchval(
-                    "UPDATE chat_turns SET attempt=attempt+1,reply='',state='streaming',updated_at=now() WHERE "
+                    "UPDATE chat_turns SET model=$5,attempt=attempt+1,reply='',state='streaming',updated_at=now() WHERE "
                     + where
                     + " AND id=$4 RETURNING attempt",
                     *key,
                     body.id,
+                    model,
                 )
             else:
                 attempt = await db.fetchval(
-                    "INSERT INTO chat_turns(workspace_id,project_id,user_id,id,prompt,state) VALUES($1,$2,$3,$4,$5,'streaming') ON CONFLICT DO NOTHING RETURNING attempt",
+                    "INSERT INTO chat_turns(workspace_id,project_id,user_id,id,prompt,state,model) VALUES($1,$2,$3,$4,$5,'streaming',$6) ON CONFLICT DO NOTHING RETURNING attempt",
                     *key,
                     body.id,
                     body.prompt,
+                    model,
                 )
                 if not attempt:
                     raise HTTPException(409, "Question already saved")
