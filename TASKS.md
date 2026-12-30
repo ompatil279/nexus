@@ -7,4 +7,5 @@
 - [x] Step 03 animated landing page and interactive preview
 - [x] Step 04 persistent authentication and onboarding
 - [x] Step 05 workspace roles, expiring invitations and switcher
-- [ ] Step 06 project and run schema, data fixtures and backup tests
+- [x] Step 06 project and run schema, data fixtures and backup tests
+- [ ] Step 07 dashboard aggregates and drill-downs

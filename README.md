@@ -51,3 +51,7 @@ Visit /gallery for the interactive design system. Run services/api/.venv/bin/pyt
 Use Get started at http://127.0.0.1:3000. Use that exact origin for local account requests. Choose a fresh test password of 12–128 characters. Email verification, recovery and MFA are pending. Run tests/identity.py with DATABASE_URL configured and tests/account.py with both apps and Chromium against disposable services only. Both tests create users.
 
 From My profile open Workspaces. Create an organization, then add workspaces. Membership is organization-wide. Deliver the 24-hour single-use invitation code privately to the intended recipient. No email is sent.
+
+## Disposable restore rehearsal
+
+With the local Compose database running, run `USE_COMPOSE=1 uv run --project services/api --env-file .env bash tests/restore.sh` from the root. Use the default local database URL format without query parameters. The test creates and cleans up two randomly named databases. It checks empty installation, upgrade from populated migration 002, replay, tenant constraints, a custom-format dump and restore, and all public table counts. Never use production credentials for the fixture tests.
