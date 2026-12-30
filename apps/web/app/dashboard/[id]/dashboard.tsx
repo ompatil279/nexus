@@ -4,6 +4,7 @@ import {
 	QueryClientProvider,
 	useQuery,
 } from "@tanstack/react-query";
+import { Shell } from "../shell";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import {
@@ -27,7 +28,12 @@ import {
 } from "@/components/ui/dialog";
 
 const Chart = dynamic(() => import("./chart"), { ssr: false });
-type Workspace = { id: string; name: string; organization: string };
+type Workspace = {
+	id: string;
+	name: string;
+	organization: string;
+	role: string;
+};
 type Summary = {
 	totals: {
 		tasks: number;
@@ -48,7 +54,7 @@ type Summary = {
 		running: number;
 	}[];
 };
-async function fetchData<T>(path: string, body?: object): Promise<T> {
+export async function fetchData<T>(path: string, body?: object): Promise<T> {
 	const r = await fetch(`/api/auth/${path}`, {
 		method: body ? "POST" : "GET",
 		headers: { "X-Nexus-Request": "1", "Content-Type": "application/json" },
@@ -60,7 +66,7 @@ async function fetchData<T>(path: string, body?: object): Promise<T> {
 		throw Error("Workspace unavailable. Check your access and try again.");
 	return r.json();
 }
-function Project({ wid, id }: { wid: string; id: string }) {
+export function Project({ wid, id }: { wid: string; id: string }) {
 	const q = useQuery({
 		queryKey: ["project", wid, id],
 		queryFn: () =>
@@ -128,7 +134,7 @@ function Overview({ id }: { id: string }) {
 		{ label: "Artifacts", value: totals.artifacts, icon: Files },
 	];
 	return (
-		<>
+		<Shell id={id} role={active?.role ?? "member"}>
 			<header className="flex flex-wrap items-center justify-between gap-4">
 				<a
 					className="flex items-center gap-2 font-bold tracking-widest"
@@ -245,6 +251,12 @@ function Overview({ id }: { id: string }) {
 										Latest runs and task counts
 									</DialogDescription>
 									<Project id={p.id} wid={id} />
+									<a
+										className="block my-4 text-violet-300"
+										href={`/dashboard/${id}/projects/${p.id}`}
+									>
+										Open project
+									</a>
 									<DialogClose asChild>
 										<Button variant="outline">Close</Button>
 									</DialogClose>
@@ -258,7 +270,7 @@ function Overview({ id }: { id: string }) {
 				{totals.events} recorded {totals.events === 1 ? "event" : "events"} ·
 				Updates every 15 seconds
 			</footer>
-		</>
+		</Shell>
 	);
 }
 export default function Dashboard({ id }: { id: string }) {
@@ -270,9 +282,7 @@ export default function Dashboard({ id }: { id: string }) {
 	);
 	return (
 		<QueryClientProvider client={client}>
-			<main className="mx-auto max-w-6xl px-5 py-8">
-				<Overview id={id} />
-			</main>
+			<Overview id={id} />
 		</QueryClientProvider>
 	);
 }

@@ -11,3 +11,4 @@
 - Added organization roles, membership changes, workspace switching and private invitation codes.
 - Added project, run, event and artifact storage plus isolated database restore checks.
 - Added a live workspace dashboard, workload chart, recent projects and a run detail dialog.
+- Added a collapsible desktop sidebar, mobile drawer, scoped project search and project deep links.
