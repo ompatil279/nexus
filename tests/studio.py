@@ -39,9 +39,21 @@ with sync_playwright() as pw:
         page.reload()
         click("Resume saved draft")
         expect(name).to_have_value(f"Orion {size}")
+        page.get_by_label("Preview message").fill(
+            "Give two tips for checking a source."
+        )
+        click("Test agent")
+        transcript = page.get_by_role("region", name="Preview transcript")
+        expect(transcript.locator("p")).to_have_count(2, timeout=100000)
+        assert transcript.locator("p").last.inner_text().strip() != f"Orion {size}"
+        assert not transcript.locator("img,script").count()
         click("Publish")
         expect(page.get_by_text("Published revision 1")).to_be_visible()
+        page.screenshot(
+            path=f"docs/screenshots/12-preview-{size}.jpg", quality=90, full_page=True
+        )
         seconds.fill("35")
+        expect(transcript.locator("p")).to_have_count(0)
         click("Publish")
         expect(page.get_by_text("Published revision 2")).to_be_visible()
         click("Restore v1")

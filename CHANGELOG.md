@@ -15,3 +15,4 @@
 - Added local Ollama and optional hosted streaming contracts with explicit external approval.
 - Added project creation and private streaming chat with local model selection, partial recovery and retry.
 - Added 36 role templates, per-role tool policies, administrator publication and immutable run settings.
+- Added Agent Studio with role templates, personal drafts, version restoration and isolated local test chat.

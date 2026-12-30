@@ -20,6 +20,7 @@ async function forward(
 					"publish",
 					"revisions",
 					"draft",
+					"preview",
 					"history",
 					"send",
 					"stop",
@@ -50,7 +51,9 @@ async function forward(
 				body: request.method === "POST" ? await request.text() : undefined,
 				cache: "no-store",
 				redirect: "error",
-				signal: AbortSignal.timeout(action === "send" ? 125000 : 9000),
+				signal: AbortSignal.timeout(
+					["send", "preview"].includes(action) ? 125000 : 9000,
+				),
 			},
 		);
 		const outgoing = new Headers({

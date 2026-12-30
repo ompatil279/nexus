@@ -1,4 +1,8 @@
-# Phase 1 · Step 01 in progress
+# NEXUS AI progress log
+
+Read the latest entry at the end first. See [verified commits and screenshots](docs/EVIDENCE.md).
+
+## Phase 1 · Step 01
 
 [Tracking issue](https://github.com/ompatil279/nexus/issues/1)
 
@@ -53,3 +57,7 @@ Production build, seven web tests, lint and type checks passed. On a single disp
 [Step 10 CI](https://github.com/ompatil279/nexus/actions/runs/52753719976) passed. See [commits and screenshots through Step 10](docs/EVIDENCE.md).
 
 Step 11, issue #21. services/api/nexus/definitions.py contains 36 validated role templates across five groups. services/api/nexus/agents.py publishes administrator revisions with optimistic concurrency. Migration 006 pins published settings to runs. Ruff, mypy and 35 unit tests passed. With a disposable stack, run PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/agent_versions.py. It rejected an unknown tool, foreign user, duplicate name and stale edit. A run kept the 90-second limit while a new run received 30 seconds. Direct configuration updates and binding deletion failed as expected. These are permission declarations and budgets. Worker enforcement, metrics and tool execution come later. No UI changed. Check the PR workflow before resuming at Step 12.
+
+Step 11 [CI passed](https://github.com/ompatil279/nexus/actions/runs/52808068110) after fixing the integration test import grouping. Run Ruff from services/api.
+
+Step 12, issue #23. Open Agent Studio from workspace navigation. Migration 007 adds private drafts. apps/web/app/dashboard/[id]/studio and services/api/nexus/preview.py implement cloning, local chat, publication and restoration by appending a revision. Ran tests/studio.py against both the CI fixture and local CPU SmolLM2 at 1440 and 390 px. A researcher clone blocked an invalid time limit, resumed a draft after reload, responded in preview, published with 90 seconds, changed to 35 and restored to 90 as version 3. See docs/screenshots/12-*.jpg. Ruff, mypy, 36 unit tests, seven web tests, lint, types and production build passed. Preview limits and draft replacement behavior are in ARCHITECTURE.md. No remote tools or hosted model were used. Next check PR CI then Step 13.

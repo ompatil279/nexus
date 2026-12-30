@@ -205,126 +205,131 @@ function Editor({
 				)}
 			</div>
 			<div className="grid items-start gap-5 text-sm text-slate-300 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,1fr)]">
-				<Card className="min-w-0 space-y-5">
-					<div className="grid gap-4 sm:grid-cols-2">
-						<label>
-							Role template · {data.templates.length}
-							<select
-								className={input}
-								value={d.role}
-								disabled={busy}
-								onChange={(e) => {
-									const t = data.templates.find(
-										(t) => t.role === e.target.value,
-									);
-									if (t) load(fresh(t));
-								}}
-							>
-								{Array.from(
-									new Set(Object.values(data.roles).map((r) => r.group)),
-								).map((g) => (
-									<optgroup key={g} label={g}>
-										{data.templates
-											.filter((t) => data.roles[t.role].group === g)
-											.map((t) => (
-												<option key={t.role}>{t.role}</option>
-											))}
-									</optgroup>
-								))}
-							</select>
-						</label>
-						<label>
-							Published agents
-							<select
-								className={input}
-								value={draft.agent_id ?? ""}
-								disabled={busy}
-								onChange={(e) => {
-									const agent = data.agents.find(
-										(a) => a.agent_id === e.target.value,
-									);
-									if (agent)
-										load({
-											agent_id: agent.agent_id,
-											expected_revision: agent.revision,
-											definition: agent.definition,
-										});
-								}}
-							>
-								<option disabled value="">
-									Select an agent
-								</option>
-								{data.agents.map((a) => (
-									<option key={a.agent_id} value={a.agent_id}>
-										{a.definition.name} · v{a.revision}
-									</option>
-								))}
-							</select>
-						</label>
-					</div>
-					<div className="flex flex-wrap items-center gap-3 border-y border-border py-4">
-						<div className="rounded-xl bg-violet-500/15 p-3 text-violet-300">
-							<Bot />
-						</div>
-						<div className="mr-auto">
-							<p className="font-semibold text-white">{d.role}</p>
-							<p className="text-xs">
-								{role.group} ·{" "}
-								{draft.agent_id ? `v${draft.expected_revision}` : "New agent"}
-							</p>
-						</div>
-						<Button
-							variant="outline"
-							disabled={busy || !data.editable}
-							onClick={() =>
-								load(fresh({ ...d, name: d.name.slice(0, 73) + " copy" }))
-							}
-						>
-							<Copy size={16} />
-							Clone
-						</Button>
-					</div>
-					<fieldset className="space-y-4" disabled={!data.editable || busy}>
+				<div className="min-w-0">
+					<Card className="min-w-0 space-y-5">
 						<div className="grid gap-4 sm:grid-cols-2">
 							<label>
-								Agent name
+								Role template · {data.templates.length}
+								<select
+									className={input}
+									value={d.role}
+									disabled={busy}
+									onChange={(e) => {
+										const t = data.templates.find(
+											(t) => t.role === e.target.value,
+										);
+										if (t) load(fresh(t));
+									}}
+								>
+									{Array.from(
+										new Set(Object.values(data.roles).map((r) => r.group)),
+									).map((g) => (
+										<optgroup key={g} label={g}>
+											{data.templates
+												.filter((t) => data.roles[t.role].group === g)
+												.map((t) => (
+													<option key={t.role}>{t.role}</option>
+												))}
+										</optgroup>
+									))}
+								</select>
+							</label>
+							<label>
+								Published agents
+								<select
+									className={input}
+									value={draft.agent_id ?? ""}
+									disabled={busy}
+									onChange={(e) => {
+										const agent = data.agents.find(
+											(a) => a.agent_id === e.target.value,
+										);
+										if (agent)
+											load({
+												agent_id: agent.agent_id,
+												expected_revision: agent.revision,
+												definition: agent.definition,
+											});
+									}}
+								>
+									<option disabled value="">
+										Select an agent
+									</option>
+									{data.agents.map((a) => (
+										<option key={a.agent_id} value={a.agent_id}>
+											{a.definition.name} · v{a.revision}
+										</option>
+									))}
+								</select>
+							</label>
+						</div>
+						<div className="flex flex-wrap items-center gap-3 border-y border-border py-4">
+							<div className="rounded-xl bg-violet-500/15 p-3 text-violet-300">
+								<Bot />
+							</div>
+							<div className="mr-auto">
+								<p className="font-semibold text-white">{d.role}</p>
+								<p className="text-xs">
+									{role.group} ·{" "}
+									{draft.agent_id ? `v${draft.expected_revision}` : "New agent"}
+								</p>
+							</div>
+							<Button
+								variant="outline"
+								disabled={busy || !data.editable}
+								onClick={() =>
+									load(fresh({ ...d, name: `${d.name.slice(0, 73)} copy` }))
+								}
+							>
+								<Copy size={16} />
+								Clone
+							</Button>
+						</div>
+						<fieldset className="space-y-4" disabled={!data.editable || busy}>
+							<div className="grid gap-4 sm:grid-cols-2">
+								<label>
+									Agent name
+									<input
+										className={input}
+										maxLength={80}
+										value={d.name}
+										onChange={(e) => patch({ name: e.target.value })}
+									/>
+								</label>
+								{choice("Local model", "model", data.models)}
+							</div>
+							<label className="block">
+								Specialization
 								<input
 									className={input}
-									maxLength={80}
-									value={d.name}
-									onChange={(e) => patch({ name: e.target.value })}
+									placeholder="Optional focus area"
+									maxLength={200}
+									value={d.specialization}
+									onChange={(e) => patch({ specialization: e.target.value })}
 								/>
 							</label>
-							{choice("Local model", "model", data.models)}
-						</div>
-						<label className="block">
-							Specialization
-							<input
-								className={input}
-								placeholder="Optional focus area"
-								maxLength={200}
-								value={d.specialization}
-								onChange={(e) => patch({ specialization: e.target.value })}
-							/>
-						</label>
-						<label className="block">
-							Instructions
-							<textarea
-								rows={4}
-								maxLength={6000}
-								className={input}
-								value={d.instructions}
-								onChange={(e) => patch({ instructions: e.target.value })}
-							/>
-						</label>
-						<div className="grid grid-cols-2 gap-4">
-							{choice("Memory", "memory", ["none", "project"])}
-							{choice("Output", "output", ["markdown", "json", "pdf"])}
-							{choice("Require approval", "approval", ["external", "always"])}
-							{choice("Status", "status", ["available", "paused"])}
-						</div>
-					</fieldset>
-				</Card>
+							<label className="block">
+								Instructions
+								<textarea
+									rows={4}
+									maxLength={6000}
+									className={input}
+									value={d.instructions}
+									onChange={(e) => patch({ instructions: e.target.value })}
+								/>
+							</label>
+							<div className="grid grid-cols-2 gap-4">
+								{choice("Memory", "memory", ["none", "project"])}
+								{choice("Output", "output", ["markdown", "json", "pdf"])}
+								{choice("Require approval", "approval", ["external", "always"])}
+								{choice("Status", "status", ["available", "paused"])}
+							</div>
+						</fieldset>
+					</Card>
+					{data.editable && valid && (
+						<Preview key={JSON.stringify(d)} id={id} d={d} />
+					)}
+				</div>
 				<div className="min-w-0 space-y-5">
 					<Card>
 						<h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white">
@@ -450,5 +455,90 @@ function Editor({
 				</div>
 			</div>
 		</>
+	);
+}
+type Line = { key: string; role: "user" | "assistant"; content: string };
+function Preview({ id, d }: { id: string; d: Def }) {
+	const [question, ask] = useState("");
+	const [lines, show] = useState<Line[]>([]);
+	const [error, report] = useState(false);
+	const [busy, setBusy] = useState(false);
+	async function send() {
+		if (!question.trim() || busy) return;
+		setBusy(true);
+		report(false);
+		const messages: Line[] = [
+			...lines.slice(-6),
+			{ key: crypto.randomUUID(), role: "user", content: question.trim() },
+		];
+		try {
+			const r = await post<{ reply: string }>("preview", id, {
+				definition: d,
+				messages: messages.map(({ role, content }) => ({ role, content })),
+			});
+			show([
+				...messages,
+				{ key: crypto.randomUUID(), role: "assistant", content: r.reply },
+			]);
+			ask("");
+		} catch {
+			report(true);
+		} finally {
+			setBusy(false);
+		}
+	}
+	return (
+		<Card className="mt-5 min-w-0">
+			<h2 className="flex items-center gap-2 text-lg font-semibold text-white">
+				<Bot className="text-violet-300" />
+				Test chat
+			</h2>
+			<p className="mt-2 text-xs leading-relaxed">
+				Local preview · No tools, memory or external actions. Editing settings
+				resets this chat.
+			</p>
+			<section
+				aria-label="Preview transcript"
+				aria-live="polite"
+				className="mt-3 max-h-72 space-y-3 overflow-auto wrap-anywhere"
+			>
+				{lines.map((m) => (
+					<p
+						key={m.key}
+						className="whitespace-pre-wrap rounded-xl bg-sidebar p-3 leading-relaxed"
+					>
+						<strong className="mb-2 block text-violet-300">
+							{m.role === "user" ? "You" : d.name}
+						</strong>
+						{m.content}
+					</p>
+				))}
+			</section>
+			{error && (
+				<p role="alert" className="my-3 text-rose-300">
+					No response. Check Ollama and the time limit, then retry.
+				</p>
+			)}
+			<form
+				onSubmit={(e) => {
+					e.preventDefault();
+					void send();
+				}}
+				className="mt-4 flex flex-wrap items-end gap-2"
+			>
+				<input
+					aria-label="Preview message"
+					className={`${input} flex-1 basis-48`}
+					value={question}
+					disabled={busy}
+					onChange={(e) => ask(e.target.value)}
+					placeholder="Ask your agent…"
+					maxLength={4000}
+				/>
+				<Button disabled={!question.trim() || busy}>
+					{busy ? "Testing…" : "Test agent"}
+				</Button>
+			</form>
+		</Card>
 	);
 }

@@ -9,6 +9,7 @@ from pydantic import Field
 
 from .definitions import ROLES, Definition, catalogue
 from .gateway import Models
+from .preview import Preview, sandbox
 from .workspaces import Workspace, access
 
 
@@ -58,6 +59,11 @@ def routes(
 ) -> None:
     User = Annotated[dict[str, Any], Depends(identity)]
     Db = Annotated[Any, Depends(database)]
+
+    @router.post("/preview")
+    async def preview(body: Preview, user: User, db: Db) -> dict[str, str]:
+        await editor(db, body.workspace_id, user["id"])
+        return await sandbox(body)
 
     @router.post("/draft")
     async def draft(body: Publish, user: User, db: Db) -> dict[str, bool]:

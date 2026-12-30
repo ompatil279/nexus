@@ -53,3 +53,7 @@ Migration 005 records the selected model per attempt on the turn. Existing turns
 ## Workforce configuration
 
 GET-equivalent authenticated POST /auth/agents returns the built-in templates and the workspace's latest published definitions. Templates are application data, so loading them creates no tenant records. Owners and admins publish with an expected revision. PostgreSQL serializes changes per agent. Each publish stores a full definition. Read /auth/revisions for history and publish a previous definition as a new version to restore it. Call agents.pin inside a run creation transaction for each selected agent. The composite foreign keys bind to the same workspace. Retry reads the original version. Configuration and binding triggers reject direct rewrites, while parent deletion can cascade. These controls do not authorize any tool invocation.
+
+## Agent Studio
+
+Migration 007 stores one validated draft per workspace and editor. A new save replaces that editor's previous draft. Published versions remain available independently. Preview runs use the same administrator guard and local model allowlist as publication. The server constructs the system message from the definition and accepts at most three previous exchanges plus a new user question. It sends no tool definitions, credentials, workspace records or project memory. The preview returns plain text only, with a 128-output-token and 90-second ceiling, further reduced by the agent limits. Editing the configuration unmounts the transcript. No preview data is written to chat history.
