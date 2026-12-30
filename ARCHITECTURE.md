@@ -23,3 +23,23 @@ Store Argon2id hashes, random opaque session tokens in HttpOnly SameSite=Lax coo
 ## 005 · Organization boundary
 
 Membership applies to every workspace in the organization. Owners manage roles and admins may create workspaces and invite members. All membership changes serialize on the organization row. Removing or changing a role revokes that user's outstanding invites. Invitation tokens are random, stored as digests and consumed by one transactional delete bound to the authenticated email and a 24-hour deadline. The issuer must deliver the code privately. There is no email delivery or verified mailbox ownership yet.
+
+## 006 · Tenant constraints
+
+Every project child carries its parent's full composite key. A workspace-scoped agent can only be assigned inside that workspace. Application authorization must still check membership before reads and writes. Events carry ordered per-run sequence numbers and JSON objects. Artifacts store metadata only until object storage arrives.
+
+```mermaid
+erDiagram
+  organizations ||--o{ workspaces : contains
+  organizations ||--o{ memberships : grants
+  users ||--o{ memberships : holds
+  users ||--o{ sessions : opens
+  organizations ||--o{ invitations : issues
+  workspaces ||--o{ projects : contains
+  workspaces ||--o{ agents : defines
+  projects ||--o{ runs : starts
+  runs ||--o{ tasks : schedules
+  agents o|--o{ tasks : handles
+  runs ||--o{ run_events : records
+  tasks ||--o{ artifacts : produces
+```

@@ -39,6 +39,7 @@ jobs:
           docker compose up -d --wait
           (cd services/api && uv run --env-file ../../.env python -m nexus.migrate)
           trap 'docker compose down' EXIT
+          USE_COMPOSE=1 uv run --project services/api --env-file .env bash tests/restore.sh
           (cd services/api && exec .venv/bin/python -m uvicorn nexus.main:create_app --factory --env-file ../../.env) &
           api=$!
           (cd apps/web && npm start) &
