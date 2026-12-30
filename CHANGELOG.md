@@ -14,3 +14,4 @@
 - Added a collapsible desktop sidebar, mobile drawer, scoped project search and project deep links.
 - Added local Ollama and optional hosted streaming contracts with explicit external approval.
 - Added project creation and private streaming chat with local model selection, partial recovery and retry.
+- Added 36 role templates, per-role tool policies, administrator publication and immutable run settings.
