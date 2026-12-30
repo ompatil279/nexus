@@ -49,3 +49,57 @@ def test_structured_response():
 
     plan = asyncio.run(propose(goal, Gateway(Models(), httpx.MockTransport(handler))))
     assert plan.goal == goal and plan.budget == sum(t.cap for t in plan.tasks) == 0
+
+
+def test_recruitment_graph():
+    import pytest
+
+    from nexus.plans import validate_graph
+
+    p = outline(goal)
+    validate_graph(p)
+    for needs, reason in [
+        (["T07"], "cycle"),
+        (["T99"], "missing"),
+        (["T02", "T02"], "duplicate"),
+    ]:
+        p.tasks[0].needs = needs
+        with pytest.raises(ValueError, match=reason):
+            validate_graph(p)
+    p.tasks[0].needs = []
+    p.tasks[4].needs.append("T01")
+    p.tasks[-1].needs.append("T01")
+    with pytest.raises(ValueError, match="four"):
+        validate_graph(p)
+    p = outline(goal)
+    p.tasks[0].cap = 1
+    with pytest.raises(ValueError, match="budget"):
+        validate_graph(p)
+
+
+def test_run_gate():
+    from uuid import uuid4
+
+    import pytest
+    from fastapi import HTTPException
+
+    from nexus.plans import executable
+
+    class Store:
+        accepted = False
+
+        async def fetchrow(self, *args):
+            return {
+                "revision": 2,
+                "accepted_at": self.accepted,
+                "plan": outline(goal).model_dump_json(),
+            }
+
+    db = Store()
+    args = (db, uuid4(), uuid4())
+    with pytest.raises(HTTPException):
+        asyncio.run(executable(*args, 2))
+    db.accepted = True
+    with pytest.raises(HTTPException):
+        asyncio.run(executable(*args, 1))
+    assert asyncio.run(executable(*args, 2)) == outline(goal)

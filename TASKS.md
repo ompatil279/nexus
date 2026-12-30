@@ -16,4 +16,5 @@
 - [x] Step 10 scoped chat, persistence, stop and retry
 - [x] Step 11 versioned agent definitions
 - [x] Step 12 Agent Studio, drafts and preview
-- [ ] Step 13 editable plans, dependency validation and acceptance
+- [x] Step 13 editable plans, dependency validation and acceptance
+- [ ] Step 14 parallel workers and durable recovery
