@@ -59,3 +59,7 @@ With the local Compose database running, run `USE_COMPOSE=1 uv run --project ser
 Open the dashboard from Workspaces. New organizations start empty. The dashboard screenshots show the test fixture loaded by tests/overview.py, which requires a disposable database. The app never seeds sample projects automatically.
 
 In the dashboard use Ctrl+K or Cmd+K to search projects, Tab to select a result, Enter to open and Escape to close. Project URLs check access on reload.
+
+## Local inference
+
+Start Ollama on loopback port 11434, pull smollm2:135m and run `uv run python -m nexus.check_model` from services/api. Override OLLAMA_MODEL in the API environment for a different installed local model. The small default is for transport testing. Hosted inference is optional, requires a server-side HOSTED_KEY and per-request external approval. The hosted adapter has only been tested with fixtures. No fallback sends local prompts externally.
