@@ -4,6 +4,7 @@ import {
 	QueryClientProvider,
 	useQuery,
 } from "@tanstack/react-query";
+import { Shell } from "../shell";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import {
@@ -27,7 +28,12 @@ import {
 } from "@/components/ui/dialog";
 
 const Chart = dynamic(() => import("./chart"), { ssr: false });
-type Workspace = { id: string; name: string; organization: string };
+type Workspace = {
+	id: string;
+	name: string;
+	organization: string;
+	role: string;
+};
 type Summary = {
 	totals: {
 		tasks: number;
@@ -128,7 +134,7 @@ function Overview({ id }: { id: string }) {
 		{ label: "Artifacts", value: totals.artifacts, icon: Files },
 	];
 	return (
-		<>
+		<Shell id={id} role={active?.role ?? "member"}>
 			<header className="flex flex-wrap items-center justify-between gap-4">
 				<a
 					className="flex items-center gap-2 font-bold tracking-widest"
@@ -258,7 +264,7 @@ function Overview({ id }: { id: string }) {
 				{totals.events} recorded {totals.events === 1 ? "event" : "events"} ·
 				Updates every 15 seconds
 			</footer>
-		</>
+		</Shell>
 	);
 }
 export default function Dashboard({ id }: { id: string }) {
@@ -270,9 +276,7 @@ export default function Dashboard({ id }: { id: string }) {
 	);
 	return (
 		<QueryClientProvider client={client}>
-			<main className="mx-auto max-w-6xl px-5 py-8">
-				<Overview id={id} />
-			</main>
+			<Overview id={id} />
 		</QueryClientProvider>
 	);
 }

@@ -60,7 +60,9 @@ export default function Workspaces() {
 	}, []);
 	useEffect(() => {
 		document.title = "Workspaces · Nexus AI";
-		void run(() => load());
+		void run(() =>
+			load(new URLSearchParams(location.search).get("active") ?? undefined),
+		);
 	}, [run, load]);
 	function submit(action: string, extra: object = {}) {
 		return (event: FormEvent<HTMLFormElement>) => {
@@ -111,7 +113,7 @@ export default function Workspaces() {
 			>
 				<div className="min-w-0 space-y-5">
 					{workspace ? (
-						<Card key={workspace.id}>
+						<Card id="members" key={workspace.id}>
 							<label className="block text-sm text-slate-300">
 								Active workspace
 								<select
