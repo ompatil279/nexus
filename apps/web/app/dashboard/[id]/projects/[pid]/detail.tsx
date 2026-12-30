@@ -1,5 +1,6 @@
 "use client";
 import { Chat } from "../../../chat";
+import { Planner } from "../../../planner";
 import {
 	QueryClient,
 	QueryClientProvider,
@@ -42,6 +43,13 @@ function Body({ id, pid }: { id: string; pid: string }) {
 				{q.data.project.name}
 			</h1>
 			<Chat id={id} pid={pid} />
+			<Planner
+				id={id}
+				pid={pid}
+				editable={["owner", "admin"].includes(
+					spaces.data.find((w) => w.id === id)?.role ?? "",
+				)}
+			/>
 			<Card>
 				<h2 className="text-xl font-semibold">Run history</h2>
 				<Project wid={id} id={pid} />

@@ -21,6 +21,10 @@ async function forward(
 					"revisions",
 					"draft",
 					"preview",
+					"plan",
+					"generate-plan",
+					"save-plan",
+					"accept-plan",
 					"history",
 					"send",
 					"stop",
@@ -52,7 +56,7 @@ async function forward(
 				cache: "no-store",
 				redirect: "error",
 				signal: AbortSignal.timeout(
-					["send", "preview"].includes(action) ? 125000 : 9000,
+					["send", "preview", "generate-plan"].includes(action) ? 125000 : 9000,
 				),
 			},
 		);

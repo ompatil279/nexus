@@ -57,3 +57,9 @@ GET-equivalent authenticated POST /auth/agents returns the built-in templates an
 ## Agent Studio
 
 Migration 007 stores one validated draft per workspace and editor. A new save replaces that editor's previous draft. Published versions remain available independently. Preview runs use the same administrator guard and local model allowlist as publication. The server constructs the system message from the definition and accepts at most three previous exchanges plus a new user question. It sends no tool definitions, credentials, workspace records or project memory. The preview returns plain text only, with a 128-output-token and 90-second ceiling, further reduced by the agent limits. Editing the configuration unmounts the transcript. No preview data is written to chat history.
+
+## Task planning
+
+A goal can be expanded with deterministic English rules or an explicit local Ollama request. AI suggestions are constrained to 2–5 sequential tasks. The server assigns keys and zero cost caps. Offline rules build parallel branches for recognized deliverables. Users may edit dependencies and add or remove tasks up to 24. Each task can feed four others, with up to 16 prerequisites. Graph validation uses a topological sort and enforces unique keys, valid references, distinct edges and an aggregate budget. All caps are integer US cents.
+
+Each project has a series of immutable plan bodies. Owner and admin updates lock the project row and compare the expected revision before appending. Acceptance attaches to that exact saved revision. Workers must call plans.executable under the project lock at run creation. Acceptance grants no external permissions. Members have read access only.

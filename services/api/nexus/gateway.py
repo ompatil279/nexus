@@ -81,6 +81,8 @@ class Gateway:
             )
         else:
             url = "http://127.0.0.1:11434/api/chat"
+            if request.output_schema:
+                body["format"] = request.output_schema
             body.update(
                 model=self.config.ollama_model,
                 options={"num_predict": request.max_tokens},

@@ -16,3 +16,4 @@
 - Added project creation and private streaming chat with local model selection, partial recovery and retry.
 - Added 36 role templates, per-role tool policies, administrator publication and immutable run settings.
 - Added Agent Studio with role templates, personal drafts, version restoration and isolated local test chat.
+- Added editable project plans with local AI or offline rules, dependency checks, cost limits and revision-specific acceptance.
