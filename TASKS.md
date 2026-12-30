@@ -6,4 +6,5 @@
 - [x] Step 02 theme tokens, controls, gallery and accessibility checks
 - [x] Step 03 animated landing page and interactive preview
 - [x] Step 04 persistent authentication and onboarding
-- [ ] Step 05 workspace roles, expiring invitations and switcher
+- [x] Step 05 workspace roles, expiring invitations and switcher
+- [ ] Step 06 project and run schema, data fixtures and backup tests

@@ -50,6 +50,7 @@ jobs:
           "$py" tests/gallery.py
           "$py" tests/landing.py
           "$py" tests/account.py
+          "$py" tests/workspaces.py
           "$py" tests/status.py ready
           docker compose stop redis
           "$py" tests/status.py degraded

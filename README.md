@@ -49,3 +49,5 @@ Visit /gallery for the interactive design system. Run services/api/.venv/bin/pyt
 ## Accounts
 
 Use Get started at http://127.0.0.1:3000. Use that exact origin for local account requests. Choose a fresh test password of 12–128 characters. Email verification, recovery and MFA are pending. Run tests/identity.py with DATABASE_URL configured and tests/account.py with both apps and Chromium against disposable services only. Both tests create users.
+
+From My profile open Workspaces. Create an organization, then add workspaces. Membership is organization-wide. Deliver the 24-hour single-use invitation code privately to the intended recipient. No email is sent.
