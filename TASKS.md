@@ -17,4 +17,5 @@
 - [x] Step 11 versioned agent definitions
 - [x] Step 12 Agent Studio, drafts and preview
 - [x] Step 13 editable plans, dependency validation and acceptance
-- [ ] Step 14 parallel workers and durable recovery
+- [x] Step 14 parallel workers and durable recovery
+- [ ] Step 15 ordered agent handoffs and outbox

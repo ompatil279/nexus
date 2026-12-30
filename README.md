@@ -69,3 +69,9 @@ Start Ollama on loopback port 11434, pull smollm2:135m and run `uv run python -m
 Start the local model as above, then open a workspace dashboard, choose New project and enter a name. The project page supports local chat. Each user has one private conversation per project. The screen shows the last 50 turns. The local model receives up to eight prior completed turns. Stop retains the partial reply, and Retry replaces that reply in the same turn. The optional hosted adapter is not exposed to project chat.
 
 For more choices in project chat, set the API environment variable `OLLAMA_ALTERNATIVES` to a JSON array of locally installed model tags. For example, use `export OLLAMA_ALTERNATIVES='["qwen2.5:0.5b"]'` after pulling that model. Restart the API. Run Ollama with `OLLAMA_NO_CLOUD=1`. The selector shows configured names and does not probe installation or download weights.
+
+## Local worker
+
+Run the API, migrations and loopback Ollama as above. In another terminal from services/api run `uv run --env-file ../../.env python -m nexus.worker`. Keep cloud and LangSmith tracing disabled. Use the same local models in both processes. Each process handles one run at a time, with at most two active local tasks. Stop a worker with Ctrl+C and restart it to resume from the last committed task outputs.
+
+The execution API uses the authenticated API session, origin and X-Nexus-Request header. Save and accept a version in the project page. POST /auth/start-run with workspace_id, project_id, revision and a fresh request_key UUID. Reuse that key only to retry that launch. Optional assignments map task keys to published agent UUIDs with the matching role. POST /auth/run-result or /auth/cancel-run with workspace_id, project_id and run_id. See tests/recovery.py for a runnable example on an isolated database. Never run the test worker against shared queues.
