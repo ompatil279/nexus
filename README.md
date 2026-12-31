@@ -75,3 +75,9 @@ For more choices in project chat, set the API environment variable `OLLAMA_ALTER
 Run the API, migrations and loopback Ollama as above. In another terminal from services/api run `uv run --env-file ../../.env python -m nexus.worker`. Keep cloud and LangSmith tracing disabled. Use the same local models in both processes. Each process handles one run at a time, with at most two active local tasks. Stop a worker with Ctrl+C and restart it to resume from the last committed task outputs.
 
 The execution API uses the authenticated API session, origin and X-Nexus-Request header. Save and accept a version in the project page. POST /auth/start-run with workspace_id, project_id, revision and a fresh request_key UUID. Reuse that key only to retry that launch. Optional assignments map task keys to published agent UUIDs with the matching role. POST /auth/run-result or /auth/cancel-run with workspace_id, project_id and run_id. See tests/recovery.py for a runnable example on an isolated database. Never run the test worker against shared queues.
+
+### Mission Control
+
+Start the worker and local model described above. Open a project, generate a plan, save it and accept it as an owner or admin. Click **Run plan** to start execution. Select a task to filter handoffs, switch to **List view** to inspect requirements and cost caps, or use **Cancel run** to stop. A finished run exposes **View report**. Reload to reopen the latest planned run.
+
+For HTTP development, use the same hostname for the web app and API (default 127.0.0.1 on ports 3000 and 8000). Match WEB_ORIGIN exactly. For HTTPS, route WebSocket upgrades under /mission/ to FastAPI on the same host. NEXT_PUBLIC_MISSION_ORIGIN can override the socket origin at build time. Never include credentials in that value.

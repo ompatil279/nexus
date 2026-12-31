@@ -248,7 +248,7 @@ def routes(
         if not row:
             raise HTTPException(404, "Project unavailable")
         runs = await db.fetch(
-            """SELECT r.id,r.status,r.created_at,count(t.id) tasks FROM runs r LEFT JOIN tasks t
+            """SELECT r.id,r.status,r.plan_revision,r.created_at,count(t.id) tasks FROM runs r LEFT JOIN tasks t
             ON (r.workspace_id,r.project_id,r.id)=(t.workspace_id,t.project_id,t.run_id)
             WHERE r.workspace_id=$1 AND r.project_id=$2 GROUP BY r.workspace_id,r.project_id,r.id ORDER BY r.created_at DESC LIMIT 50""",
             body.workspace_id,

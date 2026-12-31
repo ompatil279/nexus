@@ -14,7 +14,10 @@ function Body({ id, pid }: { id: string; pid: string }) {
 	const q = useQuery({
 		queryKey: ["project", id, pid],
 		queryFn: () =>
-			fetchData<{ project: { name: string }; runs: unknown[] }>("project", {
+			fetchData<{
+				project: { name: string };
+				runs: { id: string; plan_revision: number | null }[];
+			}>("project", {
 				workspace_id: id,
 				project_id: pid,
 			}),
@@ -44,6 +47,7 @@ function Body({ id, pid }: { id: string; pid: string }) {
 			</h1>
 			<Chat id={id} pid={pid} />
 			<Planner
+				latest={q.data.runs.find((r) => r.plan_revision)?.id}
 				id={id}
 				pid={pid}
 				editable={["owner", "admin"].includes(

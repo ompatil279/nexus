@@ -24,7 +24,7 @@
 | 13   | Task decomposition engine   |
 | 14   | Multi-agent orchestration   |
 | 15   | Agent communication system  |
-| 16   | Live Mission Control        |
+| 16   | [Live Mission Control](docs/EVIDENCE.md)        |
 
 ## Phase 3 — Intelligence and automation
 
