@@ -39,7 +39,7 @@ with sync_playwright() as pw:
             source = {
                 "name": "Hiring brief.md",
                 "mimeType": "text/markdown",
-                "buffer": b"Recruitment proposal",
+                "buffer": b"The recruitment pilot launches in Pune on 14 July.",
             }
             other = {
                 "name": "Demand.csv",
@@ -62,7 +62,35 @@ with sync_playwright() as pw:
             )
             expect(panel.get_by_text("failed", exact=True)).to_be_visible(timeout=10000)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-            panel.screenshot(path=f"docs/screenshots/17-vault-{size}.jpg", quality=92)
+            question = panel.get_by_label("Ask your sources")
+            question.fill("Where does the recruitment pilot launch?")
+            panel.get_by_text("Find evidence").click()
+            expect(panel.locator("blockquote")).to_contain_text("Pune", timeout=60000)
+            panel.locator("summary").first.click()
+            expect(panel.get_by_text("Character 1", exact=False)).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            panel.screenshot(
+                path=f"docs/screenshots/18-evidence-{size}.jpg", quality=92
+            )
+            assert (
+                account()
+                .post(
+                    "ask-vault",
+                    json={
+                        **scope,
+                        "question": "Where does the recruitment pilot launch?",
+                    },
+                )
+                .status_code
+                == 403
+            )
+            question.fill("Who won the tennis tournament?")
+            panel.get_by_text("Find evidence").click()
+            expect(
+                panel.get_by_text("No supporting passage", exact=False)
+            ).to_be_visible(timeout=15000)
+            expect(panel.locator("blockquote")).to_have_count(0)
+            panel.screenshot(path=f"docs/screenshots/18-abstain-{size}.jpg", quality=92)
             remove = panel.get_by_label("Delete Scan.pdf v1")
             remove.click()
             panel.get_by_text("Keep").click()

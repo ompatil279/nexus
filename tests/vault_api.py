@@ -104,11 +104,24 @@ async def ingest():
         await db.fetchval("SELECT state FROM sources WHERE id=$1", bad["id"])
         == "failed"
     )
+    question = {**scope, "question": "What is the original test evidence?"}
+    client.timeout = 60
+    hit = (
+        client.post("ask-vault", json=question)
+        .raise_for_status()
+        .json()["citations"][0]
+    )
+    assert hit["source"] == good["id"] and hit["location"] == "Page 1"
     delete = {**scope, "source_id": good["id"]}
     assert account().post("delete-source", json=delete).status_code == 403
     client.post("delete-source", json=delete).raise_for_status()
     assert await tick(db, settings)
     assert not await db.fetchval("SELECT 1 FROM sources WHERE id=$1", good["id"])
+    assert (
+        not client.post("ask-vault", json=question)
+        .raise_for_status()
+        .json()["citations"]
+    )
     try:
         s3.stat_object(bucket, path(UUID(wid), UUID(pid), UUID(good["id"])))
     except S3Error as e:

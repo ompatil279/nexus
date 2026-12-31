@@ -113,3 +113,9 @@ An operator can set VAULT_FEEDS in the API environment to a JSON array. Each ent
 - postgres accepts a secret connection string for a dedicated read-only user with SELECT on public.nexus_export. The view must contain at most 1,000 authorized rows.
 
 Use only reviewed destinations. Restrict outbound traffic at deployment. Locations are operator configuration and must stay outside Git. Extracted text may contain untrusted instructions. Treat it as reference data.
+
+### Find evidence
+
+In services/api, run `uv sync --locked` and `uv run python -m nexus.encoder` once to download and verify the pinned MiniLM tokenizer and ONNX weights (about 87 MiB). Set NEXUS_ENCODER to use a preloaded folder. The API and ingestion worker must share a private local NEXUS_INDEX directory. Both default to the same repository-local .nexus tree. No hosted inference or external document transfer is needed.
+
+Ask a question after a source is ready. Expand a citation to inspect its file, version, location and exact passage. The first request creates vectors. The local configuration handles up to 100 ready versions and 512 passages per project. Reduce the source set if a limit is reached. Retrieval searches the latest ready version of each filename. Results are ranked excerpts, and relevance can be imperfect.

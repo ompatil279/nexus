@@ -1,4 +1,5 @@
 "use client";
+import { Evidence } from "./evidence";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Archive, FileText, Trash2, UploadCloud } from "lucide-react";
@@ -154,6 +155,12 @@ export function Vault(scope: Props) {
 							Import {f.label} · {f.kind}
 						</Button>
 					))}
+				{q.data?.some((s) => s.state === "ready") && (
+					<Evidence
+						key={q.data.map((s) => s.id + s.state).join(":")}
+						scope={scope}
+					/>
+				)}
 				<p role="status" className="wrap-anywhere">
 					{message}
 				</p>
