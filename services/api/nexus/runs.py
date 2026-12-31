@@ -7,6 +7,7 @@ from pydantic import Field
 
 from .agents import pin
 from .definitions import Definition, catalogue
+from .handoffs import event
 from .plans import Revision, executable, scope
 from .workspaces import Project
 
@@ -25,6 +26,7 @@ child = "workspace_id=$1 AND project_id=$2 AND run_id=$3"
 
 
 async def terminal(db: Any, key: tuple[UUID, UUID, UUID], status: str) -> None:
+    await event(db, key, f"run.{status}", {})
     await db.execute(
         "UPDATE runs SET status=$4,ended_at=now() WHERE " + where, *key, status
     )
@@ -94,6 +96,7 @@ def routes(
                     d.model_dump_json(),
                     aid,
                 )
+            await event(db, (*key, run), "run.queued", {})
             return {"run_id": run}
 
     @router.post("/cancel-run")

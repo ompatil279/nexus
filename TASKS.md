@@ -19,4 +19,5 @@
 - [x] Step 13 editable plans, dependency validation and acceptance
 - [x] Step 14 parallel workers and durable recovery
 - [x] Step 15 ordered agent handoffs and outbox
-- [ ] Step 16 live Mission Control and cumulative demo
+- [x] Step 16 live Mission Control and cumulative demo
+- [ ] Step 17 private Knowledge Vault, ingestion and deletion

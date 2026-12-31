@@ -19,3 +19,4 @@
 - Added editable project plans with local AI or offline rules, dependency checks, cost limits and revision-specific acceptance.
 - Added LangGraph execution, a local worker, cancellation, checkpoint recovery and idempotent final artifacts.
 - Added transactional, ordered and deduplicated agent handoffs scoped to each run.
+- Added Mission Control with authenticated event replay, dependency graph, task list, report viewing and cancellation.

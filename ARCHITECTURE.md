@@ -71,3 +71,9 @@ Migration 009 extends runs, tasks and artifacts. A launch transaction checks the
 ## Ordered team handoffs
 
 Migration 010 scopes each sender and recipient to a task in the same run. Each task represents its pinned agent configuration. A handoff references the sender checkpoint and optionally an artifact owned by that sender. A stable correlation UUID identifies each graph edge. The worker inserts the handoff and outbox record with the checkpoint and drains committed messages on startup and after each task. The run row serializes delivery. A gap holds back later sequence numbers. Publication into run_events and acknowledgment commit together. The outbox contains no prompts or model text. This guarantee covers PostgreSQL delivery only.
+
+## Mission Control
+
+FastAPI accepts same-origin session cookies on /mission/{workspace}/{project}/{run}?cursor=N. Each connection owns one database connection and checks current membership and expiry on every read. A repeatable-read transaction pairs the plan revision and task state with ordered event pages. Reconnect with the last received sequence, or start at zero on reload. Each event carries a kind and task references. Prompts, results and configuration stay out of this stream. The final report requires a separate authorized request.
+
+The browser watches the latest planned run on load and the locally launched run thereafter. The graph groups tasks by longest dependency depth. The list exposes all dependencies without horizontal navigation. The server polls every 600 ms while active. Connection pooling, fan-out and capacity limits remain for scale testing. Budgets are US cents. Actual spend has no ledger yet.

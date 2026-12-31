@@ -54,6 +54,7 @@ jobs:
           "$py" tests/chat_browser.py
           "$py" tests/studio.py
           "$py" tests/plans_browser.py
+          uv run --project services/api --env-file .env python tests/mission_browser.py
           (cd services/api && uv run --env-file ../../.env python ../../tests/identity.py)
           (cd services/api && uv run --env-file ../../.env python ../../tests/tenants.py)
           uv run --project services/api --env-file .env python tests/dashboard.py
