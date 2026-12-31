@@ -708,6 +708,7 @@ dependencies = [
     { name = "pydantic-settings" },
     { name = "redis" },
     { name = "uvicorn" },
+    { name = "websockets" },
 ]
 
 [package.dev-dependencies]
@@ -731,6 +732,7 @@ requires-dist = [
     { name = "pydantic-settings", specifier = ">=2.10" },
     { name = "redis", specifier = ">=6" },
     { name = "uvicorn", specifier = ">=0.37" },
+    { name = "websockets", specifier = ">=17.4" },
 ]
 
 [package.metadata.requires-dev]

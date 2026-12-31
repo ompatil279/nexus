@@ -8,7 +8,7 @@ from uuid import UUID
 import asyncpg
 
 from .definitions import Definition
-from .handoffs import deliver, dispatch
+from .handoffs import deliver, dispatch, event
 from .health import Settings
 from .orchestration import Results, execute, local
 from .planning import Plan, Task
@@ -57,7 +57,8 @@ async def work(db: Any, key: Key, handler: Handler = local) -> None:
 
     async def invoke(t: Task, inputs: Results) -> str:
         r = rows[t.key]
-        async with lock:
+        async with lock, db.transaction():
+            await db.fetchval("SELECT 1 FROM runs WHERE " + where + " FOR UPDATE", *key)
             if not await db.fetchval(
                 "UPDATE tasks SET status='running' WHERE "
                 + child
@@ -66,6 +67,7 @@ async def work(db: Any, key: Key, handler: Handler = local) -> None:
                 r["id"],
             ):
                 raise RuntimeError("Task stopped")
+            await event(db, key, "task.running", {"step": t.key})
         value = await handler(
             plan.goal, t, inputs, Definition.model_validate_json(r["settings"])
         )
@@ -86,6 +88,7 @@ async def work(db: Any, key: Key, handler: Handler = local) -> None:
                     r["id"],
                     value,
                 )
+                await event(db, key, "task.completed", {"step": t.key})
                 await checkpoint(t.key)
             await deliver(db, key)
         return value

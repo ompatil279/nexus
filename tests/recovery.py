@@ -1,9 +1,12 @@
 import asyncio
+import json
 import os
 from uuid import uuid4
 
 import asyncpg
 from dashboard import account
+from websockets.asyncio.client import connect
+from websockets.exceptions import InvalidStatus
 
 from nexus.worker import tick
 
@@ -48,6 +51,34 @@ async def check():
 
     job = asyncio.create_task(tick(db, handler))
     await asyncio.wait_for(blocked.wait(), 5)
+    url = f"ws://127.0.0.1:8000/mission/{wid}/{pid}/{run['run_id']}"
+
+    def stream(client, origin="http://127.0.0.1:3000", cursor=0):
+        return connect(
+            f"{url}?cursor={cursor}",
+            origin=origin,
+            additional_headers={
+                "Cookie": "nexus_local=" + client.cookies["nexus_local"]
+            },
+            proxy=None,
+        )
+
+    for client, origin in [
+        (account(), "http://127.0.0.1:3000"),
+        (c, "https://invalid.example"),
+    ]:
+        try:
+            async with stream(client, origin):
+                raise AssertionError(
+                    "WebSocket should reject foreign users and origins"
+                )
+        except InvalidStatus:
+            pass
+    async with stream(c) as socket:
+        state = json.loads(await socket.recv())
+        assert state["status"] == "running" and "Fixture output" not in str(state)
+        cursor = state["cursor"]
+        assert cursor > 0
     assert not await tick(other, handler)
     async with asyncio.timeout(5):
         while not await other.fetchval(
@@ -70,6 +101,24 @@ async def check():
         )
         == 5
     )
+    async with stream(c, cursor=cursor) as socket:
+        final = json.loads(await socket.recv())
+        assert final["status"] == "completed" and all(
+            t["status"] == "completed" for t in final["tasks"]
+        )
+        assert [e["sequence"] for e in final["events"]] == list(
+            range(cursor + 1, final["cursor"] + 1)
+        )
+        assert final["events"][-1]["kind"] == "run.completed"
+        stored = await other.fetch(
+            "SELECT sequence,kind FROM run_events WHERE run_id=$1 ORDER BY sequence",
+            run["run_id"],
+        )
+        assert [
+            (e["sequence"], e["kind"]) for e in state["events"] + final["events"]
+        ] == [tuple(e) for e in stored]
+        assert "Fixture output" not in str(final)
+    print("Authenticated stream, interruption and cursor replay passed")
     summary = c.post("run-result", json={**scope, **run}).json()
     assert summary["status"] == "completed" and "T05" in summary["output"]
     assert (

@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from . import auth, health
+from . import auth, health, mission
 
 
 def create_app() -> FastAPI:
@@ -10,6 +10,7 @@ def create_app() -> FastAPI:
     settings = health.Settings()  # type: ignore[call-arg]
     app.include_router(health.routes(settings))
     app.include_router(auth.routes(settings))
+    app.include_router(mission.routes(settings))
 
     @app.exception_handler(RequestValidationError)
     async def invalid(request: Request, exc: RequestValidationError) -> JSONResponse:
