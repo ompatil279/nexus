@@ -28,6 +28,7 @@ async function forward(
 					"sources",
 					"upload-source",
 					"source-catalog",
+					"ask-vault",
 					"import-source",
 					"delete-source",
 					"start-run",
@@ -79,7 +80,13 @@ async function forward(
 				cache: "no-store",
 				redirect: "error",
 				signal: AbortSignal.timeout(
-					["upload-source", "send", "preview", "generate-plan"].includes(action)
+					[
+						"ask-vault",
+						"upload-source",
+						"send",
+						"preview",
+						"generate-plan",
+					].includes(action)
 						? 125000
 						: 9000,
 				),

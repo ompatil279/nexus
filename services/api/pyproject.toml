@@ -17,6 +17,10 @@ dependencies = [
     "minio>=7.2.20",
     "pypdf>=7.4.2",
     "defusedxml>=0.7.1",
+    "tokenizers==0.22.2",
+    "qdrant-client>=1.16",
+    "onnxruntime>=1.32.0",
+    "numpy>=2.6.0",
 ]
 
 [dependency-groups]
@@ -26,7 +30,7 @@ dev = ["ruff", "pytest", "httpx", "mypy", "playwright"]
 strict = true
 
 [[tool.mypy.overrides]]
-module = "asyncpg"
+module = ["asyncpg","onnxruntime","tokenizers"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
