@@ -54,7 +54,7 @@ jobs:
           PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/agent_versions.py
           PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/recovery.py
           PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/handoffs.py
-          PYTHONPATH=services/api "$py" tests/vault_api.py
+          PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/vault_api.py
           "$py" tests/chat_browser.py
           "$py" tests/studio.py
           "$py" tests/plans_browser.py

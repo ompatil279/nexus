@@ -144,3 +144,17 @@ def routes(
         if not row:
             raise HTTPException(409, "Upload expired")
         return {**dict(row), "duplicate": False}
+
+    @router.post("/delete-source")
+    async def delete(body: Source, user: User, db: Db) -> dict[str, bool]:
+        async with db.transaction():
+            key = await scope(db, body, user["id"], True)
+            if not await db.fetchval(
+                "UPDATE sources SET state='deleting',pages=NULL,failure=NULL WHERE "
+                + where
+                + " AND state!='uploading' RETURNING id",
+                *key,
+                body.source_id,
+            ):
+                raise HTTPException(409, "Source unavailable or uploading")
+        return {"scheduled": True}

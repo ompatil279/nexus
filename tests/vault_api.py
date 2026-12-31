@@ -1,9 +1,18 @@
 """Dedicated test bucket only. The model and web app are not involved."""
 
+import asyncio
+import io
+import json
+import os
 from uuid import UUID
 
+import asyncpg
 from dashboard import account
+from minio.error import S3Error
+from pypdf import PdfWriter
+from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
+from nexus.ingest import tick
 from nexus.vault import Storage, path
 
 settings = Storage()
@@ -40,3 +49,57 @@ for item in items:
     key = path(UUID(wid), UUID(pid), UUID(item["id"]))
     assert s3.stat_object(bucket, key).size == item["bytes"]
 print("Storage scope, validation, duplicate, size and version passed")
+
+
+def pdf():
+    out = io.BytesIO()
+    doc = PdfWriter()
+    page = doc.add_blank_page(400, 400)
+    font = DictionaryObject(
+        {
+            NameObject("/Type"): NameObject("/Font"),
+            NameObject("/Subtype"): NameObject("/Type1"),
+            NameObject("/BaseFont"): NameObject("/Helvetica"),
+        }
+    )
+    page[NameObject("/Resources")] = DictionaryObject(
+        {NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})}
+    )
+    stream = DecodedStreamObject()
+    stream.set_data(b"BT /F1 12 Tf 40 200 Td (Original test evidence) Tj ET")
+    page[NameObject("/Contents")] = doc._add_object(stream)
+    doc.write(out)
+    return out.getvalue()
+
+
+async def ingest():
+    data = pdf()
+    good = put(data, "brief.pdf").raise_for_status().json()
+    assert put(data, "brief.pdf").json()["duplicate"]
+    bad = put(b"%PDF-no-content", "broken.pdf").json()
+    db = await asyncpg.connect(os.environ["DATABASE_URL"])
+    for _ in range(4):
+        assert await tick(db, settings)
+    row = await db.fetchrow("SELECT pages,state FROM sources WHERE id=$1", good["id"])
+    assert row["state"] == "ready", row
+    assert "Original test evidence" in json.loads(row["pages"])[0]["text"]
+    assert (
+        await db.fetchval("SELECT state FROM sources WHERE id=$1", bad["id"])
+        == "failed"
+    )
+    delete = {**scope, "source_id": good["id"]}
+    assert account().post("delete-source", json=delete).status_code == 403
+    client.post("delete-source", json=delete).raise_for_status()
+    assert await tick(db, settings)
+    assert not await db.fetchval("SELECT 1 FROM sources WHERE id=$1", good["id"])
+    try:
+        s3.stat_object(bucket, path(UUID(wid), UUID(pid), UUID(good["id"])))
+    except S3Error as e:
+        assert e.code in ("NoSuchKey", "NoSuchObject"), e
+    else:
+        raise AssertionError("Deleted source still exists")
+    await db.close()
+    print("PDF ingestion, page extraction, corrupt input and deletion passed")
+
+
+asyncio.run(ingest())
