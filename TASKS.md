@@ -21,4 +21,5 @@
 - [x] Step 15 ordered agent handoffs and outbox
 - [x] Step 16 live Mission Control and cumulative demo
 - [x] Step 17 private Knowledge Vault, ingestion and deletion
-- [ ] Step 18 scoped retrieval, evaluation and grounded answers
+- [x] Step 18 scoped retrieval, evaluation and grounded answers
+- [ ] Step 19 scoped memory and consent
