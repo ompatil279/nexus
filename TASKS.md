@@ -20,4 +20,5 @@
 - [x] Step 14 parallel workers and durable recovery
 - [x] Step 15 ordered agent handoffs and outbox
 - [x] Step 16 live Mission Control and cumulative demo
-- [ ] Step 17 private Knowledge Vault, ingestion and deletion
+- [x] Step 17 private Knowledge Vault, ingestion and deletion
+- [ ] Step 18 scoped retrieval, evaluation and grounded answers

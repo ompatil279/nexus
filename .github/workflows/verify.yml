@@ -24,6 +24,7 @@ jobs:
         working-directory: services/api
         run: |
           uv sync --locked
+          uv run python -m nexus.encoder
           uv run ruff check nexus tests ../../tests
           uv run mypy nexus
           uv run python -m pytest -q

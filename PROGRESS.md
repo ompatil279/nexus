@@ -89,3 +89,5 @@ Step 17 follow-up. Migration 012 adds source origin. services/api/nexus/catalog.
 Storage image correction. Hosted job 164013704653 showed the executable could not launch in Alpine. readelf confirmed the package requires the glibc loader. The new Debian stage checks its presence during build.
 
 Migration 013 schedules storage retries per source. Simulated a storage outage for one job, checked that the next job completed, made the first job due again and verified recovery. Ruff, mypy, all 62 unit tests and tests/vault_api.py passed locally.
+
+[Step 17 CI](https://github.com/ompatil279/nexus/actions/runs/52973653280) passed on the [verified branch](https://github.com/ompatil279/nexus/commit/8c4dae777135db66f44143f206ede667420e2499) with real MinIO. Also ran all 20 integration scripts through workspace switching on one disposable local stack. Step 18, issue #35, uses the ONNX export of sentence-transformers/all-MiniLM-L6-v2 with attention-mask mean pooling, normalization and embedded Qdrant. Local CPU checks verified an unchanged passage was reused after reopening, a foreign workspace collection was empty, and deletion purged points.

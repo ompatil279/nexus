@@ -12,6 +12,7 @@ from minio.error import MinioException
 from urllib3.exceptions import HTTPError
 
 from .health import Settings
+from .index import purge
 from .vault import Storage, limit, path, where
 
 
@@ -63,6 +64,7 @@ async def tick(db: Any, settings: Storage) -> bool:
 
 async def process(db: Any, settings: Storage, r: Any, key: tuple[Any, ...]) -> None:
     if r["state"] != "queued":
+        await asyncio.to_thread(purge, (r["workspace_id"], r["project_id"]), r["id"])
         await asyncio.to_thread(
             settings.client().remove_object, settings.vault_bucket, path(*key)
         )
