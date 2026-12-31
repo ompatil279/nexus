@@ -87,3 +87,5 @@ Local OCR now passed on a synthetic image-only PDF in the isolated parser subpro
 Step 17 follow-up. Migration 012 adds source origin. services/api/nexus/catalog.py and apps/web/app/dashboard/vault.tsx support project-specific source labels. A disposable PostgreSQL view was imported through the authenticated API. HTML and pinned GitHub text retrieval used HTTP fixtures, including a rejected redirect. No external customer data was read. Ruff, mypy, 62 API tests, Next production build, TypeScript, Biome, vault_api.py and both vault_browser.py widths passed locally. GitHub runner initially reset the MinIO startup probe, so it now retries connection resets. Recheck CI for PR #34.
 
 Storage image correction. Hosted job 164013704653 showed the executable could not launch in Alpine. readelf confirmed the package requires the glibc loader. The new Debian stage checks its presence during build.
+
+Migration 013 schedules storage retries per source. Simulated a storage outage for one job, checked that the next job completed, made the first job due again and verified recovery. Ruff, mypy, all 62 unit tests and tests/vault_api.py passed locally.

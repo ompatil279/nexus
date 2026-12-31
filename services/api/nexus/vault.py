@@ -196,7 +196,7 @@ def routes(
         async with db.transaction():
             key = await scope(db, body, user["id"], True)
             if not await db.fetchval(
-                "UPDATE sources SET state='deleting',pages=NULL,failure=NULL WHERE "
+                "UPDATE sources SET state='deleting',pages=NULL,failure=NULL,retry_at=now(),attempts=0 WHERE "
                 + where
                 + " AND state!='uploading' RETURNING id",
                 *key,

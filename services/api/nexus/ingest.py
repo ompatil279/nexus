@@ -38,36 +38,56 @@ def parse(settings: Storage, key: str, ext: str, digest: str) -> str:
 
 async def tick(db: Any, settings: Storage) -> bool:
     async with db.transaction():
-        r = await db.fetchrow("""SELECT * FROM sources WHERE state IN ('queued','deleting')
-            OR (state='uploading' AND created_at<now()-interval '15 minutes')
+        r = await db.fetchrow("""SELECT * FROM sources WHERE retry_at <= now() AND (state IN ('queued','deleting')
+            OR (state='uploading' AND created_at<now()-interval '15 minutes'))
             ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1""")
         if not r:
             return False
         key = (r["workspace_id"], r["project_id"], r["id"])
-        if r["state"] != "queued":
-            await asyncio.to_thread(
-                settings.client().remove_object, settings.vault_bucket, path(*key)
-            )
-            await db.execute("DELETE FROM sources WHERE " + where, *key)
-            return True
         try:
-            pages = await asyncio.to_thread(
-                parse,
-                settings,
-                path(*key),
-                r["name"].rsplit(".", 1)[1].lower(),
-                r["digest"],
-            )
+            await process(db, settings, r, key)
+        except (OSError, HTTPError, MinioException):
+            failed = r["state"] == "queued" and r["attempts"] >= 4
             await db.execute(
-                "UPDATE sources SET state='ready',pages=$4 WHERE " + where, *key, pages
-            )
-        except (ValueError, subprocess.SubprocessError):
-            await db.execute(
-                "UPDATE sources SET state='failed',failure='Unreadable, unsupported or over the extraction limit' WHERE "
+                """UPDATE sources SET attempts=attempts+1,
+                 retry_at=now()+make_interval(secs=>least(300,5*power(2,least(attempts,6)))),
+                 state=CASE WHEN $4 THEN 'failed' ELSE state END,
+                 failure=CASE WHEN $4 THEN 'Storage unavailable after five attempts' ELSE 'Storage unavailable. Retrying.' END
+                 WHERE """
                 + where,
                 *key,
+                failed,
             )
         return True
+
+
+async def process(db: Any, settings: Storage, r: Any, key: tuple[Any, ...]) -> None:
+    if r["state"] != "queued":
+        await asyncio.to_thread(
+            settings.client().remove_object, settings.vault_bucket, path(*key)
+        )
+        await db.execute("DELETE FROM sources WHERE " + where, *key)
+        return
+    try:
+        pages = await asyncio.to_thread(
+            parse,
+            settings,
+            path(*key),
+            r["name"].rsplit(".", 1)[1].lower(),
+            r["digest"],
+        )
+        await db.execute(
+            "UPDATE sources SET state='ready',pages=$4,failure=NULL WHERE " + where,
+            *key,
+            pages,
+        )
+    except (ValueError, subprocess.SubprocessError):
+        await db.execute(
+            "UPDATE sources SET state='failed',failure='Unreadable, unsupported or over the extraction limit' WHERE "
+            + where,
+            *key,
+        )
+    return
 
 
 async def main() -> None:
@@ -75,12 +95,8 @@ async def main() -> None:
     db = await asyncpg.connect(Settings().database_url.get_secret_value())  # type: ignore[call-arg]
     try:
         while True:
-            try:
-                if not await tick(db, settings):
-                    await asyncio.sleep(1)
-            except (OSError, HTTPError, MinioException):
-                print("Object storage unavailable. Retrying.", file=sys.stderr)
-                await asyncio.sleep(5)
+            if not await tick(db, settings):
+                await asyncio.sleep(1)
     finally:
         await db.close()
 

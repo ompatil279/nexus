@@ -4,6 +4,7 @@ import asyncio
 import io
 import json
 import os
+from unittest.mock import patch
 from uuid import UUID
 
 import asyncpg
@@ -88,7 +89,13 @@ async def ingest():
     assert put(data, "brief.pdf").json()["duplicate"]
     bad = put(b"%PDF-no-content", "broken.pdf").json()
     db = await asyncpg.connect(os.environ["DATABASE_URL"])
-    for _ in range(4):
+    with patch("nexus.ingest.parse", side_effect=OSError("offline")):
+        assert await tick(db, settings)
+    assert await db.fetchval("SELECT attempts FROM sources WHERE id=$1", one["id"]) == 1
+    assert await tick(db, settings)
+    assert await db.fetchval("SELECT count(*) FROM sources WHERE state='ready'") == 1
+    await db.execute("UPDATE sources SET retry_at=now() WHERE id=$1", one["id"])
+    for _ in range(3):
         assert await tick(db, settings)
     row = await db.fetchrow("SELECT pages,state FROM sources WHERE id=$1", good["id"])
     assert row["state"] == "ready", row
