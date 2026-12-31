@@ -18,6 +18,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
+      - name: Install local PDF OCR dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr-eng tesseract-ocr
       - name: API checks
         working-directory: services/api
         run: |
@@ -36,9 +38,12 @@ jobs:
       - name: Verify recovery on real services
         run: |
           sed "s/replace_me/$(openssl rand -hex 20)/g" .env.example > .env
+          export VAULT_ACCESS=nexuslocal VAULT_SECRET=$(openssl rand -hex 24) VAULT_BUCKET=test-vault VAULT_TLS=false
+          docker compose --profile vault up -d --build minio
+          curl --retry 30 --retry-all-errors --max-time 3 --retry-delay 1 -fsS http://127.0.0.1:9000/minio/health/live || { docker compose --profile vault logs minio; exit 1; }
           docker compose up -d --wait
           (cd services/api && uv run --env-file ../../.env python -m nexus.migrate)
-          trap 'docker compose down' EXIT
+          trap 'docker compose --profile vault down' EXIT
           USE_COMPOSE=1 uv run --project services/api --env-file .env bash tests/restore.sh
           (cd services/api && exec .venv/bin/python -m uvicorn nexus.main:create_app --factory --env-file ../../.env) &
           api=$!
@@ -51,6 +56,8 @@ jobs:
           PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/agent_versions.py
           PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/recovery.py
           PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/handoffs.py
+          PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/vault_api.py
+          uv run --project services/api --env-file .env python tests/vault_browser.py
           "$py" tests/chat_browser.py
           "$py" tests/studio.py
           "$py" tests/plans_browser.py

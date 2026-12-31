@@ -81,3 +81,35 @@ The execution API uses the authenticated API session, origin and X-Nexus-Request
 Start the worker and local model described above. Open a project, generate a plan, save it and accept it as an owner or admin. Click **Run plan** to start execution. Select a task to filter handoffs, switch to **List view** to inspect requirements and cost caps, or use **Cancel run** to stop. A finished run exposes **View report**. Reload to reopen the latest planned run.
 
 For HTTP development, use the same hostname for the web app and API (default 127.0.0.1 on ports 3000 and 8000). Match WEB_ORIGIN exactly. For HTTPS, route WebSocket upgrades under /mission/ to FastAPI on the same host. NEXT_PUBLIC_MISSION_ORIGIN can override the socket origin at build time. Never include credentials in that value.
+
+### Knowledge Vault (Step 17 in progress)
+
+For a fresh, private local development stack only, add the following settings once from the repository root. Keep the generated credentials in the ignored .env file. Use a dedicated non-versioned bucket. The local profile uses the service administrator for setup and testing. Provision separate bucket-scoped application credentials and enable TLS before any shared deployment.
+
+```bash
+umask 077
+printf '\nVAULT_ACCESS=nexuslocal\nVAULT_SECRET=%s\nVAULT_TLS=false\n' "$(openssl rand -hex 24)" >> .env
+docker compose --profile vault up -d --build
+curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:9000/minio/health/live
+cd services/api
+uv sync --locked
+uv run --env-file ../../.env python -m nexus.migrate
+uv run --env-file ../../.env python -c 'from nexus.vault import Storage; s=Storage(); c=s.client(); c.bucket_exists(s.vault_bucket) or c.make_bucket(s.vault_bucket)'
+uv run --env-file ../../.env python -m nexus.ingest
+```
+
+Restart the API with the same environment. Keep the ingestion worker running in Linux or WSL2. In a project, use **Choose documents** as an owner or administrator. Duplicate content reuses the existing project source. A changed file with the same name gets a new version. To remove a version, select the trash icon and then **Delete version**. Failed uploads and imports have separate states. A failed import retains the original until deletion.
+
+The local vault profile builds a Linux amd64 image with the checksum-pinned conda-forge MinIO executable. Use a BuildKit-enabled Docker installation.
+
+For English scanned PDF pages, install the local OCR tools in WSL2 or Linux with `sudo apt-get install poppler-utils tesseract-ocr tesseract-ocr-eng`. Image-only pages are labelled OCR. The 15-second document timeout can reject large scans.
+
+### Approved snapshot imports
+
+An operator can set VAULT_FEEDS in the API environment to a JSON array. Each entry must include workspace_id, project_id, label, kind and location. Use a unique stable label of up to 64 letters, digits, underscores or hyphens per project. The API lists labels and types only for administrators of the matching project. Clicking **Import** reads a snapshot. No automatic sync runs.
+
+- website accepts one trusted HTTPS page with no redirects, query string, credentials or fragment. It extracts visible text without executing scripts.
+- github accepts one public raw.githubusercontent.com text file pinned to a 40-character commit SHA.
+- postgres accepts a secret connection string for a dedicated read-only user with SELECT on public.nexus_export. The view must contain at most 1,000 authorized rows.
+
+Use only reviewed destinations. Restrict outbound traffic at deployment. Locations are operator configuration and must stay outside Git. Extracted text may contain untrusted instructions. Treat it as reference data.

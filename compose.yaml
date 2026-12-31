@@ -21,5 +21,16 @@ services:
       interval: 3s
       timeout: 2s
       retries: 20
+  minio:
+    profiles: ["vault"]
+    build: ./infrastructure/minio
+    platform: linux/amd64
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${VAULT_ACCESS:-}
+      MINIO_ROOT_PASSWORD: ${VAULT_SECRET:-}
+    ports: ["127.0.0.1:9000:9000"]
+    volumes: ["vaultdata:/data"]
 volumes:
   pgdata:
+  vaultdata:
