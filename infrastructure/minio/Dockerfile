@@ -3,9 +3,9 @@ ADD --checksum=sha256:4de06c59e37080837f9c6c3b40f1eac87c4b8dbf2f693b453de721bbe3
 COPY unpack.py /tmp/
 RUN python /tmp/unpack.py
 
-FROM alpine:3.22
+FROM debian:bookworm-slim
 COPY --from=unpack /tmp/minio /usr/local/bin/minio
-RUN mkdir -p /data && chown 10001:10001 /data
+RUN test -x /lib64/ld-linux-x86-64.so.2 && mkdir -p /data && chown 10001:10001 /data
 USER 10001:10001
 ENV HOME=/tmp
 ENTRYPOINT ["/usr/local/bin/minio"]
