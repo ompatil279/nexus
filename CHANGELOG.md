@@ -20,3 +20,4 @@
 - Added LangGraph execution, a local worker, cancellation, checkpoint recovery and idempotent final artifacts.
 - Added transactional, ordered and deduplicated agent handoffs scoped to each run.
 - Added Mission Control with authenticated event replay, dependency graph, task list, report viewing and cancellation.
+- Added project document batches, duplicate and version tracking, bounded extraction, failed import visibility and asynchronous deletion.

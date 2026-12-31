@@ -25,6 +25,9 @@ async function forward(
 					"generate-plan",
 					"save-plan",
 					"accept-plan",
+					"sources",
+					"upload-source",
+					"delete-source",
 					"start-run",
 					"cancel-run",
 					"run-result",
@@ -44,6 +47,17 @@ async function forward(
 		const value = request.headers.get(key);
 		if (value) headers.set(key, value);
 	}
+	const upload = action === "upload-source";
+	if (upload) {
+		const length = Number(request.headers.get("content-length"));
+		if (!Number.isSafeInteger(length) || length < 1 || length > 5242880)
+			return Response.json(
+				{ detail: "Select a file up to 5 MiB." },
+				{ status: 413 },
+			);
+		headers.set("x-source-name", request.headers.get("x-source-name") ?? "");
+		headers.set("content-type", "application/octet-stream");
+	}
 	const cookies = request.cookies
 		.getAll()
 		.filter((c) => ["nexus_local", "__Host-nexus"].includes(c.name))
@@ -51,15 +65,21 @@ async function forward(
 	headers.set("cookie", cookies.join("; "));
 	try {
 		const upstream = await fetch(
-			`${process.env.API_ORIGIN ?? "http://127.0.0.1:8000"}/auth/${action}`,
+			`${process.env.API_ORIGIN ?? "http://127.0.0.1:8000"}/auth/${action}${upload ? request.nextUrl.search : ""}`,
 			{
 				headers,
 				method: request.method,
-				body: request.method === "POST" ? await request.text() : undefined,
+				body: upload
+					? await request.arrayBuffer()
+					: request.method === "POST"
+						? await request.text()
+						: undefined,
 				cache: "no-store",
 				redirect: "error",
 				signal: AbortSignal.timeout(
-					["send", "preview", "generate-plan"].includes(action) ? 125000 : 9000,
+					["upload-source", "send", "preview", "generate-plan"].includes(action)
+						? 125000
+						: 9000,
 				),
 			},
 		);
@@ -78,7 +98,11 @@ async function forward(
 		});
 	} catch {
 		return Response.json(
-			{ detail: "Account service unavailable. Try again." },
+			{
+				detail: upload
+					? "Private storage unavailable. Retry later."
+					: "Account service unavailable. Try again.",
+			},
 			{ status: 503, headers: { "Cache-Control": "no-store" } },
 		);
 	}

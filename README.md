@@ -81,3 +81,21 @@ The execution API uses the authenticated API session, origin and X-Nexus-Request
 Start the worker and local model described above. Open a project, generate a plan, save it and accept it as an owner or admin. Click **Run plan** to start execution. Select a task to filter handoffs, switch to **List view** to inspect requirements and cost caps, or use **Cancel run** to stop. A finished run exposes **View report**. Reload to reopen the latest planned run.
 
 For HTTP development, use the same hostname for the web app and API (default 127.0.0.1 on ports 3000 and 8000). Match WEB_ORIGIN exactly. For HTTPS, route WebSocket upgrades under /mission/ to FastAPI on the same host. NEXT_PUBLIC_MISSION_ORIGIN can override the socket origin at build time. Never include credentials in that value.
+
+### Knowledge Vault (Step 17 in progress)
+
+For a fresh, private local development stack only, add the following settings once from the repository root. Keep the generated credentials in the ignored .env file. Use a dedicated non-versioned bucket. The local profile uses the service administrator for setup and testing. Provision separate bucket-scoped application credentials and enable TLS before any shared deployment.
+
+```bash
+umask 077
+printf '\nVAULT_ACCESS=nexuslocal\nVAULT_SECRET=%s\nVAULT_TLS=false\n' "$(openssl rand -hex 24)" >> .env
+docker compose --profile vault up -d
+curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:9000/minio/health/live
+cd services/api
+uv sync --locked
+uv run --env-file ../../.env python -m nexus.migrate
+uv run --env-file ../../.env python -c 'from nexus.vault import Storage; s=Storage(); c=s.client(); c.bucket_exists(s.vault_bucket) or c.make_bucket(s.vault_bucket)'
+uv run --env-file ../../.env python -m nexus.ingest
+```
+
+Restart the API with the same environment. Keep the ingestion worker running in Linux or WSL2. In a project, use **Choose documents** as an owner or administrator. Duplicate content reuses the existing project source. A changed file with the same name gets a new version. To remove a version, select the trash icon and then **Delete version**. Failed uploads and imports have separate states. A failed import retains the original until deletion.

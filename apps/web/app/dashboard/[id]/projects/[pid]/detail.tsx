@@ -1,4 +1,5 @@
 "use client";
+import { Vault } from "../../../vault";
 import { Chat } from "../../../chat";
 import { Planner } from "../../../planner";
 import {
@@ -46,6 +47,13 @@ function Body({ id, pid }: { id: string; pid: string }) {
 				{q.data.project.name}
 			</h1>
 			<Chat id={id} pid={pid} />
+			<Vault
+				id={id}
+				pid={pid}
+				editable={["owner", "admin"].includes(
+					spaces.data.find((w) => w.id === id)?.role ?? "",
+				)}
+			/>
 			<Planner
 				latest={q.data.runs.find((r) => r.plan_revision)?.id}
 				id={id}
