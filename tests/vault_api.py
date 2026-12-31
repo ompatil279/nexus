@@ -7,12 +7,15 @@ import os
 from uuid import UUID
 
 import asyncpg
-from dashboard import account
+import httpx
+from dashboard import account, headers
 from minio.error import S3Error
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
+from nexus.catalog import view
 from nexus.ingest import tick
+from nexus.main import create_app
 from nexus.vault import Storage, path
 
 settings = Storage()
@@ -27,6 +30,13 @@ pid = client.post("new-project", json={"workspace_id": wid, "name": "Report"}).j
     "id"
 ]
 scope = {"workspace_id": wid, "project_id": pid}
+
+
+assert client.post("source-catalog", json=scope).json() == []
+assert (
+    client.post("import-source", json={**scope, "label": "arbitrary"}).status_code
+    == 404
+)
 
 
 def put(data, name="test.txt", c=client):
@@ -98,6 +108,44 @@ async def ingest():
         assert e.code in ("NoSuchKey", "NoSuchObject"), e
     else:
         raise AssertionError("Deleted source still exists")
+    await db.execute("CREATE VIEW public.nexus_export AS SELECT 42 AS metric")
+    try:
+        os.environ["VAULT_FEEDS"] = json.dumps(
+            [
+                {
+                    **scope,
+                    "kind": "postgres",
+                    "label": "metrics",
+                    "location": os.environ["DATABASE_URL"],
+                }
+            ]
+        )
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=create_app()),
+            base_url="http://127.0.0.1:8000/auth/",
+            headers=headers,
+            cookies=client.cookies,
+        ) as local:
+            assert (await local.post("source-catalog", json=scope)).json() == [
+                {"label": "metrics", "kind": "postgres"}
+            ]
+            item = (
+                (await local.post("import-source", json={**scope, "label": "metrics"}))
+                .raise_for_status()
+                .json()
+            )
+            assert item["origin"] == "postgres/metrics"
+            assert await tick(db, settings)
+            assert (
+                await db.fetchval("SELECT state FROM sources WHERE id=$1", item["id"])
+                == "ready"
+            )
+        assert (await view(os.environ["DATABASE_URL"])).splitlines() == [
+            b"metric",
+            b"42",
+        ]
+    finally:
+        await db.execute("DROP VIEW public.nexus_export")
     await db.close()
     print("PDF ingestion, page extraction, corrupt input and deletion passed")
 

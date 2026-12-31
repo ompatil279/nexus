@@ -9,6 +9,8 @@ from typing import Annotated, Any
 from urllib.parse import unquote
 from uuid import UUID
 
+import asyncpg
+import httpx
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from minio import Minio
 from minio.error import MinioException
@@ -17,11 +19,12 @@ from pydantic_settings import BaseSettings
 from urllib3 import PoolManager
 from urllib3.exceptions import HTTPError
 
+from .catalog import available, snapshot
 from .plans import scope
 from .workspaces import Project
 
 limit = 5 * 1024 * 1024
-fields = "id,name,version,digest,bytes,state,failure,created_at,uploader"
+fields = "id,name,version,digest,bytes,origin,state,failure,created_at,uploader"
 pair = "workspace_id=$1 AND project_id=$2"
 where = pair + " AND id=$3"
 
@@ -61,6 +64,10 @@ def filename(name: str) -> str:
     ) or name.startswith((".", " ")):
         raise HTTPException(422, "Unsupported file name or format")
     return name
+
+
+class Import(Project):
+    label: str
 
 
 class Source(Project):
@@ -103,6 +110,44 @@ def routes(
             if len(data) + len(part) > limit:
                 raise HTTPException(413, "Limit is 5 MiB per file")
             data.extend(part)
+        return await persist(body, name, bytes(data), user, db, "upload")
+
+    @router.post("/source-catalog")
+    async def catalog(body: Project, user: User, db: Db) -> list[dict[str, str]]:
+        await scope(db, body, user["id"], True)
+        return [{"label": f.label, "kind": f.kind} for f in available(body)]
+
+    @router.post("/import-source")
+    async def ingest(body: Import, user: User, db: Db) -> dict[str, Any]:
+        await scope(db, body, user["id"], True)
+        feeds = [f for f in available(body) if f.label == body.label]
+        if len(feeds) != 1:
+            raise HTTPException(404, "Source not configured")
+        feed = feeds[0]
+        try:
+            data = await snapshot(feed)
+        except (
+            ValueError,
+            OSError,
+            TimeoutError,
+            httpx.HTTPError,
+            asyncpg.PostgresError,
+            asyncpg.InterfaceError,
+        ):
+            raise HTTPException(422, "Cannot read this approved source") from None
+        ext = "csv" if feed.kind == "postgres" else "txt"
+        return await persist(
+            body, f"{feed.label}.{ext}", data, user, db, f"{feed.kind}/{feed.label}"
+        )
+
+    async def persist(
+        body: Project,
+        name: str,
+        data: bytes,
+        user: dict[str, Any],
+        db: Any,
+        origin: str,
+    ) -> dict[str, Any]:
         if not data:
             raise HTTPException(422, "Empty file")
         digest = hashlib.sha256(data).hexdigest()
@@ -118,13 +163,14 @@ def routes(
                     raise HTTPException(409, "Storage operation in progress")
                 return {**dict(old), "duplicate": True}
             sid = await db.fetchval(
-                """INSERT INTO sources(workspace_id,project_id,name,version,digest,bytes,uploader)
-            SELECT $1,$2,$3,coalesce(max(version),0)+1,$4,$5,$6 FROM sources WHERE workspace_id=$1 AND project_id=$2 AND name=$3 RETURNING id""",
+                """INSERT INTO sources(workspace_id,project_id,name,version,digest,bytes,uploader,origin)
+            SELECT $1,$2,$3,coalesce(max(version),0)+1,$4,$5,$6,$7 FROM sources WHERE workspace_id=$1 AND project_id=$2 AND name=$3 RETURNING id""",
                 *key,
                 name,
                 digest,
                 len(data),
                 user["id"],
+                origin,
             )
         try:
             await asyncio.to_thread(upload, path(*key, sid), bytes(data))

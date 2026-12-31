@@ -27,6 +27,8 @@ async function forward(
 					"accept-plan",
 					"sources",
 					"upload-source",
+					"source-catalog",
+					"import-source",
 					"delete-source",
 					"start-run",
 					"cancel-run",

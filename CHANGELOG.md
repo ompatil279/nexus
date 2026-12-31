@@ -21,3 +21,4 @@
 - Added transactional, ordered and deduplicated agent handoffs scoped to each run.
 - Added Mission Control with authenticated event replay, dependency graph, task list, report viewing and cancellation.
 - Added project document batches, duplicate and version tracking, bounded extraction, failed import visibility and asynchronous deletion.
+- Added project-specific website, GitHub and database snapshots, plus English OCR for scanned PDF pages.

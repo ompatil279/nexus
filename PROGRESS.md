@@ -83,3 +83,5 @@ Step 17 in progress, #33. Migration 011, services/api/nexus/{vault,ingest,extrac
 Step 17 storage CI correction. GitHub run 52912786810 could not pull the MinIO image. Switched to a checksum-pinned conda-forge server build. Verify the next GitHub run before marking the service tested.
 
 Local OCR now passed on a synthetic image-only PDF in the isolated parser subprocess. Ruff, mypy and 59 API tests passed. See services/api/tests/fixtures/scan.pdf. Verify the hosted build with the new system packages and MinIO first.
+
+Step 17 follow-up. Migration 012 adds source origin. services/api/nexus/catalog.py and apps/web/app/dashboard/vault.tsx support project-specific source labels. A disposable PostgreSQL view was imported through the authenticated API. HTML and pinned GitHub text retrieval used HTTP fixtures, including a rejected redirect. No external customer data was read. Ruff, mypy, 62 API tests, Next production build, TypeScript, Biome, vault_api.py and both vault_browser.py widths passed locally. GitHub runner initially reset the MinIO startup probe, so it now retries connection resets. Recheck CI for PR #34.

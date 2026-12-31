@@ -14,6 +14,7 @@ type Source = {
 	bytes: number;
 	created_at: string;
 	digest: string;
+	origin: string;
 	failure: string | null;
 };
 const colors: Record<string, string> = {
@@ -34,6 +35,27 @@ export function Vault(scope: Props) {
 				? 1500
 				: false,
 	});
+	const feeds = useQuery({
+		queryKey: ["feeds", scope.id, scope.pid],
+		enabled: scope.editable,
+		queryFn: () =>
+			post<{ label: string; kind: string }[]>(scope, "source-catalog"),
+	});
+	async function loadFeed(label: string) {
+		wait(true);
+		report("Reading approved source…");
+		try {
+			const r = await post<{ duplicate: boolean }>(scope, "import-source", {
+				label,
+			});
+			report(r.duplicate ? "This version already exists." : "Import queued.");
+			await q.refetch();
+		} catch {
+			report("Source unavailable. Confirm the connection and try again.");
+		} finally {
+			wait(false);
+		}
+	}
 	async function send(files: File[]) {
 		if (!files.length) return;
 		if (files.length > 10) {
@@ -120,6 +142,18 @@ export function Vault(scope: Props) {
 						/>
 					</label>
 				)}
+				{scope.editable &&
+					feeds.data?.map((f) => (
+						<Button
+							variant="outline"
+							className="mr-2 mb-3 max-w-full wrap-anywhere"
+							key={f.label}
+							disabled={busy}
+							onClick={() => loadFeed(f.label)}
+						>
+							Import {f.label} · {f.kind}
+						</Button>
+					))}
 				<p role="status" className="wrap-anywhere">
 					{message}
 				</p>
@@ -143,7 +177,7 @@ export function Vault(scope: Props) {
 									<p className="mt-1 text-xs">
 										{s.bytes.toLocaleString()} bytes ·{" "}
 										{new Date(s.created_at).toLocaleDateString()} ·{" "}
-										<code>{s.digest.slice(0, 10)}</code>
+										<code>{s.digest.slice(0, 10)}</code> · {s.origin}
 									</p>
 									{s.failure && (
 										<p className="mt-2 text-rose-300">{s.failure}</p>
