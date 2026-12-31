@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import re
+import subprocess
 import sys
 import zipfile
 
@@ -57,6 +58,40 @@ def office(ext: str, data: bytes) -> list[dict[str, str]]:
         return pages
 
 
+def ocr(data: bytes, number: int) -> str:
+    """Rasterize one PDF page at a bounded size. Do not pass PDF bytes to OCR."""
+    image = subprocess.run(
+        [
+            "/usr/bin/pdftoppm",
+            "-f",
+            str(number),
+            "-l",
+            str(number),
+            "-singlefile",
+            "-scale-to",
+            "1800",
+            "-gray",
+            "-",
+        ],
+        input=data,
+        capture_output=True,
+        timeout=4,
+        check=True,
+        env={},
+    ).stdout
+    if not image.startswith(b"P5"):
+        raise ValueError("Invalid raster")
+    result = subprocess.run(
+        ["/usr/bin/tesseract", "stdin", "stdout", "-l", "eng", "--psm", "6"],
+        input=image,
+        capture_output=True,
+        timeout=5,
+        check=True,
+        env={"OMP_THREAD_LIMIT": "1"},
+    )
+    return result.stdout.decode("utf8")
+
+
 def extract(ext: str, data: bytes) -> list[dict[str, str]]:
     pages = []
     if ext == "pdf":
@@ -64,7 +99,11 @@ def extract(ext: str, data: bytes) -> list[dict[str, str]]:
         if reader.is_encrypted or len(reader.pages) > 100:
             raise ValueError("Invalid PDF")
         for i, page in enumerate(reader.pages, 1):
-            pages.append({"location": f"Page {i}", "text": page.extract_text()})
+            text = page.extract_text()
+            if not text.strip() and page.images:
+                pages.append({"location": f"Page {i} (OCR)", "text": ocr(data, i)})
+            else:
+                pages.append({"location": f"Page {i}", "text": text})
     elif ext in ("docx", "xlsx", "pptx"):
         pages = office(ext, data)
     elif ext in ("txt", "md", "csv"):

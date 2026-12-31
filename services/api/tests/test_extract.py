@@ -32,3 +32,24 @@ def test_text(ext: str) -> None:
     assert extract(ext, b"test,42")[0]["text"] == "test,42"
     with pytest.raises(ValueError):
         extract(ext, b"\x00")
+
+
+def test_scanned_page() -> None:
+    """Image-only synthetic PDF. The text exists only as grayscale pixels."""
+    import json
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(
+        [sys.executable, "-I", str(root / "nexus" / "extract.py"), "pdf"],
+        input=(root / "tests" / "fixtures" / "scan.pdf").read_bytes(),
+        env={},
+        capture_output=True,
+        check=True,
+        timeout=15,
+    )
+    page = json.loads(result.stdout)[0]
+    assert page["location"] == "Page 1 (OCR)"
+    assert page["text"].strip() == "Nexus evidence"

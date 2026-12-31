@@ -81,3 +81,5 @@ Step 17 in progress, #33. Migration 011, services/api/nexus/{vault,ingest,extrac
 [PR #34](https://github.com/ompatil279/nexus/pull/34) adds the document batch interface under apps/web/app/dashboard/vault.tsx. TypeScript, Biome, production build and tests/vault_browser.py passed with the S3 fixture. At 1440 and 390 px, tested an empty vault, two successful imports, a duplicate, a corrupt file, cancelling deletion, confirmed removal and reload. See docs/screenshots/17-vault-*.jpg. Local setup and limitations are in README.md and ARCHITECTURE.md.
 
 Step 17 storage CI correction. GitHub run 52912786810 could not pull the MinIO image. Switched to a checksum-pinned conda-forge server build. Verify the next GitHub run before marking the service tested.
+
+Local OCR now passed on a synthetic image-only PDF in the isolated parser subprocess. Ruff, mypy and 59 API tests passed. See services/api/tests/fixtures/scan.pdf. Verify the hosted build with the new system packages and MinIO first.
