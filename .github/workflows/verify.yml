@@ -37,7 +37,7 @@ jobs:
         run: |
           sed "s/replace_me/$(openssl rand -hex 20)/g" .env.example > .env
           export VAULT_ACCESS=nexuslocal VAULT_SECRET=$(openssl rand -hex 24) VAULT_BUCKET=test-vault VAULT_TLS=false
-          docker compose --profile vault up -d minio
+          docker compose --profile vault up -d --build minio
           curl --retry 30 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:9000/minio/health/live
           docker compose up -d --wait
           (cd services/api && uv run --env-file ../../.env python -m nexus.migrate)

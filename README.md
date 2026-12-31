@@ -89,7 +89,7 @@ For a fresh, private local development stack only, add the following settings on
 ```bash
 umask 077
 printf '\nVAULT_ACCESS=nexuslocal\nVAULT_SECRET=%s\nVAULT_TLS=false\n' "$(openssl rand -hex 24)" >> .env
-docker compose --profile vault up -d
+docker compose --profile vault up -d --build
 curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:9000/minio/health/live
 cd services/api
 uv sync --locked
@@ -99,3 +99,5 @@ uv run --env-file ../../.env python -m nexus.ingest
 ```
 
 Restart the API with the same environment. Keep the ingestion worker running in Linux or WSL2. In a project, use **Choose documents** as an owner or administrator. Duplicate content reuses the existing project source. A changed file with the same name gets a new version. To remove a version, select the trash icon and then **Delete version**. Failed uploads and imports have separate states. A failed import retains the original until deletion.
+
+The local vault profile builds a Linux amd64 image with the checksum-pinned conda-forge MinIO executable. Use a BuildKit-enabled Docker installation.
