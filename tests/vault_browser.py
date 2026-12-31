@@ -84,6 +84,18 @@ with sync_playwright() as pw:
                 .status_code
                 == 403
             )
+            panel.get_by_label("Select a short quote", exact=False).check()
+            panel.get_by_text("Find evidence").click()
+            expect(
+                panel.get_by_text(
+                    "Local model selection"
+                    if os.getenv("LIVE_QUOTE")
+                    else "No verified selection",
+                    exact=False,
+                )
+            ).to_be_visible(timeout=45000)
+            expect(panel.locator("blockquote")).to_contain_text("Pune")
+            panel.screenshot(path=f"docs/screenshots/18-quote-{size}.jpg", quality=92)
             question.fill("Who won the tennis tournament?")
             panel.get_by_text("Find evidence").click()
             expect(

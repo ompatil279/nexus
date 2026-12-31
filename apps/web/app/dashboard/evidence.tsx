@@ -13,12 +13,14 @@ type Citation = {
 	excerpt: string;
 };
 type Result = {
+	mode: "selected" | "passage" | "fallback";
 	answer: string | null;
 	passages: number;
 	citations: Citation[];
 };
 
 export function Evidence({ scope }: { scope: Props }) {
+	const [compose, toggle] = useState(false);
 	const [question, write] = useState("");
 	const [result, set] = useState<Result>();
 	const [busy, wait] = useState(false);
@@ -30,7 +32,10 @@ export function Evidence({ scope }: { scope: Props }) {
 		report("");
 		try {
 			set(
-				await post<Result>(scope, "ask-vault", { question: question.trim() }),
+				await post<Result>(scope, "ask-vault", {
+					question: question.trim(),
+					compose,
+				}),
 			);
 		} catch (e) {
 			report(e instanceof Error ? e.message : "Search failed. Try again.");
@@ -70,6 +75,18 @@ export function Evidence({ scope }: { scope: Props }) {
 						{busy ? "Searching…" : "Find evidence"}
 					</Button>
 				</div>
+				<label className="mb-3 flex items-center gap-2">
+					<input
+						type="checkbox"
+						disabled={busy}
+						checked={compose}
+						onChange={(e) => {
+							toggle(e.target.checked);
+							set(undefined);
+						}}
+					/>{" "}
+					Select a short quote with local Ollama
+				</label>
 				<p className="text-xs">
 					Latest ready version of each file · Local search
 				</p>
@@ -88,7 +105,11 @@ export function Evidence({ scope }: { scope: Props }) {
 					{result.answer ? (
 						<>
 							<h3 className="my-3 font-semibold text-white">
-								Best matching passage
+								{result.mode === "selected"
+									? "Local model selection [1]"
+									: result.mode === "fallback"
+										? "No verified selection · Showing source [1]"
+										: "Best matching passage [1]"}
 							</h3>
 							<blockquote className="whitespace-pre-wrap wrap-anywhere border-l-2 border-primary pl-4 leading-6">
 								{result.answer}

@@ -12,6 +12,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field
 
 from .encoder import embed
+from .grounding import generate
 from .index import Passage, Scope, chunks, collection, index, opened
 from .plans import scope
 from .workspaces import Project
@@ -132,6 +133,7 @@ def search(key: Scope, parts: list[Passage], query: str) -> list[dict[str, Any]]
 
 
 class Question(Project):
+    compose: bool = False
     question: str = Field(min_length=3, max_length=400, pattern=r"\S")
 
 
@@ -184,8 +186,26 @@ def routes(
                     "Search unavailable. Check the model installation and local index.",
                 ) from None
             await scope(db, body, user["id"])
-            return {
-                "passages": len(parts),
-                "citations": hits,
-                "answer": hits[0]["excerpt"] if hits else None,
-            }
+        answer = hits[0]["excerpt"] if hits else None
+        mode = "passage"
+        if hits and body.compose:
+            selected = await generate(body.question, hits[0]["excerpt"])
+            await scope(db, body, user["id"])
+            count = await db.fetchval(
+                "SELECT count(*) FROM sources WHERE workspace_id=$1 AND project_id=$2 AND id=ANY($3::uuid[]) AND state='ready'",
+                *key,
+                [h["source"] for h in hits],
+            )
+            if count != len({h["source"] for h in hits}):
+                raise HTTPException(409, "Sources changed. Search again.")
+            if selected:
+                answer = selected
+                mode = "selected"
+            else:
+                mode = "fallback"
+        return {
+            "passages": len(parts),
+            "citations": hits,
+            "answer": answer,
+            "mode": mode,
+        }
