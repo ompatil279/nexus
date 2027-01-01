@@ -18,8 +18,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
-      - name: Install local PDF OCR dependencies
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr-eng tesseract-ocr
+      - name: Install document and workbook dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr-eng tesseract-ocr libreoffice-calc
       - name: API checks
         working-directory: services/api
         run: |
@@ -28,6 +28,7 @@ jobs:
           uv run ruff check nexus tests ../../tests
           uv run mypy nexus
           uv run python -m pytest -q
+          PYTHONPATH=. uv run python ../../tests/recalculate.py
           uv run playwright install --with-deps chromium
       - name: Check public comparison on the research pull request
         if: github.event_name == 'pull_request' && github.head_ref == 'feat/20-research'
@@ -64,6 +65,7 @@ jobs:
           PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/scheduler_api.py
           "$py" tests/schedules_browser.py
           "$py" tests/documents_browser.py
+          "$py" tests/finance_browser.py
           uv run --project services/api --env-file .env python tests/document_exports.py
           "$py" tests/workflow_browser.py
           curl -fsSL --retry 3 https://github.com/temporalio/cli/releases/download/v1.11.0/temporal_cli_1.11.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/temporal.tar.gz"

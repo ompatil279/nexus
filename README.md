@@ -153,3 +153,7 @@ With migration 019 applied and the execution worker running, open Schedules in t
 ### Document Studio
 
 Apply migrations 020 and 021 and install dependencies with npm ci and uv sync --locked. Open a project and choose Document Studio. Add sections, a table, a page break or a saved notebook citation. Save a revision before exporting. Only the account that created a download can open its link, for five minutes. Drafts are local until saved.
+
+### Financial model
+
+Apply migration 022 and open Financial model from a project. Save named scenarios, switch between assumptions and choose XLSX for a private export. Edit the blue cells in Inputs and recalculate with LibreOffice Calc or Excel. The 12-month projection excludes financing, taxes and changing headcount. Use a spreadsheet engine for formula results.

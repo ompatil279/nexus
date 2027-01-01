@@ -30,3 +30,4 @@
 - Added Temporal execution with version pinning, local agent tasks, approval gates and downloadable text outputs.
 - Added cron previews, revision-pinned schedules, missed-run handling, overlap prevention and dispatch history.
 - Added TipTap documents with revision restore, research citations and private Word, Markdown and PDF downloads.
+- Added editable INR scenarios, monthly balance projections, hiring sensitivity and a linked Excel workbook.

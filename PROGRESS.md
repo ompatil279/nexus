@@ -132,3 +132,7 @@ The Phase 3 local cumulative demo passed with disposable PostgreSQL, Redis, Temp
 ## Phase 4 · Step 25
 
 Migrations 020–021, documents.py, exports.py and studio-docs.tsx. tests/documents_browser.py passed on desktop and mobile including a PDF download, heading, table, citation, restore and stale save. tests/document_exports.py reopened 120 rows plus headers in DOCX, PDF and Markdown. Five PDF pages verified with an explicit break and repeating headers. Another account and expired tickets were denied. See docs/screenshots/25-editor-*.jpg. 108 API and seven web tests, Ruff, mypy, TypeScript, Biome and production build passed. Revision history is snapshot based. Standard PDF fonts limit script coverage. Verify hosted CI before Step 26.
+
+[Step 25 CI](https://github.com/ompatil279/nexus/actions/runs/53168613401) passed on f1efaf1, PR #50.
+
+Step 26, issue #51. finance.py, scenarios.py, migration 022, finance.tsx. Run PYTHONPATH=services/api services/api/.venv/bin/python tests/recalculate.py with LibreOffice installed. Four real recalculations matched hand calculations. Opening INR 120,000 with monthly burn 10,000 gives 12 months and zero closing cash. Higher hiring cost gave six months and −120,000 closing cash. Tested zero burn, negative opening and ±20% stress. tests/finance_browser.py verified saved versions, reload, denied export and reopened private XLSX at both widths. See docs/screenshots/26-model-*.jpg. 114 API tests, seven web tests, Ruff, mypy, TypeScript, Biome and production build passed. Verify hosted CI before Step 27.

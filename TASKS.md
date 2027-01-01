@@ -28,4 +28,5 @@
 - [x] Step 22 visual workflows
 - [x] Step 23 durable execution
 - [x] Step 24 scheduled automation
-- [ ] Step 25 Document Studio awaiting CI
+- [x] Step 25 Document Studio
+- [ ] Step 26 financial scenarios awaiting CI
