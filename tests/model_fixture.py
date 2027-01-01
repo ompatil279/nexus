@@ -12,6 +12,19 @@ class Model(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/x-ndjson")
         self.end_headers()
         try:
+            if body["messages"][0]["content"].startswith(
+                "Return only the complete replacement file"
+            ):
+                self.wfile.write(
+                    json.dumps(
+                        {"message": {"content": "```py\nprint(42)\n```"}, "done": False}
+                    ).encode()
+                    + b"\n"
+                )
+                self.wfile.write(
+                    b'{"message":{"content":""},"done":true,"eval_count":1}\n'
+                )
+                return
             if body["messages"][-1]["content"] == "Check selected context":
                 present = any(
                     "preference: Use Indian rupees" in m["content"]

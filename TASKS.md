@@ -31,4 +31,5 @@
 - [x] Step 25 Document Studio
 - [x] Step 26 financial scenarios
 - [x] Step 27 data profiling and baselines
-- [ ] Step 28 Presentation Studio awaiting CI
+- [x] Step 28 Presentation Studio
+- [ ] Step 29 Code Studio awaiting CI

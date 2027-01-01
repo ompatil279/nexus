@@ -165,3 +165,7 @@ Apply migration 023 and install the API lockfile. Open AI Data Scientist, select
 ### Presentation Studio
 
 Apply migration 024 and sync API dependencies. Save a financial scenario and a research notebook in the same project. Choose both in Presentation Studio, review the excerpt and projection, edit the four titles and notes and approve the outline. Use PPTX to download a private editable copy.
+
+### Code Studio
+
+Apply migration 025 and run npm ci in apps/web. In Code Studio add a path like src/main.py. Paste source, wait for the private save, review and approve. History lets you compare and restore a prior revision as a new draft. Search matches names and contents. Suggest patch sends the approved file and instruction to local Ollama. Review all generated content. Avoid credentials. No execution in this step.

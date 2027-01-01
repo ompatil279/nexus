@@ -23,6 +23,7 @@ async function forward(
 					"preview",
 					"plan",
 					"generate-plan",
+					"code-propose",
 					"save-plan",
 					"accept-plan",
 					"sources",
@@ -38,6 +39,10 @@ async function forward(
 					"document",
 					"save-document",
 					"decks",
+					"code-tree",
+					"code-change",
+					"code-create",
+					"code-history",
 					"save-deck",
 					"export-deck",
 					"scenarios",
@@ -127,6 +132,7 @@ async function forward(
 						"send",
 						"preview",
 						"generate-plan",
+						"code-propose",
 					].includes(action)
 						? 125000
 						: 9000,

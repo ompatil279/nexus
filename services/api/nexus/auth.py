@@ -28,6 +28,7 @@ from . import (
     runs,
     scenarios,
     schedules,
+    studio,
     vault,
     workflows,
     workspaces,
@@ -240,6 +241,7 @@ def routes(settings: Settings) -> APIRouter:
     claims.routes(router, identity, database)
     documents.routes(router, identity, database)
     decks.routes(router, identity, database)
+    studio.routes(router, identity, database)
     experiments.routes(router, identity, database)
     exports.routes(router, identity, database)
     scenarios.routes(router, identity, database)
