@@ -34,6 +34,12 @@ jobs:
       - name: Check public comparison on the research pull request
         if: github.event_name == 'pull_request' && github.head_ref == 'feat/20-research'
         run: PYTHONPATH=services/api services/api/.venv/bin/python tests/research_live.py
+      - name: Exercise isolated Python jobs
+        run: |
+          docker pull python:3.12-slim-bookworm
+          export NEXUS_PYTHON_IMAGE=$(docker image inspect --format "{{.Id}}" python:3.12-slim-bookworm)
+          echo "NEXUS_PYTHON_IMAGE=$NEXUS_PYTHON_IMAGE" >> "$GITHUB_ENV"
+          PYTHONPATH=services/api services/api/.venv/bin/python tests/sandbox_live.py
       - name: Web checks
         working-directory: apps/web
         run: |
