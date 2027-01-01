@@ -27,3 +27,4 @@
 - Added public article comparison, explicit approval and dated project notebooks.
 - Added claim review flags, numeric conflict detection and exact citations in research notebooks.
 - Added the React Flow builder, typed ports, validation, JSON exchange, autosave and revision restore.
+- Added Temporal execution with version pinning, local agent tasks, approval gates and downloadable text outputs.

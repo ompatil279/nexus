@@ -1,4 +1,5 @@
 "use client";
+import { Executions } from "./executions";
 import "@xyflow/react/dist/style.css";
 import {
 	ReactFlow,
@@ -510,6 +511,11 @@ function Editor({ scope, initial }: { scope: Props; initial: Snapshot }) {
 					)}
 				</section>
 				<aside className="border-l border-slate-800 bg-[#101522] p-4 text-sm">
+					<Executions
+						scope={scope}
+						revision={revision}
+						disabled={pending || !revision}
+					/>
 					<h2 className="mb-3 font-semibold">
 						{current?.kind ?? "Workflow details"}
 					</h2>
@@ -519,7 +525,7 @@ function Editor({ scope, initial }: { scope: Props; initial: Snapshot }) {
 					{!current ? (
 						<p className="mt-5 text-slate-400">
 							Select a node to edit its instructions and connections. Changes
-							save automatically. This canvas does not execute actions.
+							save automatically. Running a revision requires a worker.
 						</p>
 					) : (
 						<fieldset disabled={readOnly || busy} className="mt-5 space-y-4">

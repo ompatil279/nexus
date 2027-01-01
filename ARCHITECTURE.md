@@ -105,3 +105,9 @@ Migration 016 binds a claim to one project notebook. The API compares sentences 
 ## Visual workflows
 
 Migration 017 stores append-only project graphs. The API publishes all 25 node types, accepted input types and named outputs. A graph accepts up to 100 nodes and 200 links. Validation rejects unknown fields, duplicate edges, incompatible types, unbounded coordinates and cycles. Loop is an explicit node. Disconnected drafts are allowed while editing. Project locks serialize revision comparisons and identical retries reuse the latest revision. One canvas per project. Browser undo history holds 50 edits. Restore copies a snapshot forward and leaves older revisions intact.
+
+## Durable execution
+
+Migration 018 stores a project execution pinned to an immutable revision and local model. A partial unique index permits one active run per project. The dispatcher submits each execution ID to Temporal with duplicate reuse denied. The worker checkpoints outputs in PostgreSQL. Temporal retries activities and waits five seconds between approval checks. Only opaque IDs and state labels are sent to workflow history on the normal path. A reviewer decision is immutable per node. Every activity rechecks the owner's current role. The file and its checkpoint commit together. A crash before an agent checkpoint may repeat a local inference. Activity retries cannot create a second saved file.
+
+The local runtime accepts Manual, Agent, LLM, Condition, Review, Authorization and Save file. A condition checks for its instruction text in the incoming output. A rejected decision terminates execution. The compiler rejects unsupported adapters before dispatch. Drafts can still use all 25 node types.
