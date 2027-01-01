@@ -89,3 +89,7 @@ On deletion the API clears extracted text and queues object removal. The worker 
 The CPU encoder uses the sentence-transformers/all-MiniLM-L6-v2 ONNX export, attention-mask mean pooling and L2 normalization. Each project has a separate embedded Qdrant directory. Stable IDs derive from the source UUID and passage location. Text stays in PostgreSQL. The worker purges vectors before removing a deleted source. Read queries lock ready rows, restrict candidate IDs to authorized current passages, and recheck scope. A filesystem lock serializes local Qdrant access. This is a single-host configuration.
 
 Chunks overlap by 96 characters and respect page boundaries. Hybrid reranking uses cosine similarity, inverse document frequency coverage and term saturation. Numeric query terms require literal evidence. The local tokenizer truncates at 256 tokens, so unusually dense passages can lose semantic context. A relevance threshold selects up to three passages or abstains. Thresholds cannot guarantee factual support.
+
+## Memory
+
+Migration 014 stores notes in PostgreSQL. The API checks membership, project, user or shared policy, source status, expiry and session at read time. Only the creator can correct or forget a note, with optimistic revision checks. Session logout removes session notes. Expired records become unavailable immediately and are swept at sign-in. Chat revalidates up to five selected revisions for each request. There are no memory embeddings to invalidate. Previous model responses can retain information after forgetting.

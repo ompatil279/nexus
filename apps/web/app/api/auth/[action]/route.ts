@@ -29,6 +29,10 @@ async function forward(
 					"upload-source",
 					"source-catalog",
 					"ask-vault",
+					"memories",
+					"remember",
+					"correct-memory",
+					"forget",
 					"import-source",
 					"delete-source",
 					"start-run",
@@ -82,6 +86,10 @@ async function forward(
 				signal: AbortSignal.timeout(
 					[
 						"ask-vault",
+						"memories",
+						"remember",
+						"correct-memory",
+						"forget",
 						"upload-source",
 						"send",
 						"preview",

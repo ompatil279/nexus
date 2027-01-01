@@ -1,4 +1,5 @@
 "use client";
+import { Memory } from "./memory";
 import { useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import Markdown from "react-markdown";
@@ -25,6 +26,7 @@ async function post(action: string, body: object) {
 }
 export function Chat({ id, pid }: { id: string; pid: string }) {
 	const [model, setModel] = useState("");
+	const [chosen, choose] = useState<Record<string, number>>({});
 	const [text, setText] = useState("");
 	const [draft, setDraft] = useState<Turn>();
 	const [error, setError] = useState("");
@@ -55,10 +57,12 @@ export function Chat({ id, pid }: { id: string; pid: string }) {
 			const response = await post("send", {
 				...scope,
 				prompt,
+				memories: chosen,
 				id: key,
 				model: model || history.data?.models[0],
 				retry: !!previous,
 			});
+			choose({});
 			if (!previous) setText("");
 			if (!response.body) throw Error();
 			const reader = response.body
@@ -80,6 +84,7 @@ export function Chat({ id, pid }: { id: string; pid: string }) {
 				}
 			}
 		} catch {
+			choose({});
 			setError(
 				"Connection interrupted. Check the saved reply before retrying.",
 			);
@@ -153,6 +158,7 @@ export function Chat({ id, pid }: { id: string; pid: string }) {
 							Retry reply
 						</Button>
 					)}
+					<Memory id={id} pid={pid} chosen={chosen} choose={choose} />
 					<form
 						onSubmit={(e) => {
 							e.preventDefault();
