@@ -133,3 +133,7 @@ The browser sends a bounded CSV or first XLSX worksheet for in-memory profiling.
 ## Presentation Studio
 
 Each approval inserts a separate outline and records the reviewer. The API checks project ownership of both references at save and export. Native PowerPoint charts embed the same cash and hiring series as the Excel model. Changes in a downloaded file stay local.
+
+## Code Studio
+
+The API stores up to 48 virtual text files per project. It serializes writes on the project and compares author-specific draft tokens, base revisions and exact text on approval. History shows 30 versions. Monaco and its worker load from the web build. A user and project keyed tab cache recovers input before server autosave. Local suggestions accept a single fenced replacement and require review. Files never map to host paths.

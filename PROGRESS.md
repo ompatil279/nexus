@@ -144,3 +144,7 @@ Step 27, issue #53. Migration 023, datasets.py, baselines.py, experiments.py and
 [Step 27 CI](https://github.com/ompatil279/nexus/actions/runs/53171302073) passed on d5789c4, PR #54.
 
 Step 28, issue #55. Migration 024, decks.py, presentation.py and decks.tsx. Ruff, mypy, pytest (122), npm run check, npm test (7) and production build passed. tests/deck_api.py checked project boundaries and approval. tests/decks_browser.py downloaded and reopened desktop and mobile exports. PYTHONPATH=services/api python tests/slides.py compared 17 values with Calc, checked notes and rendered all four pages with Impress. Visual inspection found no clipping on the sample. Other fonts or long inputs may reflow. See docs/screenshots/28-deck-*.jpg. Next verify hosted CI before Step 29.
+
+[Step 28 CI](https://github.com/ompatil279/nexus/actions/runs/53172903217) passed on ed449ab, PR #56.
+
+Step 29, issue #57. Migration 025, studio.py, studio.tsx and code-pane.tsx. Ruff, mypy, pytest (122), npm run check, npm test (7) and production build passed. tests/studio_api.py checked stale tokens, changed content, path restrictions and cross-project denial. tests/studio_browser.py covered Monaco tabs, search, pre-autosave reload, approval, history, restore and rejection at both widths. Ollama suggestions used tests/model_fixture.py. No live generation or execution tested. See docs/screenshots/29-studio-*.jpg. Next verify hosted CI before Step 30.
