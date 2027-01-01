@@ -22,6 +22,7 @@ from . import (
     plans,
     retrieval,
     runs,
+    schedules,
     vault,
     workflows,
     workspaces,
@@ -233,6 +234,7 @@ def routes(settings: Settings) -> APIRouter:
     notebooks.routes(router, identity, database)
     claims.routes(router, identity, database)
     executions.routes(router, identity, database)
+    schedules.routes(router, identity, database)
     workflows.routes(router, identity, database)
     retrieval.routes(router, identity, database)
     return router
