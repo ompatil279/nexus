@@ -22,10 +22,18 @@ dependencies = [
     "onnxruntime>=1.32.0",
     "numpy>=2.6.0",
     "temporalio>=1.38.0",
+    "croniter>=8.0.1",
 ]
 
 [dependency-groups]
-dev = ["ruff", "pytest", "httpx", "mypy", "playwright"]
+dev = [
+    "ruff",
+    "pytest",
+    "httpx",
+    "mypy",
+    "playwright",
+    "types-croniter>=8.0.1.20261229",
+]
 
 [tool.mypy]
 strict = true

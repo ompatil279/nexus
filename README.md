@@ -145,3 +145,7 @@ temporal server start-dev --ip 127.0.0.1 --headless --db-filename "$HOME/nexus-t
 ```
 
 In another terminal, from services/api, run `uv run --env-file ../../.env python -m nexus.execution_worker`. In the builder, connect Manual → Agent → Review → Save file. Choose the accept port on Review. Save the workflow, run it and inspect the draft before approving. Expand recorded steps to download the resulting private text. The local development server should remain private.
+
+### Recurring starts
+
+With migration 019 applied and the execution worker running, open Schedules in the workflow inspector. Choose a saved runnable graph, a five-field numeric cron expression and an IANA zone. The default is midnight in Asia/Kolkata. Preview three local starts, then create the schedule. It stays on that revision. Pausing leaves running work intact. Resuming skips the paused interval. Recent starts shows the last ten dispatch decisions. The run panel shows execution outcomes.

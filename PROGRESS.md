@@ -116,3 +116,13 @@ Step 22, issue #43. Added the React Flow editor (board.tsx), typed workflow API 
 [Step 22 CI](https://github.com/ompatil279/nexus/actions/runs/53103102318) passed on 9aca6d4, PR #44.
 
 Step 23, issue #45. Migration 018, compiler.py, execution_worker.py, durable.py and executions.tsx. Local tests/durable.py killed the worker while waiting, changed the draft, rejected the original revision while offline and verified no file after restart. An approved run wrote one file. tests/execution_browser.py passed desktop rejection and mobile approval with content download. Real Temporal 1.33.0, PostgreSQL and Redis, fixture for Ollama. Evidence in docs/screenshots/23-review-*.jpg. Ruff, mypy, 101 pytest tests, npm run check, seven web tests and production build passed. Seven executable node types are listed in ARCHITECTURE.md. Hosted CI is the next check before Step 24.
+
+[Step 23 CI](https://github.com/ompatil279/nexus/actions/runs/53134055985) passed on 11bce7d. PR #46.
+
+## Phase 3 checkpoint
+
+Step 24, issue #47. Migration 019, schedules.py, scheduler.py and schedules.tsx. The 108 API tests include Asia/Kolkata midnight and both New York DST boundaries. tests/scheduler_api.py passed a real two-connection race, overlap, missed runs and owner downgrade. tests/schedules_browser.py verified desktop and mobile preview, invalid zone handling, schedule creation, pause and resume. See docs/screenshots/24-schedule-*.jpg. Seven web tests, npm run check, production build, Ruff and mypy passed. Check hosted CI and the cumulative demo before Step 25. No release has been approved.
+
+Measured at Step 24 against section 25 of the guide, there are nine page.tsx files, 58 HTTP operations in FastAPI OpenAPI, 30 CREATE TABLE statements in migrations and 36 role templates in ROLES. Templates are not deployed agents. The unit suites contain 115 passing tests, with integration scripts tracked separately. Coverage and concurrency need dedicated measurement.
+
+The Phase 3 local cumulative demo passed with disposable PostgreSQL, Redis, Temporal, an S3-compatible test server and the model fixture. Initial hosted run 53135155495 encountered a connection reset in workflow_browser.py after browser work. Disabled idle HTTP connection reuse in that test client. Both widths passed again locally. All graph assertions remain in place.

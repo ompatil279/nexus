@@ -1,4 +1,5 @@
 "use client";
+import { Schedules } from "./schedules";
 import { Executions } from "./executions";
 import "@xyflow/react/dist/style.css";
 import {
@@ -511,6 +512,12 @@ function Editor({ scope, initial }: { scope: Props; initial: Snapshot }) {
 					)}
 				</section>
 				<aside className="border-l border-slate-800 bg-[#101522] p-4 text-sm">
+					<Schedules
+						key={revision}
+						scope={scope}
+						revision={revision}
+						disabled={pending || !revision}
+					/>
 					<Executions
 						scope={scope}
 						revision={revision}

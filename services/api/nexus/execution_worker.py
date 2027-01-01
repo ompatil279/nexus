@@ -18,6 +18,7 @@ from .durable import Execution
 from .health import Settings
 from .orchestration import local
 from .planning import Task
+from .scheduler import tick
 from .workflows import Graph, Node
 
 queue = "nexus-workflows"
@@ -176,6 +177,9 @@ async def main() -> None:
         db = await connect()
         try:
             while True:
+                for _ in range(10):
+                    if not await tick(db):
+                        break
                 await dispatch(client, db)
                 await asyncio.sleep(1)
         finally:
