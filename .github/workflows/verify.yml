@@ -61,6 +61,7 @@ jobs:
           "$py" tests/memory_browser.py
           "$py" tests/research_browser.py
           "$py" tests/workflow_api.py
+          PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/scheduler_api.py
           "$py" tests/workflow_browser.py
           curl -fsSL --retry 3 https://github.com/temporalio/cli/releases/download/v1.11.0/temporal_cli_1.11.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/temporal.tar.gz"
           echo "aa4f18975ef08c367052549568e06f94038a6c3755c4581fa1556f5eb62fa24f  $RUNNER_TEMP/temporal.tar.gz" | sha256sum -c -
