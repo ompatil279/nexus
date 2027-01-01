@@ -45,7 +45,7 @@ def palette() -> dict[str, dict[str, Any]]:
         "event",
         "accept reject",
     )
-    add("Storage", "Save file", "document text data code", "event")
+    add("Storage", "Save file", "event document text data code", "event")
     add("Storage", "Retrieve document", "event text", "document")
     return result
 

@@ -16,6 +16,7 @@ from . import (
     agents,
     chat,
     claims,
+    executions,
     memory,
     notebooks,
     plans,
@@ -231,6 +232,7 @@ def routes(settings: Settings) -> APIRouter:
     memory.routes(router, identity, database)
     notebooks.routes(router, identity, database)
     claims.routes(router, identity, database)
+    executions.routes(router, identity, database)
     workflows.routes(router, identity, database)
     retrieval.routes(router, identity, database)
     return router

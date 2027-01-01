@@ -21,6 +21,7 @@ dependencies = [
     "qdrant-client>=1.16",
     "onnxruntime>=1.32.0",
     "numpy>=2.6.0",
+    "temporalio>=1.38.0",
 ]
 
 [dependency-groups]

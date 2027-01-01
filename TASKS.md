@@ -25,4 +25,5 @@
 - [x] Step 19 scoped memory and consent
 - [x] Step 20 research engine
 - [x] Step 21 claim checks
-- [ ] Step 22 visual workflows awaiting CI
+- [x] Step 22 visual workflows
+- [ ] Step 23 durable execution awaiting CI

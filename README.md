@@ -135,3 +135,13 @@ For an explicit live smoke test, run `PYTHONPATH=services/api services/api/.venv
 ### Workflow builder
 
 Apply migration 017, run npm ci in apps/web, open a project and choose Open workflow builder. Load the branching example or click a node type. Choose the output and destination in the inspector or drag between handles. Wait for Saved before leaving. Restore creates a new version. If another editor saved first, export your local JSON before reloading. Never put credentials in a workflow.
+
+### Durable local runs
+
+Apply migration 018, install Temporal CLI 1.11.0, start Ollama with the configured model, then start Temporal on loopback in WSL. Keep the database file outside the repository.
+
+```sh
+temporal server start-dev --ip 127.0.0.1 --headless --db-filename "$HOME/nexus-temporal.db"
+```
+
+In another terminal, from services/api, run `uv run --env-file ../../.env python -m nexus.execution_worker`. In the builder, connect Manual → Agent → Review → Save file. Choose the accept port on Review. Save the workflow, run it and inspect the draft before approving. Expand recorded steps to download the resulting private text. The local development server should remain private.
