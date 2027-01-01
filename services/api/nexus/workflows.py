@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 from .plans import scope
-from .workspaces import Project
+from .workspaces import Project, access
 
 
 def palette() -> dict[str, dict[str, Any]]:
@@ -141,6 +141,8 @@ def routes(
         return {
             "revision": version,
             "latest": latest,
+            "editable": (await access(db, body.workspace_id, user["id"]))["role"]
+            != "member",
             "types": types,
             "graph": json.loads(graph)
             if graph

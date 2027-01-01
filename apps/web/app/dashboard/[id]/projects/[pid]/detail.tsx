@@ -47,6 +47,12 @@ function Body({ id, pid }: { id: string; pid: string }) {
 			<h1 className="mb-8 text-4xl font-semibold wrap-anywhere">
 				{q.data.project.name}
 			</h1>
+			<a
+				className="mb-6 inline-flex rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white"
+				href={`/dashboard/${id}/projects/${pid}/workflow`}
+			>
+				Open workflow builder →
+			</a>
 			<Chat id={id} pid={pid} />
 			<Vault
 				id={id}

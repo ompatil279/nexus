@@ -108,3 +108,7 @@ Step 20, issue #39. Added research.py, notebooks.py, migration 015 and dashboard
 [Step 20 CI](https://github.com/ompatil279/nexus/actions/runs/53101160066) passed on 4ded527, including live PostgreSQL and MySQL article collection on GitHub and the full browser suite.
 
 Step 21, issue #41. Migration 016, nexus/claims.py and dashboard/claims.tsx store exact passages and distinguish conflicting, contradicted, uncertain and textually supported claims. tests/research_browser.py passed both widths, including a $12 vs $15 sample dispute, unsupported number, uncited claim, reload, citation navigation and cross-project denial. See docs/screenshots/21-claims-*.jpg. Ruff, mypy, pytest (95), npm test (7), npm run check and production build passed. Exact comparisons only. Verify hosted CI before Step 22.
+
+[Step 21 CI](https://github.com/ompatil279/nexus/actions/runs/53101987133) passed on 8346739. PR #42.
+
+Step 22, issue #43. Added the React Flow editor (board.tsx), typed workflow API (workflows.py) and migration 017. tests/workflow_api.py verified isolation, invalid graphs and a concurrent save race. tests/workflow_browser.py exercised JSON export and reimport, invalid port and invalid JSON schema rejection, undo, history, reload, adding and connecting nodes, editing instructions and zoom. Fixed mobile overflow and reran at 1440 and 390 px. Evidence in docs/screenshots/22-builder-*.jpg. Local Ruff, mypy, pytest (95), npm run check, npm test (7) and production build passed. Graphs are drafts until Step 23. Verify hosted CI before adding Temporal.
