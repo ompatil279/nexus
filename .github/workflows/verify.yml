@@ -66,6 +66,7 @@ jobs:
           "$py" tests/schedules_browser.py
           "$py" tests/documents_browser.py
           "$py" tests/finance_browser.py
+          "$py" tests/data_browser.py
           uv run --project services/api --env-file .env python tests/document_exports.py
           "$py" tests/workflow_browser.py
           curl -fsSL --retry 3 https://github.com/temporalio/cli/releases/download/v1.11.0/temporal_cli_1.11.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/temporal.tar.gz"

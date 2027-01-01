@@ -31,3 +31,4 @@
 - Added cron previews, revision-pinned schedules, missed-run handling, overlap prevention and dispatch history.
 - Added TipTap documents with revision restore, research citations and private Word, Markdown and PDF downloads.
 - Added editable INR scenarios, monthly balance projections, hiring sensitivity and a linked Excel workbook.
+- Added bounded CSV and XLSX profiling, distribution charts and local MLflow records for supervised baselines.

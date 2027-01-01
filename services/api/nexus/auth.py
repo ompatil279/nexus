@@ -18,6 +18,7 @@ from . import (
     claims,
     documents,
     executions,
+    experiments,
     exports,
     memory,
     notebooks,
@@ -237,6 +238,7 @@ def routes(settings: Settings) -> APIRouter:
     notebooks.routes(router, identity, database)
     claims.routes(router, identity, database)
     documents.routes(router, identity, database)
+    experiments.routes(router, identity, database)
     exports.routes(router, identity, database)
     scenarios.routes(router, identity, database)
     executions.routes(router, identity, database)

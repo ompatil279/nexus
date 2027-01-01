@@ -157,3 +157,7 @@ Apply migrations 020 and 021 and install dependencies with npm ci and uv sync --
 ### Financial model
 
 Apply migration 022 and open Financial model from a project. Save named scenarios, switch between assumptions and choose XLSX for a private export. Edit the blue cells in Inputs and recalculate with LibreOffice Calc or Excel. The 12-month projection excludes financing, taxes and changing headcount. Use a spreadsheet engine for formula results.
+
+### AI Data Scientist
+
+Apply migration 023 and install the API lockfile. Open AI Data Scientist, select a CSV or plain first XLSX sheet and inspect the distributions. Use independent observations, unique column names and numeric predictors. Select a target and task. Remove identifiers, duplicate observations and any features derived from the label before fitting. The fixed 80/20 holdout is inappropriate for temporal or grouped rows. For reproduction use the identical file, target, task, predictor order and dependency versions. MLflow records run metadata under .nexus/mlflow relative to the API working directory.

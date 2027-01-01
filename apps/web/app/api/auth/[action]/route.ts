@@ -53,6 +53,9 @@ async function forward(
 					"research",
 					"sample-research",
 					"ask-vault",
+					"profile-data",
+					"evaluate",
+					"evaluations",
 					"memories",
 					"remember",
 					"correct-memory",
@@ -110,6 +113,9 @@ async function forward(
 				signal: AbortSignal.timeout(
 					[
 						"ask-vault",
+						"profile-data",
+						"evaluate",
+						"evaluations",
 						"memories",
 						"remember",
 						"correct-memory",

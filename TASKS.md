@@ -29,4 +29,5 @@
 - [x] Step 23 durable execution
 - [x] Step 24 scheduled automation
 - [x] Step 25 Document Studio
-- [ ] Step 26 financial scenarios awaiting CI
+- [x] Step 26 financial scenarios
+- [ ] Step 27 data profiling and baselines awaiting CI

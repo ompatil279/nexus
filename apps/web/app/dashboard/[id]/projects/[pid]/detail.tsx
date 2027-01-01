@@ -65,6 +65,12 @@ function Body({ id, pid }: { id: string; pid: string }) {
 			>
 				Financial model →
 			</a>
+			<a
+				className="mb-6 ml-2 inline-flex rounded-xl border border-border px-4 py-3 text-sm font-semibold"
+				href={`/dashboard/${id}/projects/${pid}/data`}
+			>
+				AI Data Scientist →
+			</a>
 			<Chat id={id} pid={pid} />
 			<Vault
 				id={id}
