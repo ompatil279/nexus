@@ -125,3 +125,7 @@ Migration 021 stores private export payloads with a digest of a random user-boun
 ## Financial model
 
 Migration 022 stores immutable assumption sets. All amounts are hypothetical whole INR, receipts and fixed costs stay constant, and all hires start in month one. Each monthly closing balance feeds the next opening balance. Positive net burn divides opening cash to give remaining months. Nonpositive cash takes precedence over no burn. Five scenarios vary monthly cost per hire from −20% to +20%. User labels are written as text. Formulas use fixed references only.
+
+## Data exploration
+
+The browser sends a bounded CSV or first XLSX worksheet for in-memory profiling. The display uses the whole dataset. Evaluation drops rows without labels and splits the selected numeric predictors before fitting median imputation, standard scaling and Ridge or logistic regression. Classification uses stratification. MLflow stores metrics, preprocessing parameters, library version and split indices in project-specific SQLite and local artifacts. Migration 023 stores the result and dataset fingerprint. Raw files and estimator binaries are not retained. Keep the tracking directory private and include it in the deployment backup plan. Runs require the original dataset to reproduce.
