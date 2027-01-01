@@ -137,3 +137,7 @@ Each approval inserts a separate outline and records the reviewer. The API check
 ## Code Studio
 
 The API stores up to 48 virtual text files per project. It serializes writes on the project and compares author-specific draft tokens, base revisions and exact text on approval. History shows 30 versions. Monaco and its worker load from the web build. A user and project keyed tab cache recovers input before server autosave. Local suggestions accept a single fenced replacement and require review. Files never map to host paths.
+
+## Isolated Python execution
+
+The API records single-use actor requests and limits each project to six per minute and one active job. A separate worker claims queued jobs with SKIP LOCKED, checks current membership, reads the immutable version and passes it over stdin after inspecting resource settings. No workspace mounts, host environment or network. One nonroot container, half a CPU, 128 MiB, 16 processes, 4 seconds and 16 KiB combined output. The worker removes containers in a finally block. A host crash may require operator cleanup. Approvals expire after 10 seconds in queue and orphaned results expire after 45 seconds. Output remains private to the requesting member. Never include credentials in source.

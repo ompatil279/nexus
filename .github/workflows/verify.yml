@@ -77,6 +77,7 @@ jobs:
           "$py" tests/decks_browser.py
           "$py" tests/studio_api.py
           "$py" tests/studio_browser.py
+          PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/job_browser.py
           "$py" tests/data_browser.py
           uv run --project services/api --env-file .env python tests/document_exports.py
           "$py" tests/workflow_browser.py

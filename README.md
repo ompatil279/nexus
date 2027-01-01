@@ -169,3 +169,7 @@ Apply migration 024 and sync API dependencies. Save a financial scenario and a r
 ### Code Studio
 
 Apply migration 025 and run npm ci in apps/web. In Code Studio add a path like src/main.py. Paste source, wait for the private save, review and approve. History lets you compare and restore a prior revision as a new draft. Search matches names and contents. Suggest patch sends the approved file and instruction to local Ollama. Review all generated content. Avoid credentials. No execution in this step.
+
+### Isolated Python execution
+
+Apply migration 026. Use a dedicated disposable Linux Docker worker host with resource controls and a reviewed, credential-free python:3.12-slim-bookworm image. Set NEXUS_PYTHON_IMAGE to its full local sha256 image ID. In services/api run uv run --env-file ../../.env python -m nexus.job_worker with private database access. Keep Docker access away from the API and browser. Approve one saved .py revision in Code Studio. Jobs use only that file and the Python standard library. Use trusted projects while evaluating this feature. Docker shares a kernel with its host.

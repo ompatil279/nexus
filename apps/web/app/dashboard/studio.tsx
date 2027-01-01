@@ -1,4 +1,5 @@
 "use client";
+import { Runner } from "./runner";
 import { useState, useEffect, useEffectEvent } from "react";
 import dynamic from "next/dynamic";
 import {
@@ -190,7 +191,7 @@ export function Studio({ id, pid }: { id: string; pid: string }) {
 					<h1 className="font-semibold text-xl">Code Studio</h1>
 					<span className="ml-auto flex items-center gap-2 text-xs text-slate-300">
 						<ShieldCheck size={16} />
-						Execution disabled
+						Isolated Python · approval required
 					</span>
 				</header>
 				{error && (
@@ -325,6 +326,19 @@ export function Studio({ id, pid }: { id: string; pid: string }) {
 									Suggest patch
 								</button>
 							</form>
+						)}
+						{admin && selected?.path.endsWith(".py") && (
+							<Runner
+								key={path + selected.revision}
+								id={id}
+								pid={pid}
+								editable
+								path={path}
+								revision={selected.revision}
+								blocked={
+									disabled || !!selected.token || !!compare || !text.trim()
+								}
+							/>
 						)}
 					</aside>
 					<section className="min-w-0 rounded-2xl bg-[#101828] border border-slate-800 overflow-hidden">

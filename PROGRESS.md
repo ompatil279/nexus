@@ -148,3 +148,7 @@ Step 28, issue #55. Migration 024, decks.py, presentation.py and decks.tsx. Ruff
 [Step 28 CI](https://github.com/ompatil279/nexus/actions/runs/53172903217) passed on ed449ab, PR #56.
 
 Step 29, issue #57. Migration 025, studio.py, studio.tsx and code-pane.tsx. Ruff, mypy, pytest (122), npm run check, npm test (7) and production build passed. tests/studio_api.py checked stale tokens, changed content, path restrictions and cross-project denial. tests/studio_browser.py covered Monaco tabs, search, pre-autosave reload, approval, history, restore and rejection at both widths. Ollama suggestions used tests/model_fixture.py. No live generation or execution tested. See docs/screenshots/29-studio-*.jpg. Next verify hosted CI before Step 30.
+
+[Step 29 CI](https://github.com/ompatil279/nexus/actions/runs/53174427878) passed on fe4b7ec, PR #58.
+
+Step 30, issue #59. Migration 026, sandbox.py, jobs.py, job_worker.py and runner.tsx. Ruff, mypy, pytest (124), npm run check, npm test (7) and production build passed. tests/job_browser.py verified stale and foreign denial, explicit consent, concurrency cap, worker unavailability and replay rejection on both widths. No Docker locally. CI runs tests/sandbox_live.py and the browser on real Docker. See docs/screenshots/30-sandbox-*.jpg. Next verify hosted CI before Step 31.
