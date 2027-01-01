@@ -8,6 +8,8 @@ from playwright.sync_api import expect, sync_playwright
 
 base = "http://127.0.0.1:3000"
 client = account()
+# Browser interactions can outlast the API server idle connection timeout.
+client.headers["Connection"] = "close"
 wid = client.post("create", json={"name": "Operations"}).json()["id"]
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
