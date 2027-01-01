@@ -34,3 +34,4 @@
 - Added bounded CSV and XLSX profiling, distribution charts and local MLflow records for supervised baselines.
 - Added investor decks with approved research, editable native charts and speaker notes.
 - Added Monaco project tabs, draft recovery, local suggestions, reviewed diffs and version restore.
+- Added approval-bound isolated Python jobs with quota checks and private run history.

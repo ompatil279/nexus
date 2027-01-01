@@ -21,6 +21,7 @@ from . import (
     executions,
     experiments,
     exports,
+    jobs,
     memory,
     notebooks,
     plans,
@@ -242,6 +243,7 @@ def routes(settings: Settings) -> APIRouter:
     documents.routes(router, identity, database)
     decks.routes(router, identity, database)
     studio.routes(router, identity, database)
+    jobs.routes(router, identity, database)
     experiments.routes(router, identity, database)
     exports.routes(router, identity, database)
     scenarios.routes(router, identity, database)

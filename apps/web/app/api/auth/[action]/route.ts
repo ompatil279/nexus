@@ -43,6 +43,8 @@ async function forward(
 					"code-change",
 					"code-create",
 					"code-history",
+					"run-code",
+					"code-results",
 					"save-deck",
 					"export-deck",
 					"scenarios",

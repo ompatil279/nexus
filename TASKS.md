@@ -32,4 +32,5 @@
 - [x] Step 26 financial scenarios
 - [x] Step 27 data profiling and baselines
 - [x] Step 28 Presentation Studio
-- [ ] Step 29 Code Studio awaiting CI
+- [x] Step 29 Code Studio
+- [ ] Step 30 Isolated Python execution awaiting CI
