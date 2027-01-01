@@ -93,3 +93,7 @@ Chunks overlap by 96 characters and respect page boundaries. Hybrid reranking us
 ## Memory
 
 Migration 014 stores notes in PostgreSQL. The API checks membership, project, user or shared policy, source status, expiry and session at read time. Only the creator can correct or forget a note, with optimistic revision checks. Session logout removes session notes. Expired records become unavailable immediately and are swept at sign-in. Chat revalidates up to five selected revisions for each request. There are no memory embeddings to invalidate. Previous model responses can retain information after forgetting.
+
+## Research collection
+
+The admin-approved reader makes at most six GETs to a fixed HTTPS host. Titles cannot supply paths or query strings. Redirects, compressed responses, non-HTML content and bodies over 2 MB are rejected. Three concurrent batches per process and a six-second I/O limit constrain public reads. Exact normalized text duplicates share one excerpt. Lexical overlap ranks sentences locally. The first version covers English Wikipedia only, so articles share a publisher and may repeat the same primary source. Treat all text as unverified. No model or tool receives it. PostgreSQL stores project-scoped notebook snapshots, checksums and collection dates separately from chat and memory.

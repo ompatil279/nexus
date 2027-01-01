@@ -23,4 +23,4 @@
 - [x] Step 17 private Knowledge Vault, ingestion and deletion
 - [x] Step 18 scoped retrieval, evaluation and grounded answers
 - [x] Step 19 scoped memory and consent
-- [ ] Step 20 research engine
+- [ ] Step 20 (pending live check and CI) research engine
