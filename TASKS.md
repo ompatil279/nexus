@@ -26,4 +26,5 @@
 - [x] Step 20 research engine
 - [x] Step 21 claim checks
 - [x] Step 22 visual workflows
-- [ ] Step 23 durable execution awaiting CI
+- [x] Step 23 durable execution
+- [ ] Step 24 scheduled automation awaiting cumulative CI
