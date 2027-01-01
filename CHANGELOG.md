@@ -23,3 +23,4 @@
 - Added project document batches, duplicate and version tracking, bounded extraction, failed import visibility and asynchronous deletion.
 - Added project-specific website, GitHub and database snapshots, plus English OCR for scanned PDF pages.
 - Added scoped local hybrid retrieval, source citations and missing-evidence handling.
+- Added opt-in notes, expiry and per-message selection in project chat.

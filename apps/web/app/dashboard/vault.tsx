@@ -176,6 +176,7 @@ export function Vault(scope: Props) {
 							<li
 								className="mt-3 flex flex-wrap items-center gap-3 rounded-xl border border-border bg-sidebar p-4"
 								key={s.id}
+								id={`source-${s.id}`}
 							>
 								<FileText className="text-violet-300" size={20} />
 								<div className="min-w-0 flex-1 basis-44 wrap-anywhere">

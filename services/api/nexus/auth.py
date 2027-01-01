@@ -12,7 +12,7 @@ from pydantic import BaseModel, EmailStr, Field, SecretStr, StringConstraints
 from redis.asyncio import Redis
 from redis.exceptions import RedisError
 
-from . import agents, chat, plans, retrieval, runs, vault, workspaces
+from . import agents, chat, memory, plans, retrieval, runs, vault, workspaces
 from .health import Settings
 
 hasher = PasswordHasher()
@@ -101,12 +101,14 @@ def routes(settings: Settings) -> APIRouter:
         )
         if not row:
             raise HTTPException(401, "Sign in to continue")
+        request.state.session_digest = digest(request.cookies.get(cookie, ""))
         return dict(row)
 
     async def issue(
         db: Any, user_id: Any, request: Request, response: Response
     ) -> None:
         raw = secrets.token_urlsafe(32)
+        await db.execute("DELETE FROM memories WHERE expires_at <= now()")
         await db.execute(
             "DELETE FROM sessions WHERE digest=$1 OR expires_at<=now()",
             digest(request.cookies.get(cookie, "")),
@@ -214,5 +216,6 @@ def routes(settings: Settings) -> APIRouter:
     plans.routes(router, identity, database)
     runs.routes(router, identity, database)
     vault.routes(router, identity, database)
+    memory.routes(router, identity, database)
     retrieval.routes(router, identity, database)
     return router

@@ -121,3 +121,7 @@ In services/api, run `uv sync --locked` and `uv run python -m nexus.encoder` onc
 Ask a question after a source is ready. Expand a citation to inspect its file, version, location and exact passage. The first request creates vectors. The local configuration handles up to 100 ready versions and 512 passages per project. Reduce the source set if a limit is reached. Retrieval searches the latest ready version of each filename. Results are ranked excerpts, and relevance can be imperfect.
 
 The **Select a short quote with local Ollama** option asks the local model to choose text from the highest-ranked passage. The API checks that the supporting text exists and that the selected answer occurs within it. On invalid output or model unavailability it shows the original passage with a fallback notice. This checks quotation fidelity only. Review the surrounding evidence before using the answer.
+
+### Project memory
+
+Apply migration 014 with the usual migration command. Under project chat, open Memory, choose a scope and expiry and explicitly consent before saving. Select notes individually for each send. Preferences are private across your projects in one workspace. Admins can publish shared workspace policies. Check the audience before saving. Forgetting a note leaves previous conversations intact.
