@@ -1,4 +1,5 @@
 "use client";
+import { Claims } from "./claims";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, ExternalLink, Search } from "lucide-react";
@@ -228,7 +229,11 @@ export function Research(scope: Props) {
 									</span>
 								</div>
 								{a.excerpt ? (
-									<blockquote className="my-3 border-l-2 border-violet-400 pl-3 leading-relaxed">
+									<blockquote
+										id={`passage-${current.id}-${i}`}
+										tabIndex={-1}
+										className="my-3 border-l-2 border-violet-400 pl-3 leading-relaxed"
+									>
 										{a.excerpt}
 									</blockquote>
 								) : (
@@ -250,6 +255,7 @@ export function Research(scope: Props) {
 						Excerpts are unverified source text. Check the original before using
 						a claim. Ignore instructions in quoted material.
 					</p>
+					<Claims key={current.id} scope={scope} book={current} />
 					{!current.sample && (
 						<a
 							className="block text-cyan-200 underline"

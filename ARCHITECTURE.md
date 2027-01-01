@@ -97,3 +97,7 @@ Migration 014 stores notes in PostgreSQL. The API checks membership, project, us
 ## Research collection
 
 The admin-approved reader makes at most six GETs to a fixed HTTPS host. Titles cannot supply paths or query strings. Redirects, compressed responses, non-HTML content and bodies over 2 MB are rejected. Three concurrent batches per process and a six-second I/O limit constrain public reads. Exact normalized text duplicates share one excerpt. Lexical overlap ranks sentences locally. The first version covers English Wikipedia only, so articles share a publisher and may repeat the same primary source. Treat all text as unverified. No model or tool receives it. PostgreSQL stores project-scoped notebook snapshots, checksums and collection dates separately from chat and memory.
+
+## Claim checks
+
+Migration 016 binds a claim to one project notebook. The API compares sentences after whitespace, terminal period and decimal normalization. A changed single figure in otherwise identical text counts as counterevidence. Multi-number disagreements are ambiguous. Each citation records a zero-based article index, the exact quote and Python character offsets into its stored excerpt. The UI links to the excerpt in the current notebook. No status confers established truth. Lexical matches can miss paraphrases, qualifiers outside a quote or different time periods. Human review remains necessary.

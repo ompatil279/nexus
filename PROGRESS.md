@@ -104,3 +104,7 @@ Production web build and post-fix reruns of memory_api, memory_browser and chat_
 [Step 19 CI](https://github.com/ompatil279/nexus/actions/runs/53100232878) passed on a299c13, PR #38.
 
 Step 20, issue #39. Added research.py, notebooks.py, migration 015 and dashboard/research.tsx. 84 API tests and seven web tests passed with Ruff, mypy, TypeScript, Biome and production build. tests/research_browser.py verified review invalidation, refusal without consent, two excerpts, duplicate, outage, reload and cross-workspace denial on both widths. docs/screenshots/20-notebook-*.jpg show synthetic sample data. An embedded instruction was treated as text. Local direct DNS failed and the configured proxy returned 403 for Wikipedia. Check tests/research_live.py on the research PR and the cumulative CI suite before Step 21.
+
+[Step 20 CI](https://github.com/ompatil279/nexus/actions/runs/53101160066) passed on 4ded527, including live PostgreSQL and MySQL article collection on GitHub and the full browser suite.
+
+Step 21, issue #41. Migration 016, nexus/claims.py and dashboard/claims.tsx store exact passages and distinguish conflicting, contradicted, uncertain and textually supported claims. tests/research_browser.py passed both widths, including a $12 vs $15 sample dispute, unsupported number, uncited claim, reload, citation navigation and cross-project denial. See docs/screenshots/21-claims-*.jpg. Ruff, mypy, pytest (95), npm test (7), npm run check and production build passed. Exact comparisons only. Verify hosted CI before Step 22.
