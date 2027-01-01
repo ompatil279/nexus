@@ -29,6 +29,8 @@ async function forward(
 					"upload-source",
 					"source-catalog",
 					"research-plan",
+					"claims",
+					"check-claim",
 					"notebooks",
 					"research",
 					"sample-research",

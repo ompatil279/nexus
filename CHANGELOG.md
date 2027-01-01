@@ -25,3 +25,4 @@
 - Added scoped local hybrid retrieval, source citations and missing-evidence handling.
 - Added opt-in notes, expiry and per-message selection in project chat.
 - Added public article comparison, explicit approval and dated project notebooks.
+- Added claim review flags, numeric conflict detection and exact citations in research notebooks.

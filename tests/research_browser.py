@@ -50,11 +50,39 @@ with sync_playwright() as pw:
         page.reload()
         expect(panel.get_by_text("Same content as Atlas.")).to_be_visible()
         expect(panel.get_by_text("Could not read this page.")).to_be_visible()
-        expect(panel.get_by_text("Sample data")).to_be_visible()
+        expect(panel.get_by_text("Sample data").first).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         panel.screenshot(path=f"docs/screenshots/20-notebook-{size}.jpg", quality=92)
         assert account().post("notebooks", json=scope).status_code == 403
         assert len(client.post("notebooks", json=scope).json()) == 1
+        checks = panel.get_by_role("region", name="Claim checks")
+        book = client.post("notebooks", json=scope).json()[0]
+        query = {**scope, "notebook_id": book["id"]}
+        assert account().post("claims", json=query).status_code == 403
+        other = client.post(
+            "new-project", json={"workspace_id": wid, "name": "Second"}
+        ).json()["id"]
+        assert (
+            client.post("claims", json={**query, "project_id": other}).status_code
+            == 404
+        )
+        for claim, result in [
+            ("Atlas pricing starts at $12 per user per month.", "conflict"),
+            ("Atlas leads the market.", "No matching citation."),
+            ("Atlas has 9 million users.", "Unsupported number."),
+        ]:
+            checks.get_by_label("Claim", exact=True).fill(claim)
+            checks.get_by_text("Check claim", exact=True).click()
+            expect(checks.get_by_text(result).first).to_be_visible()
+        page.reload()
+        expect(checks.get_by_text("Needs review.")).to_have_count(3)
+        expect(checks.get_by_text("conflict", exact=True)).to_be_visible()
+        checks.get_by_role("link", name="[2] Beacon · contradiction").click()
+        expect(page.locator(":target")).to_contain_text("$15")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        checks.screenshot(path=f"docs/screenshots/21-claims-{size}.jpg", quality=92)
+        rows = client.post("claims", json=query).json()
+        assert len(rows) == 3 and all(r["assessment"]["review"] for r in rows)
         page.close()
         print(size, "research passed")
     browser.close()
