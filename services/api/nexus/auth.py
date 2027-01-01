@@ -22,6 +22,7 @@ from . import (
     retrieval,
     runs,
     vault,
+    workflows,
     workspaces,
 )
 from .health import Settings
@@ -230,5 +231,6 @@ def routes(settings: Settings) -> APIRouter:
     memory.routes(router, identity, database)
     notebooks.routes(router, identity, database)
     claims.routes(router, identity, database)
+    workflows.routes(router, identity, database)
     retrieval.routes(router, identity, database)
     return router

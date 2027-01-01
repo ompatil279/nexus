@@ -101,3 +101,7 @@ The admin-approved reader makes at most six GETs to a fixed HTTPS host. Titles c
 ## Claim checks
 
 Migration 016 binds a claim to one project notebook. The API compares sentences after whitespace, terminal period and decimal normalization. A changed single figure in otherwise identical text counts as counterevidence. Multi-number disagreements are ambiguous. Each citation records a zero-based article index, the exact quote and Python character offsets into its stored excerpt. The UI links to the excerpt in the current notebook. No status confers established truth. Lexical matches can miss paraphrases, qualifiers outside a quote or different time periods. Human review remains necessary.
+
+## Visual workflows
+
+Migration 017 stores append-only project graphs. The API publishes all 25 node types, accepted input types and named outputs. A graph accepts up to 100 nodes and 200 links. Validation rejects unknown fields, duplicate edges, incompatible types, unbounded coordinates and cycles. Loop is an explicit node. Disconnected drafts are allowed while editing. Project locks serialize revision comparisons and identical retries reuse the latest revision. One canvas per project. Browser undo history holds 50 edits. Restore copies a snapshot forward and leaves older revisions intact.

@@ -131,3 +131,7 @@ Apply migration 014 with the usual migration command. Under project chat, open M
 After migration 015, open a project and choose New comparison. Enter two to six English Wikipedia article titles and focus terms. Review the proposed addresses, then approve collection. Owners and administrators can save comparisons. Members can inspect the last twenty. Checked dates are collection times, not publication dates. The offline sample saves fictional prices and never contacts publishers.
 
 For an explicit live smoke test, run `PYTHONPATH=services/api services/api/.venv/bin/python tests/research_live.py` in WSL. This reads the PostgreSQL and MySQL articles only.
+
+### Workflow builder
+
+Apply migration 017, run npm ci in apps/web, open a project and choose Open workflow builder. Load the branching example or click a node type. Choose the output and destination in the inspector or drag between handles. Wait for Saved before leaving. Restore creates a new version. If another editor saved first, export your local JSON before reloading. Never put credentials in a workflow.

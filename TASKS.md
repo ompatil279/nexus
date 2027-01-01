@@ -24,4 +24,5 @@
 - [x] Step 18 scoped retrieval, evaluation and grounded answers
 - [x] Step 19 scoped memory and consent
 - [x] Step 20 research engine
-- [ ] Step 21 claim checks awaiting CI
+- [x] Step 21 claim checks
+- [ ] Step 22 visual workflows awaiting CI
