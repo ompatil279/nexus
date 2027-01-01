@@ -152,3 +152,5 @@ Step 29, issue #57. Migration 025, studio.py, studio.tsx and code-pane.tsx. Ruff
 [Step 29 CI](https://github.com/ompatil279/nexus/actions/runs/53174427878) passed on fe4b7ec, PR #58.
 
 Step 30, issue #59. Migration 026, sandbox.py, jobs.py, job_worker.py and runner.tsx. Ruff, mypy, pytest (124), npm run check, npm test (7) and production build passed. tests/job_browser.py verified stale and foreign denial, explicit consent, concurrency cap, worker unavailability and replay rejection on both widths. No Docker locally. CI runs tests/sandbox_live.py and the browser on real Docker. See docs/screenshots/30-sandbox-*.jpg. Next verify hosted CI before Step 31.
+
+[First Step 30 run](https://github.com/ompatil279/nexus/actions/runs/53175658679) was marked cancelled at the job deadline. Individual Docker, API, web and recovery checks passed, including the browser tests on the real Docker worker. Hosted package downloads consumed most of the 20 minutes. Raised the job timeout to 35 minutes without changing test limits. Rerun required.
