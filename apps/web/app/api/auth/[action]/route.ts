@@ -34,6 +34,11 @@ async function forward(
 					"workflow",
 					"validate-workflow",
 					"save-workflow",
+					"documents",
+					"document",
+					"save-document",
+					"export-document",
+					"download",
 					"execute-workflow",
 					"schedules",
 					"new-schedule",
@@ -123,6 +128,16 @@ async function forward(
 		for (const cookie of upstream.headers.getSetCookie())
 			outgoing.append("set-cookie", cookie);
 		if (upstream.status >= 500) throw Error();
+		if (action === "download" && upstream.ok) {
+			for (const key of [
+				"content-disposition",
+				"content-type",
+				"x-content-type-options",
+			]) {
+				const value = upstream.headers.get(key);
+				if (value) outgoing.set(key, value);
+			}
+		}
 		if (action === "send" && upstream.ok)
 			outgoing.set("content-type", "application/x-ndjson");
 		return new Response(upstream.body, {

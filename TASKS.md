@@ -27,4 +27,5 @@
 - [x] Step 21 claim checks
 - [x] Step 22 visual workflows
 - [x] Step 23 durable execution
-- [ ] Step 24 scheduled automation awaiting cumulative CI
+- [x] Step 24 scheduled automation
+- [ ] Step 25 Document Studio awaiting CI

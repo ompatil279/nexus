@@ -126,3 +126,9 @@ Step 24, issue #47. Migration 019, schedules.py, scheduler.py and schedules.tsx.
 Measured at Step 24 against section 25 of the guide, there are nine page.tsx files, 58 HTTP operations in FastAPI OpenAPI, 30 CREATE TABLE statements in migrations and 36 role templates in ROLES. Templates are not deployed agents. The unit suites contain 115 passing tests, with integration scripts tracked separately. Coverage and concurrency need dedicated measurement.
 
 The Phase 3 local cumulative demo passed with disposable PostgreSQL, Redis, Temporal, an S3-compatible test server and the model fixture. Initial hosted run 53135155495 encountered a connection reset in workflow_browser.py after browser work. Disabled idle HTTP connection reuse in that test client. Both widths passed again locally. All graph assertions remain in place.
+
+[Step 24 CI](https://github.com/ompatil279/nexus/actions/runs/53135518673) passed on 07c18e3, PR #48. Phase 3 cumulative checks passed. No release or merge.
+
+## Phase 4 · Step 25
+
+Migrations 020–021, documents.py, exports.py and studio-docs.tsx. tests/documents_browser.py passed on desktop and mobile including a PDF download, heading, table, citation, restore and stale save. tests/document_exports.py reopened 120 rows plus headers in DOCX, PDF and Markdown. Five PDF pages verified with an explicit break and repeating headers. Another account and expired tickets were denied. See docs/screenshots/25-editor-*.jpg. 108 API and seven web tests, Ruff, mypy, TypeScript, Biome and production build passed. Revision history is snapshot based. Standard PDF fonts limit script coverage. Verify hosted CI before Step 26.
