@@ -18,8 +18,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
-      - name: Install local PDF OCR dependencies
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr-eng tesseract-ocr
+      - name: Install document and workbook dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr-eng tesseract-ocr libreoffice-calc
       - name: API checks
         working-directory: services/api
         run: |
@@ -28,6 +28,7 @@ jobs:
           uv run ruff check nexus tests ../../tests
           uv run mypy nexus
           uv run python -m pytest -q
+          PYTHONPATH=. uv run python ../../tests/recalculate.py
           uv run playwright install --with-deps chromium
       - name: Check public comparison on the research pull request
         if: github.event_name == 'pull_request' && github.head_ref == 'feat/20-research'
