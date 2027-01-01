@@ -140,3 +140,7 @@ Step 26, issue #51. finance.py, scenarios.py, migration 022, finance.tsx. Run PY
 [Step 26 CI](https://github.com/ompatil279/nexus/actions/runs/53169896665) passed on 376b438, PR #52.
 
 Step 27, issue #53. Migration 023, datasets.py, baselines.py, experiments.py and data-lab.tsx. pytest (122), Ruff, mypy, npm test (7), npm run check and production build passed. tests/test_baselines.py checked held-out extremes, training-only medians and scaling, identical metrics on repeat and the MLflow JSON artifact. tests/data_browser.py uploaded CSV on desktop and XLSX on mobile, trained twice per file, checked distinct run IDs, matching metrics and foreign denial. See docs/screenshots/27-data-*.jpg. Synthetic data only, numeric predictors only, no accuracy claim. Next verify hosted CI before Step 28.
+
+[Step 27 CI](https://github.com/ompatil279/nexus/actions/runs/53171302073) passed on d5789c4, PR #54.
+
+Step 28, issue #55. Migration 024, decks.py, presentation.py and decks.tsx. Ruff, mypy, pytest (122), npm run check, npm test (7) and production build passed. tests/deck_api.py checked project boundaries and approval. tests/decks_browser.py downloaded and reopened desktop and mobile exports. PYTHONPATH=services/api python tests/slides.py compared 17 values with Calc, checked notes and rendered all four pages with Impress. Visual inspection found no clipping on the sample. Other fonts or long inputs may reflow. See docs/screenshots/28-deck-*.jpg. Next verify hosted CI before Step 29.
