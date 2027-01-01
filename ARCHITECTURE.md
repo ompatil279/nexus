@@ -121,3 +121,7 @@ Migration 019 pins a five-field numeric cron schedule to a project, revision, IA
 Migration 020 stores optimistic, append-only TipTap JSON revisions and author IDs. An editor can restore any of the most recent 20 versions as a draft. Citation blocks reference immutable project notebook excerpts. Text-only cells support up to 320 characters, eight columns and 500 rows. Merged cells are rejected. Total JSON is bounded to 500 KB.
 
 Migration 021 stores private export payloads with a digest of a random user-bound ticket. The URL fragment is read in the browser and submitted via POST. Every retrieval checks expiry, the requesting account and live membership. Expired rows are ineligible immediately and purged on subsequent export creation. Word and PDF repeat the first table row. Markdown keeps page breaks as comments. PDF uses standard Latin fonts.
+
+## Financial model
+
+Migration 022 stores immutable assumption sets. All amounts are hypothetical whole INR, receipts and fixed costs stay constant, and all hires start in month one. Each monthly closing balance feeds the next opening balance. Positive net burn divides opening cash to give remaining months. Nonpositive cash takes precedence over no burn. Five scenarios vary monthly cost per hire from −20% to +20%. User labels are written as text. Formulas use fixed references only.
