@@ -1,4 +1,5 @@
 "use client";
+import { ExportLinks } from "./export-links";
 import { useEffect, useState } from "react";
 import { Node, type JSONContent } from "@tiptap/core";
 import { useEditor, EditorContent } from "@tiptap/react";
@@ -287,6 +288,15 @@ function Editor({ scope, index }: { scope: Props; index: Index }) {
 						</div>
 					</section>
 					<aside className="min-w-0 space-y-5 text-sm wrap-anywhere">
+						{revision > 0 && !dirty && (
+							<ExportLinks
+								scope={scope}
+								key={doc + revision}
+								data={{ document_id: doc, revision }}
+								action="export-document"
+								formats={["docx", "pdf", "md"]}
+							/>
+						)}
 						<p role="status" className="text-cyan-200">
 							{busy
 								? "Working…"

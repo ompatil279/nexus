@@ -149,3 +149,7 @@ In another terminal, from services/api, run `uv run --env-file ../../.env python
 ### Recurring starts
 
 With migration 019 applied and the execution worker running, open Schedules in the workflow inspector. Choose a saved runnable graph, a five-field numeric cron expression and an IANA zone. The default is midnight in Asia/Kolkata. Preview three local starts, then create the schedule. It stays on that revision. Pausing leaves running work intact. Resuming skips the paused interval. Recent starts shows the last ten dispatch decisions. The run panel shows execution outcomes.
+
+### Document Studio
+
+Apply migrations 020 and 021 and install dependencies with npm ci and uv sync --locked. Open a project and choose Document Studio. Add sections, a table, a page break or a saved notebook citation. Save a revision before exporting. Only the account that created a download can open its link, for five minutes. Drafts are local until saved.

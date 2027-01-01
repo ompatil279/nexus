@@ -58,6 +58,14 @@ with sync_playwright() as pw:
             page.keyboard.type(label)
         page.get_by_text("Save revision", exact=True).click()
         expect(page.get_by_text("Saved v1", exact=True)).to_be_visible()
+        page.get_by_text("PDF", exact=True).click()
+        with page.expect_popup() as ready:
+            page.get_by_text("report-v1.pdf", exact=True).click()
+        popup = ready.value
+        with popup.expect_download() as output:
+            popup.get_by_text("Download file").click()
+        assert output.value.path().read_bytes().startswith(b"%PDF")
+        popup.close()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.screenshot(
             path=f"docs/screenshots/25-editor-{size}.jpg", full_page=True, quality=92

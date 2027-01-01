@@ -115,3 +115,9 @@ The local runtime accepts Manual, Agent, LLM, Condition, Review, Authorization a
 ## Scheduled workflows
 
 Migration 019 pins a five-field numeric cron schedule to a project, revision, IANA zone and owner. croniter evaluates local wall times. UTC round trips exclude gaps, and fold zero selects the first repeated local minute. The Temporal dispatcher locks due rows and their projects with SKIP LOCKED, rechecks permissions and records a unique UTC tick alongside the enqueue and next due instant in the same transaction. Each late batch produces one history entry. A worker outage longer than a minute can skip the backlog or request one catch-up. Active work wins over catch-up. A revoked owner causes an automatic pause.
+
+## Document Studio
+
+Migration 020 stores optimistic, append-only TipTap JSON revisions and author IDs. An editor can restore any of the most recent 20 versions as a draft. Citation blocks reference immutable project notebook excerpts. Text-only cells support up to 320 characters, eight columns and 500 rows. Merged cells are rejected. Total JSON is bounded to 500 KB.
+
+Migration 021 stores private export payloads with a digest of a random user-bound ticket. The URL fragment is read in the browser and submitted via POST. Every retrieval checks expiry, the requesting account and live membership. Expired rows are ineligible immediately and purged on subsequent export creation. Word and PDF repeat the first table row. Markdown keeps page breaks as comments. PDF uses standard Latin fonts.
