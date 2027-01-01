@@ -30,4 +30,5 @@
 - [x] Step 24 scheduled automation
 - [x] Step 25 Document Studio
 - [x] Step 26 financial scenarios
-- [ ] Step 27 data profiling and baselines awaiting CI
+- [x] Step 27 data profiling and baselines
+- [ ] Step 28 Presentation Studio awaiting CI

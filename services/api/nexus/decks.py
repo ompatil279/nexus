@@ -94,3 +94,37 @@ def routes(
             *key,
         )
         return [{**dict(r), "outline": json.loads(r["outline"])} for r in rows]
+
+    @router.post("/export-deck")
+    async def export(body: Deck, user: User, db: Db) -> dict[str, Any]:
+        import asyncio
+
+        from .exports import issue
+        from .finance import Assumptions
+        from .presentation import build
+
+        key = await scope(db, body, user["id"])
+        row = await db.fetchrow(
+            "SELECT * FROM decks WHERE workspace_id=$1 AND project_id=$2 AND id=$3",
+            *key,
+            body.deck_id,
+        )
+        if not row:
+            raise HTTPException(404, "Unknown deck")
+        source, case = await evidence(
+            db, key, row["notebook_id"], row["article"], row["scenario_id"]
+        )
+        payload = await asyncio.to_thread(
+            build,
+            Outline.model_validate_json(row["outline"]),
+            source,
+            Assumptions.model_validate(case),
+        )
+        return await issue(
+            db,
+            key,
+            user["id"],
+            "investor-brief.pptx",
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            payload,
+        )

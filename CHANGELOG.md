@@ -32,3 +32,4 @@
 - Added TipTap documents with revision restore, research citations and private Word, Markdown and PDF downloads.
 - Added editable INR scenarios, monthly balance projections, hiring sensitivity and a linked Excel workbook.
 - Added bounded CSV and XLSX profiling, distribution charts and local MLflow records for supervised baselines.
+- Added investor decks with approved research, editable native charts and speaker notes.

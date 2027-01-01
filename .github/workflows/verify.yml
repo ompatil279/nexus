@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install document and workbook dependencies
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr-eng tesseract-ocr libreoffice-calc
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr-eng tesseract-ocr libreoffice-calc libreoffice-impress
       - name: API checks
         working-directory: services/api
         run: |
@@ -29,6 +29,7 @@ jobs:
           uv run mypy nexus
           uv run python -m pytest -q
           PYTHONPATH=. uv run python ../../tests/recalculate.py
+          PYTHONPATH=. uv run python ../../tests/slides.py
           uv run playwright install --with-deps chromium
       - name: Check public comparison on the research pull request
         if: github.event_name == 'pull_request' && github.head_ref == 'feat/20-research'
@@ -67,6 +68,7 @@ jobs:
           "$py" tests/documents_browser.py
           "$py" tests/finance_browser.py
           "$py" tests/deck_api.py
+          "$py" tests/decks_browser.py
           "$py" tests/data_browser.py
           uv run --project services/api --env-file .env python tests/document_exports.py
           "$py" tests/workflow_browser.py

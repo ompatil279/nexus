@@ -129,3 +129,7 @@ Migration 022 stores immutable assumption sets. All amounts are hypothetical who
 ## Data exploration
 
 The browser sends a bounded CSV or first XLSX worksheet for in-memory profiling. The display uses the whole dataset. Evaluation drops rows without labels and splits the selected numeric predictors before fitting median imputation, standard scaling and Ridge or logistic regression. Classification uses stratification. MLflow stores metrics, preprocessing parameters, library version and split indices in project-specific SQLite and local artifacts. Migration 023 stores the result and dataset fingerprint. Raw files and estimator binaries are not retained. Keep the tracking directory private and include it in the deployment backup plan. Runs require the original dataset to reproduce.
+
+## Presentation Studio
+
+Each approval inserts a separate outline and records the reviewer. The API checks project ownership of both references at save and export. Native PowerPoint charts embed the same cash and hiring series as the Excel model. Changes in a downloaded file stay local.
