@@ -125,3 +125,9 @@ The **Select a short quote with local Ollama** option asks the local model to ch
 ### Project memory
 
 Apply migration 014 with the usual migration command. Under project chat, open Memory, choose a scope and expiry and explicitly consent before saving. Select notes individually for each send. Preferences are private across your projects in one workspace. Admins can publish shared workspace policies. Check the audience before saving. Forgetting a note leaves previous conversations intact.
+
+### Research notebook
+
+After migration 015, open a project and choose New comparison. Enter two to six English Wikipedia article titles and focus terms. Review the proposed addresses, then approve collection. Owners and administrators can save comparisons. Members can inspect the last twenty. Checked dates are collection times, not publication dates. The offline sample saves fictional prices and never contacts publishers.
+
+For an explicit live smoke test, run `PYTHONPATH=services/api services/api/.venv/bin/python tests/research_live.py` in WSL. This reads the PostgreSQL and MySQL articles only.

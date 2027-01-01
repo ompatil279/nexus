@@ -12,7 +12,7 @@ from pydantic import BaseModel, EmailStr, Field, SecretStr, StringConstraints
 from redis.asyncio import Redis
 from redis.exceptions import RedisError
 
-from . import agents, chat, memory, plans, retrieval, runs, vault, workspaces
+from . import agents, chat, memory, notebooks, plans, retrieval, runs, vault, workspaces
 from .health import Settings
 
 hasher = PasswordHasher()
@@ -217,5 +217,6 @@ def routes(settings: Settings) -> APIRouter:
     runs.routes(router, identity, database)
     vault.routes(router, identity, database)
     memory.routes(router, identity, database)
+    notebooks.routes(router, identity, database)
     retrieval.routes(router, identity, database)
     return router

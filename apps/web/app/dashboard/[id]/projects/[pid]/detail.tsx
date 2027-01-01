@@ -1,4 +1,5 @@
 "use client";
+import { Research } from "../../../research";
 import { Vault } from "../../../vault";
 import { Chat } from "../../../chat";
 import { Planner } from "../../../planner";
@@ -48,6 +49,13 @@ function Body({ id, pid }: { id: string; pid: string }) {
 			</h1>
 			<Chat id={id} pid={pid} />
 			<Vault
+				id={id}
+				pid={pid}
+				editable={["owner", "admin"].includes(
+					spaces.data.find((w) => w.id === id)?.role ?? "",
+				)}
+			/>
+			<Research
 				id={id}
 				pid={pid}
 				editable={["owner", "admin"].includes(
