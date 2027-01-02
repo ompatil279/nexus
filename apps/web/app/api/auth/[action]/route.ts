@@ -24,6 +24,9 @@ async function forward(
 					"plan",
 					"generate-plan",
 					"code-propose",
+					"github-branches",
+					"github-preview",
+					"github-publish",
 					"save-plan",
 					"accept-plan",
 					"sources",
@@ -135,6 +138,9 @@ async function forward(
 						"preview",
 						"generate-plan",
 						"code-propose",
+						"github-branches",
+						"github-preview",
+						"github-publish",
 					].includes(action)
 						? 125000
 						: 9000,

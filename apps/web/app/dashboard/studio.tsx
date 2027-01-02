@@ -190,6 +190,14 @@ export function Studio({ id, pid }: { id: string; pid: string }) {
 					<CodeXml className="text-violet-300" />
 					<h1 className="font-semibold text-xl">Code Studio</h1>
 					<span className="ml-auto flex items-center gap-2 text-xs text-slate-300">
+						{admin && (
+							<a
+								className="px-3 py-2 mr-3 rounded-lg bg-slate-800 text-white"
+								href={`/dashboard/${id}/projects/${pid}/github`}
+							>
+								GitHub review →
+							</a>
+						)}
 						<ShieldCheck size={16} />
 						Isolated Python · approval required
 					</span>

@@ -33,4 +33,5 @@
 - [x] Step 27 data profiling and baselines
 - [x] Step 28 Presentation Studio
 - [x] Step 29 Code Studio
-- [ ] Step 30 Isolated Python execution awaiting CI
+- [x] Step 30 Isolated Python execution
+- [ ] Step 31 GitHub review awaiting CI
