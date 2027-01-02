@@ -194,6 +194,12 @@ function Editor({
 						Choose a role, set its limits and publish a version.
 					</p>
 				</div>
+				<a
+					className="rounded-xl border border-slate-600 px-4 py-3 text-sm"
+					href={`/dashboard/${id}/market`}
+				>
+					Agent marketplace →
+				</a>
 				{data.draft && (
 					<Button
 						variant="outline"

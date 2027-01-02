@@ -162,3 +162,7 @@ Step 31, issue #61. Migration 027, github_app.py, publications.py and publish.ts
 [Step 31 CI](https://github.com/ompatil279/nexus/actions/runs/53265446331) passed on 5abab6f, PR #62.
 
 Step 32, issue #63. Migration 028, adapters.py, data_adapters.py, hub.py and hub.tsx. Ruff, mypy, pytest (149), npm run check, npm test (7) and production build passed. tests/test_adapters.py, tests/connector_db.py and tests/hub_browser.py exercised 25 adapters. See docs/CONNECTORS.md for fixture coverage. Phase 4 cumulative local run passed documents_browser, document_exports, finance_browser, data_browser, deck_api, decks_browser, studio_api, studio_browser, job_browser, github_browser, connector_db and hub_browser. Local execution used isolation-unavailable mode. Measured 17 Next pages, 85 OpenAPI operations and 41 CREATE TABLE statements. No release or merge. See docs/screenshots/32-hub-*.jpg. Next verify hosted CI before Step 33.
+
+[Step 32 CI](https://github.com/ompatil279/nexus/actions/runs/53266817247) passed on 2ab9277, PR #64.
+
+Step 33, issue #65. Migration 029, market.py and market/market.tsx. Ruff, mypy, pytest (149), npm run check, npm test (7) and production build passed. tests/package_api.py and tests/market_browser.py verified private releases, extra-field denial, search, rating replacement, approval of v1, rejection of v2, v2 upgrade and restoration of v1 as agent revision 3. Both screen sizes passed. No cross-workspace publication. See docs/screenshots/33-market-*.jpg. Next verify hosted CI before Step 34.

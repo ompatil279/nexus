@@ -35,4 +35,7 @@
 - [x] Step 29 Code Studio
 - [x] Step 30 Isolated Python execution
 - [x] Step 31 GitHub review
-- [ ] Step 32 Integration Hub awaiting CI
+- [x] Step 32 Integration Hub
+
+## Enterprise engineering
+- [ ] Step 33 Agent marketplace awaiting CI
