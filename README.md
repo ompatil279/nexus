@@ -181,3 +181,7 @@ Apply migration 027. Install your GitHub App only on the selected repository wit
 ### Integration Hub
 
 Apply migration 028 and see [connector setup and verification matrix](docs/CONNECTORS.md). Per-project approvals enable read-only metadata snapshots and signed webhook counts.
+
+### Agent marketplace
+
+Apply migration 029. Open Agent Studio and select Agent marketplace. Administrators publish curated configurations and install a specific release after reviewing its permissions. Members can search and rate previously installed versions. To roll back, select a prior version and approve Restore. Local Agent Studio changes block replacement to preserve edits.

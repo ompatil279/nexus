@@ -37,3 +37,4 @@
 - Added approval-bound isolated Python jobs with quota checks and private run history.
 - Added GitHub App repository bindings, branch comparison and approved pull requests.
 - Added consent, metadata snapshots, scoped revocation and replay protection for the Integration Hub.
+- Added private versioned agent packages with permission review, ratings and rollback.

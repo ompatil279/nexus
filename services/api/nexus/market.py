@@ -146,3 +146,79 @@ def routes(
             body.stars,
         )
         return {"saved": True}
+
+    @router.post("/package-install")
+    async def install(body: Install, user: User, db: Db) -> dict[str, Any]:
+        wid = body.workspace_id
+        await editor(db, wid, user["id"])
+        async with db.transaction():
+            await db.execute("SELECT id FROM workspaces WHERE id=$1 FOR UPDATE", wid)
+            raw = await db.fetchval(
+                "SELECT manifest FROM packages WHERE workspace_id=$1 AND role=$2 AND version=$3",
+                wid,
+                body.role,
+                body.version,
+            )
+            if not raw:
+                raise HTTPException(404, "Unknown version.")
+            item = json.loads(raw)
+            if not body.approved or body.permissions != item.pop("permissions"):
+                raise HTTPException(422, "Review the exact permissions first.")
+            definition = Definition(
+                name="Package · " + body.role, model=Models().ollama_model, **item
+            )
+            prior = await db.fetchrow(
+                "SELECT * FROM package_installs WHERE workspace_id=$1 AND role=$2 ORDER BY revision DESC LIMIT 1",
+                wid,
+                body.role,
+            )
+            if prior:
+                aid = prior["agent_id"]
+                await db.execute(
+                    "SELECT id FROM agents WHERE workspace_id=$1 AND id=$2 FOR UPDATE",
+                    wid,
+                    aid,
+                )
+                latest = await db.fetchval(
+                    "SELECT max(revision) FROM agent_revisions WHERE workspace_id=$1 AND agent_id=$2",
+                    wid,
+                    aid,
+                )
+                if (
+                    latest != prior["revision"]
+                    or latest != body.expected_revision
+                    or prior["version"] == body.version
+                ):
+                    raise HTTPException(
+                        409,
+                        "Installation changed or locally edited. Check Agent Studio.",
+                    )
+            else:
+                if body.expected_revision != 0:
+                    raise HTTPException(409, "Reload installations.")
+                aid = await db.fetchval(
+                    "INSERT INTO agents(workspace_id,name,role) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING RETURNING id",
+                    wid,
+                    definition.name,
+                    body.role,
+                )
+                if not aid:
+                    raise HTTPException(409, "An agent already has this package name.")
+            revision = body.expected_revision + 1
+            await db.execute(
+                "INSERT INTO agent_revisions(workspace_id,agent_id,revision,definition,published_by) VALUES($1,$2,$3,$4,$5)",
+                wid,
+                aid,
+                revision,
+                definition.model_dump_json(),
+                user["id"],
+            )
+            await db.execute(
+                "INSERT INTO package_installs(workspace_id,role,version,agent_id,revision) VALUES($1,$2,$3,$4,$5)",
+                wid,
+                body.role,
+                body.version,
+                aid,
+                revision,
+            )
+            return {"agent_id": aid, "revision": revision}

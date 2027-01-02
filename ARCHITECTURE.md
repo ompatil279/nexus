@@ -149,3 +149,7 @@ Installation tokens are requested for one repository per project. Preview uses r
 ## Integration Hub
 
 Operator-managed credentials stay outside the repository and database. Grant generations reject stale requests. Configuration fingerprints invalidate consent on rotation. Signed webhook delivery IDs are unique within each project. HTTP reads have a one MiB response budget, a 12 second deadline and one transient retry. Credential denial disables the grant. Phase 4 tests use a real PostgreSQL source and authenticated deliveries. Other providers use fixtures.
+
+## Agent marketplace
+
+Each workspace owns a package series per role. Only allowlisted tool names, memory policy, format and curated instructions enter manifests. The local model is selected on install. A workspace lock and expected agent revision prevent concurrent overwrites. Each change appends an immutable Agent Studio revision. Running jobs retain their original pins.

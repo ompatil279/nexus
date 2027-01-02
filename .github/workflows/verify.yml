@@ -82,6 +82,7 @@ jobs:
           PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/connector_db.py
           PYTHONPATH=services/api uv run --project services/api --env-file .env python tests/hub_browser.py
           "$py" tests/package_api.py
+          "$py" tests/market_browser.py
           "$py" tests/data_browser.py
           uv run --project services/api --env-file .env python tests/document_exports.py
           "$py" tests/workflow_browser.py
