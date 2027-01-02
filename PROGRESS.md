@@ -158,3 +158,7 @@ Step 30, issue #59. Migration 026, sandbox.py, jobs.py, job_worker.py and runner
 [Step 30 CI](https://github.com/ompatil279/nexus/actions/runs/53178181304) passed on b8e936e, PR #60.
 
 Step 31, issue #61. Migration 027, github_app.py, publications.py and publish.tsx. Ruff, mypy, pytest (125), npm run check, npm test (7) and production build passed. tests/github_browser.py verified project denial, revoked credentials, executable mode, symlink and submodule rejection, stale heads, approval, replay and duplicate previews using mocked GitHub transport and signing with real PostgreSQL and Chromium. No live GitHub App credentials used. See docs/screenshots/31-github-*.jpg. Next verify hosted CI before Step 32.
+
+[Step 31 CI](https://github.com/ompatil279/nexus/actions/runs/53265446331) passed on 5abab6f, PR #62.
+
+Step 32, issue #63. Migration 028, adapters.py, data_adapters.py, hub.py and hub.tsx. Ruff, mypy, pytest (149), npm run check, npm test (7) and production build passed. tests/test_adapters.py, tests/connector_db.py and tests/hub_browser.py exercised 25 adapters. See docs/CONNECTORS.md for fixture coverage. Phase 4 cumulative local run passed documents_browser, document_exports, finance_browser, data_browser, deck_api, decks_browser, studio_api, studio_browser, job_browser, github_browser, connector_db and hub_browser. Local execution used isolation-unavailable mode. Measured 17 Next pages, 85 OpenAPI operations and 41 CREATE TABLE statements. No release or merge. See docs/screenshots/32-hub-*.jpg. Next verify hosted CI before Step 33.

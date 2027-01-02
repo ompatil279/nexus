@@ -34,4 +34,5 @@
 - [x] Step 28 Presentation Studio
 - [x] Step 29 Code Studio
 - [x] Step 30 Isolated Python execution
-- [ ] Step 31 GitHub review awaiting CI
+- [x] Step 31 GitHub review
+- [ ] Step 32 Integration Hub awaiting CI

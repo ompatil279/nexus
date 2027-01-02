@@ -177,3 +177,7 @@ Apply migration 026. Use a dedicated disposable Linux Docker worker host with re
 ### GitHub review
 
 Apply migration 027. Install your GitHub App only on the selected repository with Contents and Pull requests read/write permissions. Configure API-only NEXUS_GITHUB_CLIENT_ID, NEXUS_GITHUB_KEY_FILE pointing at a protected PEM outside the repository and NEXUS_GITHUB_PROJECTS as a JSON map from project UUID to {"installation":12,"repository_id":1234,"repository":"owner/name"} with real IDs. Open GitHub review in Code Studio. Choose one approved file and one of the first 100 branches. Review for secrets and approve within five minutes.
+
+### Integration Hub
+
+Apply migration 028 and see [connector setup and verification matrix](docs/CONNECTORS.md). Per-project approvals enable read-only metadata snapshots and signed webhook counts.

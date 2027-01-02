@@ -145,3 +145,7 @@ The API records single-use actor requests and limits each project to six per min
 ## GitHub review
 
 Installation tokens are requested for one repository per project. Preview uses read access and checks each path component. Publication claims one actor-bound preview and checks the base twice. A new branch receives a commit referencing the reviewed head. No base updates or merges. The database logs the commit and PR identifiers. Manually inspect publishing or inspect states after interruptions before any retry. The base may move after the last check. Review the final PR before merging.
+
+## Integration Hub
+
+Operator-managed credentials stay outside the repository and database. Grant generations reject stale requests. Configuration fingerprints invalidate consent on rotation. Signed webhook delivery IDs are unique within each project. HTTP reads have a one MiB response budget, a 12 second deadline and one transient retry. Credential denial disables the grant. Phase 4 tests use a real PostgreSQL source and authenticated deliveries. Other providers use fixtures.
