@@ -173,3 +173,7 @@ Apply migration 025 and run npm ci in apps/web. In Code Studio add a path like s
 ### Isolated Python execution
 
 Apply migration 026. Use a dedicated disposable Linux Docker worker host with resource controls and a reviewed, credential-free python:3.12-slim-bookworm image. Set NEXUS_PYTHON_IMAGE to its full local sha256 image ID. In services/api run uv run --env-file ../../.env python -m nexus.job_worker with private database access. Keep Docker access away from the API and browser. Approve one saved .py revision in Code Studio. Jobs use only that file and the Python standard library. Use trusted projects while evaluating this feature. Docker shares a kernel with its host.
+
+### GitHub review
+
+Apply migration 027. Install your GitHub App only on the selected repository with Contents and Pull requests read/write permissions. Configure API-only NEXUS_GITHUB_CLIENT_ID, NEXUS_GITHUB_KEY_FILE pointing at a protected PEM outside the repository and NEXUS_GITHUB_PROJECTS as a JSON map from project UUID to {"installation":12,"repository_id":1234,"repository":"owner/name"} with real IDs. Open GitHub review in Code Studio. Choose one approved file and one of the first 100 branches. Review for secrets and approve within five minutes.

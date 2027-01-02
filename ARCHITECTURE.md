@@ -141,3 +141,7 @@ The API stores up to 48 virtual text files per project. It serializes writes on 
 ## Isolated Python execution
 
 The API records single-use actor requests and limits each project to six per minute and one active job. A separate worker claims queued jobs with SKIP LOCKED, checks current membership, reads the immutable version and passes it over stdin after inspecting resource settings. No workspace mounts, host environment or network. One nonroot container, half a CPU, 128 MiB, 16 processes, 4 seconds and 16 KiB combined output. The worker removes containers in a finally block. A host crash may require operator cleanup. Approvals expire after 10 seconds in queue and orphaned results expire after 45 seconds. Output remains private to the requesting member. Never include credentials in source.
+
+## GitHub review
+
+Installation tokens are requested for one repository per project. Preview uses read access and checks each path component. Publication claims one actor-bound preview and checks the base twice. A new branch receives a commit referencing the reviewed head. No base updates or merges. The database logs the commit and PR identifiers. Manually inspect publishing or inspect states after interruptions before any retry. The base may move after the last check. Review the final PR before merging.

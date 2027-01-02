@@ -129,24 +129,36 @@ class GitHub:
             raise HTTPException(409, "Unknown base branch.")
         return str(row["object"]["sha"])
 
-    async def read(self, path: str, sha: str) -> str:
-        row = await self.call(
-            "GET", self.root + "/contents/" + quote(path) + "?ref=" + sha, missing=True
-        )
-        if row is None:
-            return ""
-        if (
-            not isinstance(row, dict)
-            or row.get("type") != "file"
-            or row.get("size", 100001) > 100000
-            or row.get("encoding") != "base64"
-            or row.get("path") != path
-        ):
-            raise HTTPException(422, "Choose a small plain text file.")
-        try:
-            text = base64.b64decode(row["content"]).decode()
-            if "\x00" in text:
-                raise ValueError
-            return text
-        except ValueError:
-            raise HTTPException(422, "Unsupported file encoding.") from None
+    async def read(self, path: str, sha: str) -> tuple[str, str]:
+        parent = await self.call("GET", self.root + "/git/commits/" + sha)
+        tree = parent["tree"]["sha"]
+        parts = path.split("/")
+        for i, name in enumerate(parts):
+            data = await self.call("GET", self.root + "/git/trees/" + tree)
+            if data.get("truncated"):
+                raise HTTPException(422, "Directory too large to verify.")
+            item = next(
+                (entry for entry in data["tree"] if entry["path"] == name), None
+            )
+            if not item:
+                return "", "100644"
+            if i < len(parts) - 1:
+                if item["type"] != "tree":
+                    raise HTTPException(422, "Parent must be a directory.")
+                tree = item["sha"]
+                continue
+            if (
+                item["mode"] not in ("100644", "100755")
+                or item["type"] != "blob"
+                or item.get("size", 100001) > 100000
+            ):
+                raise HTTPException(422, "Choose a small regular file.")
+            blob = await self.call("GET", self.root + "/git/blobs/" + item["sha"])
+            try:
+                text = base64.b64decode(blob["content"]).decode()
+                if chr(0) in text or blob["encoding"] != "base64":
+                    raise ValueError
+                return text, item["mode"]
+            except ValueError:
+                raise HTTPException(422, "Unsupported file encoding.") from None
+        raise HTTPException(422, "Invalid path")
