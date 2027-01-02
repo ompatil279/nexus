@@ -32,6 +32,9 @@ dependencies = [
     "alembic>=1.20.1",
     "python-pptx>=1.0.2",
     "pyjwt[crypto]>=2.10.1",
+    "aiomysql>=0.3.2",
+    "pymongo>=4.20.3",
+    "boto3>=1.45.11",
 ]
 
 [dependency-groups]
@@ -65,4 +68,8 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = ["sklearn.*","threadpoolctl"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["aiomysql","botocore.*","boto3"]
 ignore_missing_imports = true
