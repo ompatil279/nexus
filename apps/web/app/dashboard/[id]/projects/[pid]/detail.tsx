@@ -83,6 +83,12 @@ function Body({ id, pid }: { id: string; pid: string }) {
 			>
 				Code Studio →
 			</a>
+			<a
+				className="mb-6 ml-2 inline-flex rounded-xl border border-border px-4 py-3 text-sm font-semibold"
+				href={`/dashboard/${id}/projects/${pid}/integrations`}
+			>
+				Integration Hub →
+			</a>
 			<Chat id={id} pid={pid} />
 			<Vault
 				id={id}
